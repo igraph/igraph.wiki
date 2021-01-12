@@ -48,7 +48,8 @@ For examples only:
 ### Tips and things to pay attention to
 
  - Make sure that the name you choose for the test is not already taken. No two tests may have the same name, even if they are in different directories (e.g. `examples/simple` and `tests/unit`).
- - Make sure that when everything is as expected, the test returns with exit code 0 (`return 0`).
+ - Make sure that when everything is as expected, the test program returns with exit code 0 (`return 0`).
+ - Do not record the program's output blindly when creating `.out` files. Do verify manually that the output is indeed as expected. 
  - Simple things, such as an expected value, can be checked using `assert(value == 42)`. If the test fails, `assert` will print an informative message.
  - More complicated things, such an expected output vector, are better tested by printing them and using an `.out` file.
  - Try to write tests in such a way that if they fail, it is easy to tell what exactly failed. For example, when outputting many value, also output what they are, e.g. `printf("Foo centrality for g1:\n"); print_vector(&foo);`.
