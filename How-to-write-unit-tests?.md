@@ -47,6 +47,8 @@ For examples only:
 
 ## Running tests
 
+After making any modifications to test, re-run `cmake ..` in the build directory. In most cases this happens automatically, but not in special circumstance, such as when adding a new `.out` file.
+
 A simple and platform independent way to build and run all tests with a single command is `cmake --build . --target check`.
 
 To build and run tests in parallel on 4 cores (`-j4`), use
