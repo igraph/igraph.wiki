@@ -63,7 +63,7 @@ A simple and platform independent way to build and run all tests with a single c
 To build and run tests in parallel on 4 cores (`-j4`), use
 
 ```
-cmake --build . --target check -j4
+cmake --build . --target build_tests -j4
 ctest --progress --output-on-failure -j4
 ```
 
