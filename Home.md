@@ -5,6 +5,7 @@ This wiki contains useful information for `igraph` development.
  - [[Documentation guidelines]]
  - [[Error reporting guidelines]]
  - [[Tips on writing igraph code]]
+ - [[How to write unit tests?]]
 
 Tutorials:
 
