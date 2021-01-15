@@ -38,7 +38,11 @@ The format of the definition files is the same for both functions and types. Alt
 
 ## Function definitions
 
-Each item in the function definition file describes a function, and is included in the `igraph` repository in [`interfaces/functions.def`](https://github.com/igraph/igraph/blob/master/interfaces/functions.def). The identifier of each item corresponds to an implemented function of the `igraph` C library. As the file format is just general, in principle, it is possible to add all types of custom properties. There are however a number of common properties, which are describe in more detail below. The most important one is the `PARAMS` property, which contains a comma-separated description of the parameters of the C igraph function. This property needs to be specified for any function (assuming a function has parameters, obviously). Secondly, some parameters may depend on other parameters (it will become clear what this entails below), which can be specified by the `DEPS` property. A return type can be provided by the `RETURN` property, although for most `igraph` functions this is actually an error code (which it is assumed to be by default). Finally, the `IGNORE` property allows to specify languages for which this function should be ignored, and no code should be hence generated for it using `generate_function`.
+Each item in the function definition file describes a function, and is included in the `igraph` repository in [`interfaces/functions.def`](https://github.com/igraph/igraph/blob/master/interfaces/functions.def). The identifier of each item corresponds to an implemented function of the `igraph` C library. As the file format is just general, in principle, it is possible to add all types of custom properties. There are however a number of common properties, which are describe in more detail below. The most important one is the `PARAMS` property, which contains a comma-separated description of the parameters of the C igraph function. This property needs to be specified for any function (assuming a function has parameters, obviously). Secondly, some parameters may depend on other parameters (it will become clear what this entails below), which can be specified by the `DEPS` property. A return type can be provided by the `RETURN` property, although for most `igraph` functions this is actually an error code. Since this is the most common type, if no `RETURN` property is specified, it is assumed to return an `ERROR` type. Finally, the `IGNORE` property allows to specify languages for which this function should be ignored, and no code should be hence generated for it using `generate_function`.
+
+As stated, in principle any property can be listed here, and so language specific necessities could also be included here. The most prominent example at the moment is the `NAME-R` property, which specific the name it will use to represent this function in `R`. Additionally, the `GATTR-R` and `GATTR-PARAM-R` properties, which add graph attributes based on a specified value or an R parameter respectively.
+
+Finally, for some functions the `FLAGS` property is specified. This is parsed and the flags are set for each function, but in practice, no flag changes any of the generated code at the moment (the only value currently used is `PROGRESS`). 
 
 ### PARAMS
 
@@ -50,7 +54,16 @@ PARAMS: [IN/OUT] <TYPE> identifier=DEFAULT, [IN/OUT] <TYPE> identifier=DEFAULT
 
 The `TYPE` identifiers are in uppercase, and correspond to the types that will be specified in the type definition file. In principle, all type identifiers are allowed here. Under the explanation of the type definition section, the most common types will be described in more detail.
 
-By default, an argument is considered an incoming arguments (i.e. `IN`), so this will typically not be specified explicitly. If an argument should be considered a result, it is specified as `OUT`. Finally, if an argument is considered both an argument to the function, and a result, it is specified as `INOUT`. For example, adding a vertex or an edge to a graph, will mean that the `graph` argument will contain the initial graph, but it also contains the modified graph, and hence should be considered as both an incoming argument and an outgoing result.
+By default, a parameter is considered an argument (i.e. `IN`), so this will typically not be specified explicitly. If a parameter should be considered a result, it is specified as `OUT`. Finally, if a parameter is considered both an argument to the function, and a result, it is specified as `INOUT`. For example, adding a vertex or an edge to a graph, will mean that the `graph` argument will contain the initial graph, but it also contains the modified graph, and hence should be considered as both an incoming argument and an outgoing result.
+
+## DEPS
+
+Some parameters may require some other code to obtain some results. The different parameters are separated by commas, and the different codes are simply separated by whitespace. In short, the arguments for this dependency are specified as
+```
+DEPS: parameterx ON code1 code2, parametery ON code1 code2
+```
+
+For example, when specifying vertices, `R` ensures that these are correct vertex sequences for the graph (for example, translating vertex names to vertex indices). Many functions contain this dependency, specified as `DEPS: vids ON graph`, where `vids` has the type `VERTEXSET`. The dependencies can be used in the templates for the type definitions as `%I[dependency number]%` (see more detail in the type definitions). For example, `DEPS: res ON graph vids` contains two dependencies, and hence `%I1%` refers to `graph`, and `%I2%` refers to `vids`.
 
 ## Type definitions
 
