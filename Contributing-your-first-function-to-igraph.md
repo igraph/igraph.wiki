@@ -261,7 +261,7 @@ No. of nodes: 10, no. of edges: 2.
 
 Finally, we look through the categories in `tests/CMakeLists.txt` and identify one that seems related, and add the name of the test there. If none are related, we create a new block:
 
-```
+```cmake
 # simple properties
 
 add_legacy_tests(
