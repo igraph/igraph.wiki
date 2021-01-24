@@ -1,49 +1,31 @@
-Some tips on writing igraph code. In general, look at how things are done,
-and try to do them similarly. (Unless you think they are not done well, in
-which case please tell us.)
+Some tips on writing igraph code. In general, look at how things are done, and try to do them similarly. (Unless you think they are not done well, in which case please tell us.)
 
 ### Code Formatting
 
-We use UNIX line endings and we prefer four spaces for indentation. Otherwise
-we are not too picky about code style; the general advice is that you should
-look at the style of some recently committed bigger change around the parts
-that you intend to change, and try to mimic that. The code style within igraph
-is not stricly the same, but we want to keep it reasonably similar.
+We use four spaces for indentation, Unix line endings, and UTF-8 encoding (which is relevant for documentation comments). igraph comes with an  [`.editorconfig` file](https://editorconfig.org/), which defines these settings and is supported by many editors.
+
+We aim to maintain a relatively consistent coding style within igraph. When contributing new code, please mimic the formatting style of the exiting code.
 
 ### C vs. C++
 
-Try to use C, unless you are updating already existing C++ code, or
-you have other good reason for C++ (but then maybe ask us first).
+Try to use C, unless you are updating already existing C++ code, or you have other good reason for C++ (but then maybe ask us first).
 
 ### Data types
 
-Please try to use igraph's data types for vectors, matrices, stacks, etc.
-If they lack some functionality you need, please tell us.
+Please try to use igraph's data types for vectors, matrices, stacks, etc. If they lack some functionality you need, please tell us.
 
 ### Memory Allocation, Error Handling
 
-Please use igraph's memory allocation functions. Please also use the
-`FINALLY` stack: `IGRAPH_FINALLY`, `IGRAPH_FINALLY_CLEAN`, etc. See examples
-in the C code.
+Please use igraph's memory allocation functions. Please also use the `FINALLY` stack: `IGRAPH_FINALLY`, `IGRAPH_FINALLY_CLEAN`, etc. See examples in the C code. For more information, see the [[Error reporting guidelines]].
 
 ### Random Numbers
 
-Please look at how random numbers are generated in any function in `src/games.c`.
-Do the same. I.e. use `RNG_BEGIN`, `RNG_END`, and igraph's RNG calls. Do
-not use the libc RNGs or other RNGs.
+Please look at how random numbers are generated in any function in `src/games.c`. Do the same, i.e. use `RNG_BEGIN`, `RNG_END`, and igraph's RNG calls. Do not use the `rand()` function from the C standard library or any other random number generators.
 
 ### Documentation
 
-Please document your new functions. The C documentation is included in the C
-source code.
+Please document your new functions. The C documentation is included in the C source code. For more information, see the [[Documentation guidelines]].
 
 ### Test Cases
 
-Unless you change something trivial, please consider adding test cases.
-This is important! See the `tests`, `examples/simple` and `examples/tests`
-directories for existing tests that you can use as examples.
-
-Whenever possible, make sure that the tests are determistic. If you are using
-random numbers or a random graph generator in the tests, seed the random number
-generator with a constant in the main function of the test to make sure that
-every run generates the same set of random numbers.
+Unless you change something trivial, please consider adding test cases. This is important! See the `tests/unit` directory for examples of existing tests, as well as the [[How to write unit tests?]] wiki page.
