@@ -4,6 +4,8 @@ igraph's error handling [is discussed in the documentation](https://igraph.org/c
 
 Conditions that prevent the function from completing its task are handled with `IGRAPH_ERROR`. `IGRAPH_ERROR` returns from the function immediately.  Warnings are reported with `IGRAPH_WARNING`.
 
+Conditions which the program cannot recover from should be handled with `IGRAPH_FATAL`. This is a last resort measure, and is generally used only when integrating other libraries with their own fatal error functions into igraph.
+
 The guidelines for error and warning messages are the following:
 
  - Use sentence case, i.e. capitalize the first letter of sentences.
