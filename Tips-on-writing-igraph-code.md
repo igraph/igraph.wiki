@@ -10,6 +10,8 @@ We aim to maintain a relatively consistent coding style within igraph. When cont
 
 Try to use C, unless you are updating already existing C++ code, or you have other good reason for C++ (but then maybe ask us first).
 
+We make conservative use of C99 features with the restriction that they must be supported by Visual Studio 2015 (compiler version 19.0). In cases when the use of C++ is necessary C++11 is allowed.
+
 ### Data types
 
 Please try to use igraph's data types for vectors, matrices, stacks, etc. If they lack some functionality you need, please tell us.
