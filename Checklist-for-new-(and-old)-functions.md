@@ -22,7 +22,7 @@
 
 ### For implementations that use C++
 
- - Make sure to catch any exceptions and translate them to igraph error codes. No exception should escape an `extern "C"` function. Remember that C++ standard library functions may throw exceptions too (e.g. out of memory). `core/exceptions.h` can help with this.
+ - Make sure to catch any exceptions and translate them to igraph error codes. No exception should escape an `extern "C"` function. Remember that C++ standard library functions may throw exceptions too (e.g. out of memory). `core/exceptions.h` (in particular, the `IGRAPH_HANDLE_EXCEPTIONS` macro therein) can help with this.
 
 ### When integrating a library
 
