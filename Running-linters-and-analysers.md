@@ -6,7 +6,7 @@
 
 Your Clang installation should have come with a script called [`scan-build`](https://clang-analyzer.llvm.org/scan-build.html). This may have different names in some package managers. For example, in MacPorts, the script belonging to Clang 11 is called `scan-build-mp-11`.
 
-`scan-build` will set the `CC` and `CXX` environment variables to a special compiler executable that generates analysis reports, then collects those reports and creates an interactive webpage to browse them.  
+`scan-build` will set the `CC` and `CXX` environment variables to a special compiler executable that generates analysis reports, runs the build tool given as its argument, then collects those reports and creates an interactive webpage to browse them.  
 
 > Note by @szhorvat: There are reports that older versions may require `make` instead of `ninja`. I verified that the analyser included with Clang 11 works with `ninja`.
 
