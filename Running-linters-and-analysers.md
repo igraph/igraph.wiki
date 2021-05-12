@@ -1,0 +1,36 @@
+# Linters and analysers
+
+## [Clang Static Analyzer](https://clang-analyzer.llvm.org/)
+
+### From the command line
+
+Your Clang installation should have come with a scrip called `scan-build`. This may have different names in some package managers. For example, in MacPorts, the script belonging to Clang 11 is called `scan-build-mp-11`.
+
+`scan-build` will set the `CC` and `CXX` environment variables to a special compiler executable that generates analysis reports, then collects those reports and creates an interactive webpage to browse them.  
+
+> Note by @szhorvat: There are reports that older versions may require `make` instead of `ninja`. I verified that the analyser included with Clang 11 works with `ninja`.
+
+Assuming `ninja` as the build tool,
+
+```
+scan-build cmake -GNinja ..
+scan-build ninja
+```
+
+You should now see each problem output to the terminal. When the build is finished, `scan-build` will output instructions on how to view the report:
+
+```
+scan-build: 93 bugs found.
+scan-build: Run 'scan-view /var/folders/31/l_62jfs110lf0dh7k5n_y2th0000gq/T/scan-build-2021-05-12-160823-64252-1' to examine bug reports.
+```
+
+Follow these instructions to get an interactive webpage, and remember that `scan-view` may also have an alternative name on your system.
+
+### Run within Xcode
+
+```
+cmake -GXcode ..
+open igraph.xcodeproj
+```
+
+Within Xcode, choose Project -> Analyze.
