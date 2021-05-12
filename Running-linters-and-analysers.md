@@ -4,7 +4,7 @@
 
 ### From the command line
 
-Your Clang installation should have come with a scrip called [`scan-build`](https://clang-analyzer.llvm.org/scan-build.html). This may have different names in some package managers. For example, in MacPorts, the script belonging to Clang 11 is called `scan-build-mp-11`.
+Your Clang installation should have come with a script called [`scan-build`](https://clang-analyzer.llvm.org/scan-build.html). This may have different names in some package managers. For example, in MacPorts, the script belonging to Clang 11 is called `scan-build-mp-11`.
 
 `scan-build` will set the `CC` and `CXX` environment variables to a special compiler executable that generates analysis reports, then collects those reports and creates an interactive webpage to browse them.  
 
