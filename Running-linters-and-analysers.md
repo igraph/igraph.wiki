@@ -17,7 +17,7 @@ scan-build cmake -GNinja ..
 scan-build ninja
 ```
 
-You should now see each problem output to the terminal. When the build is finished, `scan-build` will output instructions on how to view the report. Example:
+You should now see each problem output to the terminal. When the build is finished, `scan-build` will output instructions on how to view the final report in a web browser. Example:
 
 ```
 scan-build: 93 bugs found.
