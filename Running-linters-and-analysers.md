@@ -35,7 +35,15 @@ cmake -GXcode ..
 open igraph.xcodeproj
 ```
 
-Within Xcode, choose Project -> Analyze.
+Within Xcode, choose Product -> Analyze.
+
+By default, this will use Xcode's default Clang version. To permanently patch Xcode to use a different (perhaps newer) Clang build, use the `set-xcode-analyzer` script which comes with LLVM Clang. For example,
+
+```
+set-xcode-analyzer --use-checker-build=/opt/local/libexec/llvm-11/
+```
+
+The `--use-checker-build` argument must point not to an executable, but to the root directory of the Clang installation.
 
 ## [cppcheck](http://cppcheck.sourceforge.net/)
 
