@@ -28,14 +28,21 @@ Follow these instructions to get an interactive webpage, and remember that `scan
 
 ### Run within Xcode
 
-Browsing the reports is more convenient within Xcode.
+Browsing the reports is more convenient within Xcode. First, create an Xcode project with CMake:
 
 ```
 cmake -GXcode ..
+```
+
+Now open it:
+
+```
 open igraph.xcodeproj
 ```
 
-Within Xcode, choose Product -> Analyze.
+Xcode will ask whether to automatically create schemes. It is fine (and quickest) to confirm this.
+
+To run the analyser, within Xcode, choose Product -> Analyze.
 
 By default, this will use Xcode's default Clang version. To permanently patch Xcode to use a different (perhaps newer) Clang build, use the `set-xcode-analyzer` script which comes with LLVM Clang. For example,
 
