@@ -28,9 +28,15 @@ Follow these instructions to get an interactive webpage, and remember that `scan
 
 ### Run within Xcode
 
+Browsing the reports is more convenient within Xcode.
+
 ```
 cmake -GXcode ..
 open igraph.xcodeproj
 ```
 
 Within Xcode, choose Project -> Analyze.
+
+## [cppcheck](http://cppcheck.sourceforge.net/)
+
+TODO
