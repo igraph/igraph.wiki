@@ -108,6 +108,8 @@ int igraph_simple_algo(const igraph_t *graph, igraph_integer_t initial_node, igr
 }
 ```
 
+If you created a new `.c `file, it must be added to the build system. Simply add it to the file `src/CMakeLists.txt` in the "Declare the files needed to compile the igraph library" section.
+
 It is a good idea at this point to commit into the PR to signal you are ready for the actual implementation.
 
 ## Step 4: Flesh out the implementation
