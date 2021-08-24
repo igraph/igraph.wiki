@@ -188,6 +188,8 @@ int igraph_simple_algo(const igraph_t *graph, igraph_integer_t initial_node, igr
 
 Auxiliary functions don't need this level of polished docs, however a block comment before their definition, outlining what the function does, is useful and recommended.
 
+To build the documentation, each function must be included in one of the `.xxml` files found in the `doc` subdirectory.
+
 Commit to the draft PR once documentation is in place.
 
 ## Step 6. Tests
