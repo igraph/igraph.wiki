@@ -1,4 +1,5 @@
 - [Contributing to igraph](https://github.com/igraph/igraph/blob/master/CONTRIBUTING.md)
-- [[Checklist for new (and old) functions]]
-- [[Documentation guidelines]]
+- [[Contributing your first function to igraph]]
 - [[Tips on writing igraph code]]
+- [[Documentation guidelines]]
+- [[Checklist for new (and old) functions]]
