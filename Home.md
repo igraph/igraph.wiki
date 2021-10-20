@@ -10,3 +10,7 @@ This wiki contains useful information for `igraph` development.
 Tutorials:
 
 - [[Contributing your first function to igraph]]
+
+Notes for developers:
+
+- [[Planned API changes for 0.10]]
