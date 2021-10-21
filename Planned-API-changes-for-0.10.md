@@ -12,3 +12,9 @@ We will break a significant part of the API in version 0.10 when we finally tran
 - [ ] Some functions that take an `igraph_bool_t loops` argument should take an enum instead that allows the user to specify whether loops should be counted once, twice or not at all ([#1193](https://github.com/igraph/igraph/issues/1193)).
 - [ ] Callback versions of clique and maximum independent vertex set finder functions ([#1220](https://github.com/igraph/igraph/issues/1220)).
 - [ ] Callbacks should return an `igraph_error_t` to allow errors from callbacks to propagate back to the igraph core, and also for planned termination of the search by the user (by returning `IGRAPH_STOP`) ([#1791](https://github.com/igraph/igraph/issues/1791))
+
+
+## Other problems that we have found on our own
+
+- [ ] It is impossible to retrieve the edge IDs of all the edges between two vertices without knowing in advance how many such edges there are; there should be an obvious way to retrieve all such edge IDs into an integer vector.
+- [ ] Callbacks should be consistent in the sense that they should _maintain_ their ownership over vectors and other dynamically allocated objects passed to the user in the callback; this is because in the vast majority of cases the user is using a callback because he is _not_ interested in storing all the items it receives via the callback. Currently this is not consistent; for instance, the callbacks in `igraph_maximal_clique_callback()` pass a newly allocated vector to the user, and the user is responsible for freeing it if he does not want to hold on to it, which leads to lots of unnecessary allocations and deallocations when the user is simply aggregating something from the cliques (e.g., finding the size of the largest clique).
