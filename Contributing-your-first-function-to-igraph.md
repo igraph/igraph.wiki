@@ -7,7 +7,7 @@ We regularly receive feature requests and know many graph scientists that would 
 
 We are friendly and responsive, so why don't you reach out on our [forum](https://igraph.discourse.group/) and propose your idea!
 
-We don't want to police new contributors: just trying to help so you can focus your precious brain power on the algorithm instead of the intricacies of the library.
+We don't want to police new contributors: the purpose of this page is to help you focus your precious brain power on the algorithm instead of the intricacies of the library.
 
 ## Step 2: Open a draft pull request
 Once your idea has been discussed a little and it is clear that the function is missing, it's time to open a **draft pull request**. Here's how that goes:
