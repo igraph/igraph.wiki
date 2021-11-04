@@ -3,7 +3,7 @@ We will break a significant part of the API in version 0.10 when we finally tran
 
 ## Open, _non-wishlist_ issues that imply an API change
 
-- [ ] Jaccard and Dice similarity should allow from_vs and to_vs instead of a single vs ([#175](/igraph/igraph/issues/175)
+- [ ] Jaccard and Dice similarity should allow from_vs and to_vs instead of a single vs ([#175](/igraph/igraph/issues/175)).
 - [ ] Handling arbitrary delimiters in edge list files ([#797](https://github.com/igraph/igraph/issues/797)), and / or adding a proper CSV parser with an arbitrary delimiter and a quoting character?
 - [ ] BFS/DFS output redesign ([#814](https://github.com/igraph/igraph/issues/814)). Right now the output of the BFS/DFS traversal contains several vectors (`father`, `pred` etc) where the i-th element refers to the i-th vertex, and these vectors contain NaN for unvisited vertices (will change to -1 with the integer transition if nothing changes). I'm not sure if this is the best representation, especially if the graph is very large but the BFS/DFS traverses only a small part of it. The alternative would be to consider the `order` vector as the primary result, and list the parent / predecessor vertices in `father`, `pred` etc in the order the vertices appear in `order`.
 - [ ] `fixed` argument of DrL layout should be removed as it never worked anyway ([#916](https://github.com/igraph/igraph/issues/916))
@@ -18,3 +18,7 @@ We will break a significant part of the API in version 0.10 when we finally tran
 
 - [ ] It is impossible to retrieve the edge IDs of all the edges between two vertices without knowing in advance how many such edges there are; there should be an obvious way to retrieve all such edge IDs into an integer vector.
 - [ ] Callbacks should be consistent in the sense that they should _maintain_ their ownership over vectors and other dynamically allocated objects passed to the user in the callback; this is because in the vast majority of cases the user is using a callback because he is _not_ interested in storing all the items it receives via the callback. Currently this is not consistent; for instance, the callbacks in `igraph_maximal_clique_callback()` pass a newly allocated vector to the user, and the user is responsible for freeing it if he does not want to hold on to it, which leads to lots of unnecessary allocations and deallocations when the user is simply aggregating something from the cliques (e.g., finding the size of the largest clique).
+
+## Caching of graph properties
+
+Caching of commonly needed graph properties (such as multigraph, loops, connected, etc.) is going to require changes to the graph data structure and the "small core" API. It would make sense to do this at the same time, as the project is not very large (not nearly as large as the integer transition).  We still need to open an issue for this and describe a concrete proposal.
