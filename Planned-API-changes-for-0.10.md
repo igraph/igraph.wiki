@@ -22,3 +22,7 @@ We will break a significant part of the API in version 0.10 when we finally tran
 ## Caching of graph properties
 
 Caching of commonly needed graph properties (such as multigraph, loops, connected, etc.) is going to require changes to the graph data structure and the "small core" API. It would make sense to do this at the same time, as the project is not very large (not nearly as large as the integer transition).  We still need to open an issue for this and describe a concrete proposal.
+
+## Suggestions that should be discussed
+
+- Some functions like hub_and_authority_scores take an igraph_arpack_options_t, which makes the interface harder to understand than necessary. Can't we just set the default options?
