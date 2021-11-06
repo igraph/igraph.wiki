@@ -26,3 +26,4 @@ Caching of commonly needed graph properties (such as multigraph, loops, connecte
 ## Suggestions that should be discussed
 
 - Some functions like hub_and_authority_scores take an igraph_arpack_options_t, which makes the interface harder to understand than necessary. Can't we just set the default options?
+- Should igraph_decompose_destroy() exist as a separate function for vector_ptr destruction? Shouldn't the general vector_ptr destructors handle it?
