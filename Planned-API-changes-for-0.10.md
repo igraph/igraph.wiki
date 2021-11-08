@@ -27,5 +27,6 @@ Caching of commonly needed graph properties (such as multigraph, loops, connecte
 
 ## Suggestions that should be discussed
 
-- Some functions like hub_and_authority_scores take an igraph_arpack_options_t, which makes the interface harder to understand than necessary. Can't we just set the default options?
-- Should igraph_decompose_destroy() exist as a separate function for vector_ptr destruction? Shouldn't the general vector_ptr destructors handle it?
+- Some functions like `hub_and_authority_scores` take an `igraph_arpack_options_t`, which makes the interface harder to understand than necessary. Can't we just set the default options?
+- Should `igraph_decompose_destroy()` exist as a separate function for `vector_ptr` destruction? Shouldn't the general `vector_ptr` destructors handle it?
+- Do we need `igraph_order_t`? It is used to signify increasing / decreasing sorting order. Since it's a two-values enum, we could simply use a boolean instead. Right now some functions use a boolean and some `igraph_order_t`. This should be made consistent across the library.
