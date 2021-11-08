@@ -32,3 +32,4 @@ Caching of commonly needed graph properties (such as multigraph, loops, connecte
 - Do we need `igraph_order_t`? It is used to signify increasing / decreasing sorting order. Since it's a two-values enum, we could simply use a boolean instead. Right now some functions use a boolean and some `igraph_order_t`. This should be made consistent across the library.
 - Shouldn't similarity functions (i.e. `cocitation`, `bibcoupling`, `jaccard`, `dice`) return `igraph_sparsemat_t` instead of `igraph_matrix_t`? These functions are now listed in `igraph_cocitation.h`, perhaps this should also be changed to `igraph_similarity.h`? We can then also create a `src/similarity` and split `cocitation.c` into the various similarity functions.
 - Should we remove all internal use of `igraph_spmatrix_t` in favour of `igraph_sparsemat_t`, and deprecate the function?
+- `IGRAPH_TOTAL` of `igraph_neimode_t` is never used, I think we can simply remove it?
