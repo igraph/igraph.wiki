@@ -40,4 +40,4 @@ Caching of commonly needed graph properties (such as multigraph, loops, connecte
 - Should `igraph_tree` be renamed to something like `igraph_kary_tree`? It cannot generate any tree. We _could_ add a function that can generate arbitrary trees, e.g. for a tree or forest on `n` nodes, the input can be a vector `p` of length `n` where `p[i]` is the index of vertex `i`'s parent in the tree. If `p[i] == -1`, there is no parent (it's a root in a forest). This si essentially the parent vector returned by `igraph_bfs/dfs`.
 - `igraph_lattice`:
   * This should be renamed, as it can only create square lattices (in `n` dimensions), but later we will likely have functions for other types of lattices (tri, hex in 2D)
-  * There is a proposal for granular periodicity control, which would be API-breaking: #1375
+  * There is a proposal for granular periodicity control, which would be API-breaking ([#1375](https://github.com/igraph/igraph/issues/1375))
