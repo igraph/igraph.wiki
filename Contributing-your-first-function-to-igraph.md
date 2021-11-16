@@ -281,7 +281,7 @@ For more information, see [[How to write unit tests?]]
 ## Step 7. Polish
 The implementation above is generally finished. Now is the time to go through our [[Checklist for new (and old) functions]] and verify that your function is memory safe and in line with the general coding style of igraph.
 
-Among other things, we need to add the function name to `interfaces/functions.def` to ensure the function will be usable by igraph's interface generator, and visible in the R language interface.
+Among other things, we need to add the function name to `interfaces/functions.yaml` to ensure the function will be usable by igraph's interface generator, and visible in the R language interface.
 
 ## Step 8. Congratulations!
 This concludes this simple journey about adding a function to igraph.
