@@ -52,7 +52,7 @@ For examples only:
  - Do not record the program's output blindly when creating `.out` files. Do verify manually that the output is indeed as expected. 
  - Simple things, such as an expected value, can be checked using `IGRAPH_ASSERT(value == 42)`. If the test fails, `IGRAPH_ASSERT` will print an informative message that includes the line number. _Do not use `assert` from `assert.h` as it gets disabled when compiling in "release" mode with `NDEBUG` defined!_
  - More complicated things, such an expected output vector, are better tested by printing them and using an `.out` file.
- - Try to write tests in such a way that if they fail, it is easy to tell what exactly failed. For example, when outputting many value, also output what they are, e.g. `printf("Foo centrality for g1:\n"); print_vector(&foo);`.
+ - Try to write tests in such a way that if they fail, it is easy to tell what exactly failed. For example, when outputting many values, also output what they are, e.g. `printf("Foo centrality for g1:\n"); print_vector(&foo);`.
 
 ### Running tests
 
@@ -66,6 +66,13 @@ To build and run tests in parallel on 4 cores (`-j4`), use
 cmake --build . --target build_tests -j4
 ctest --progress --output-on-failure -j4
 ```
+
+### Debugging tips
+
+ - A single test can be re-built by building the target `test_testname`. For example, to only build `igraph_bridges.c`, use `make test_igraph_bridges`. The test program executables will appear in the `tests` subdirectory of the build directory.
+ - If igraph was built with AddressSanitizer support, every error will be accompanied by a stack trace.
+
+   This eases debugging. Within the CI checks, `igraph.igraph (linux_static_vendored)` has AddressSanitizer enabled. Look at the output of this check to see the stack traces.
 
 ### Advanced topics
 
