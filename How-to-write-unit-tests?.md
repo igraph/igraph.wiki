@@ -69,10 +69,8 @@ ctest --progress --output-on-failure -j4
 
 ### Debugging tips
 
- - A single test can be re-built by building the target `test_testname`. For example, to only build `igraph_bridges.c`, use `make test_igraph_bridges`. The test program executables will appear in the `tests` subdirectory of the build directory.
- - If igraph was built with AddressSanitizer support, every error will be accompanied by a stack trace.
-
-   This eases debugging. Within the CI checks, `igraph.igraph (linux_static_vendored)` has AddressSanitizer enabled. Look at the output of this check to see the stack traces.
+ - A single test can be re-built by building the target `test_testname`. For example, to only build `igraph_bridges.c`, use `make test_igraph_bridges`. The test program executables will appear in the `tests` subdirectory of the build directory. Thus, you can run the `igraph_bridges` test by executing `tests/test_igraph_bridges` from the build directory.
+ - If igraph was built with AddressSanitizer support, every error will be accompanied by a stack trace. This eases debugging. Within the CI checks, `igraph.igraph (linux_static_vendored)` has AddressSanitizer enabled. Look at the output of this check to see the stack traces.
 
 ### Advanced topics
 
