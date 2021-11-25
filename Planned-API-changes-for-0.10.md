@@ -41,6 +41,7 @@ Caching of commonly needed graph properties (such as multigraph, loops, connecte
   - *TN*: `igraph_spmatrix_t` is already marked as deprecated in the entire `develop` branch. The only function that uses it is `igraph_get_adjacency_sparse()`, which is also marked as deprecated. We can remove these in 0.11.
 - `IGRAPH_TOTAL` of `igraph_neimode_t` is never used, I think we can simply remove it?
   - *TN*: It's simply an alias to `IGRAPH_ALL` and I think it never gained much popularity. We can remove it.
+  - *SzH:* +1.
 - `igraph_get_adjacency_sparse` should perhaps be called `igraph_get_adjacency_sparsemat`, and per the above point, return a `igraph_sparsemat_t` instead of `igraph_spmatrix_t`?
   - *TN*: We should keep `igraph_get_adjacency_sparse()` as it is already marked as deprecated, and introduce a new function called `igraph_get_adjacency_sparsemat()`. We can then remove `igraph_get_adjacency_sparse()` in 0.11.
 - We previously discussed creating a special `igraph_vector_of_vector_int_t` in addition to the general `igraph_vector_ptr_t` that would always contains only `igraph_vector_int_t`. This would simplify some of the aspects of ownership and memory management. It seems like a good opportunity to make that transition for 0.10. I can't find where we discussed this previously, perhaps we never put this in writing anywhere.
