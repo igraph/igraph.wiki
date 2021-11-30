@@ -137,9 +137,10 @@ This is to test the flexibility of the visualization API.
 
 This is to test the flexibility of the visualization API.
 
- 1. Plot a 3-cycle graph so that the vertices are a disk, a square and a triangle.
+ 1. Plot a directed 3-cycle graph so that the vertices are a disk, a square and a triangle.
  2. Plot a two-path with the first vertex being a tall rectangle and the second a wide rectangle. Both vertices should be labelled underneath. Is label positioning taking into account the vertex shape?
- 3. Plot a simple food web so that the vertices are images of the plants and animals. Choose your food web so that it is acyclic, and use the Sugiyama layout. Example: https://www.azolifesciences.com/article/Threats-in-the-Food-Chain.aspx
+ 3. Plot a graph without drawing the vertices. Only the edges should be drawn. The edges should touch at their endpoints.
+ 4. Plot a simple food web so that the vertices are images of the plants and animals. Choose your food web so that it is acyclic, and use the Sugiyama layout. Example: https://www.azolifesciences.com/article/Threats-in-the-Food-Chain.aspx
 
 
 ## Implement hierarchical edge bundling
