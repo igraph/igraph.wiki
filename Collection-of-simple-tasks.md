@@ -175,3 +175,14 @@ Find a longest shortest path (diameter path) in the karate club network. Visuali
  - thicker than other edges
  - in a different colour
  - drawn as a dashed line
+
+
+## Biconnected components
+
+Visualize biconnected components similarly to this example: 
+
+https://en.wikipedia.org/wiki/Biconnected_component#/media/File:Graph-Biconnected-Components.svg
+
+ - Each component will have its assigned colour
+ - Edges within a component are drawn using that colour
+ - Vertices are drawn using all the colours of the components they belong to.
