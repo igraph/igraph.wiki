@@ -109,12 +109,17 @@ Visualize the eigenvector centrality in the Zachary karate club network by makin
 This is to test the flexibility of the visualization API.
 
  1. Plot a small graph with all edges being drawn as S-shaped squiggly lines.
- 2. Plot a directed graph so that reciprocal edges are curved (i.e. they do not overlap) but unidirectional edges are straight.
- 3. Plot a directed graph so that reciprocal edges are represented as straight bidirectional arrows, while unidirectional edges are represented as straight unidirectional arrows.
- 4. Plot a bipartite graph in the style of a Sankey diagram. The two partitions should be laid out in two columns, left and right. The edges should be thick smoothly curving lines, with a horizontal tangent at both ends.
+ 2. Plot a 3-path so that the first edge is squiggly and the second is straight. The ability to have different shapes for different edges is important for some layouts, such as Sugiyama.
+ 3. Plot a directed graph so that reciprocal edges are curved (i.e. they do not overlap) but unidirectional edges are straight.
+ 4. Plot a directed graph so that reciprocal edges are represented as straight bidirectional arrows, while unidirectional edges are represented as straight unidirectional arrows.
+ 5. Plot this multigraph so that simple edges are straight and multi-edges are curved: `1-2, 1-2, 1-2, 2-3, 3-1, 3-1`.
+ 6. Plot a bipartite graph in the style of a Sankey diagram. The two partitions should be laid out in two columns, left and right. The edges should be thick smoothly curving lines, with a horizontal tangent at both ends.
 
 
 ## Custom vertex shapes
 
+This is to test the flexibility of the visualization API.
+
  1. Plot a 3-cycle graph so that the vertices are a disk, a square and a triangle.
- 2. Plot a simple food web so that the vertices are images of the plants and animals. Choose your food web so that it is acyclic, and use the Sugiyama layout. Example: https://www.azolifesciences.com/article/Threats-in-the-Food-Chain.aspx
+ 2. Plot a two-path with the first vertex being a tall rectangle and the second a wide rectangle. Both vertices should be labelled underneath. Is label positioning taking into account the vertex shape?
+ 3. Plot a simple food web so that the vertices are images of the plants and animals. Choose your food web so that it is acyclic, and use the Sugiyama layout. Example: https://www.azolifesciences.com/article/Threats-in-the-Food-Chain.aspx
