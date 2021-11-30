@@ -81,12 +81,18 @@ Create an undirected preferential attachment graph on `n` vertices, adding `k` e
 
 Suggested parameters: `n=200`, `k=3`.
 
+
 ## Voronoi partitions
 
  1. Create a _connected_ geometric random graph with `n=100` vertices, cutoff `0.13`. Use rejection sampling to ensure connectedness.
  2. Weight the edges by their geometric length.
  3. Select three vertices at random. These are our centrepoints.
  4. For each centrepoint, identify the group of vertices which are closer to it (in graph distance) than to the others. This gives a partitioning of the vertices. Plot the partitions. The plot should use the original coordinates of the geometric random graph.
+
+
+## Betweenness spanning tree
+
+Highlight (visualize) the minimum and maximum spanning trees in the karate club network using edge betweenness as the edge weights.
 
 
 # Visualization
