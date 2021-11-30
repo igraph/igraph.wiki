@@ -1,3 +1,8 @@
+These are a set of benchmark tasks to gauge not the performance, but the usability of network analysis libraries.
+
+Please edit this wiki page, and insert solutions to these little exercises using various graph libraries in various programming languages (including all three high-level interfaces of igraph). We will use this comparison to improve igraph's high-level APIs and make sure that they stand out in usability.
+
+----
 
 ## Community visualization
 
