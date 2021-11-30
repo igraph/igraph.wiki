@@ -4,12 +4,29 @@ Please edit this wiki page, and insert solutions to these little exercises using
 
 ----
 
-## Community visualization
+# Basic tasks and algorithms
 
- 1. Identify communities in the Zachary karate club network.
- 2. Visualize the communities.
- 3. Add a legend to the plot, showing the index of each community (e.g. a numeric label for each community colour).
+## Connected components
 
+Implement finding (weakly) connected components from scratch. Do not use the library's built-in connected component finder.
+
+
+## Identifying multi-edges
+
+ 1. Create a random multigraph with `n` vertices and `m` edges. Both multi-edges and self-loops are allowed.
+ 2. Identify vertex pairs between which there is more than one edge.
+ 3. Create a list of edge-groups corresponding to the above. In igraph, edges should be identified based on their index, thus the output is a list of edge index lists.
+ 4. Simplify the multi-edges, but keep self-loops. The resulting graph should have edge weights which are equal to the edge multiplicity in the original graph.
+
+Suggested parameters: `n=20`, `m=60`.
+
+
+## Isomorphic duplicates
+
+Generate 1000 random graphs with 5 vertices and 5 edges. Remove isomorphic duplicates from the result list.
+
+
+# Network analysis
 
 ## Clique percolation
 
@@ -24,16 +41,6 @@ The task:
  1. Write a function that implements clique percolation for arbitrary `k`. 
  2. Compute the result for `k=3` for the karate club network. 
  3. Visualize it, making sure to handle overlapping communities correctly.
-
-
-## Identifying multi-edges
-
- 1. Create a random multigraph with `n` vertices and `m` edges. Both multi-edges and self-loops are allowed.
- 2. Identify vertex pairs between which there is more than one edge.
- 3. Create a list of edge-groups corresponding to the above. In igraph, edges should be identified based on their index, thus the output is a list of edge index lists.
- 4. Simplify the multi-edges, but keep self-loops. The resulting graph should have edge weights which are equal to the edge multiplicity in the original graph.
-
-Suggested parameters: `n=20`, `m=60`.
 
 
 ## Assortativity in connected graphs
@@ -59,9 +66,13 @@ Create an undirected preferential attachment graph on `n` vertices, adding `k` e
 Suggested parameters: `n=200`, `k=3`.
 
 
-## Isomorphic duplicates
+# Visualization
 
-Generate 1000 random graphs with 5 vertices and 5 edges. Remove isomorphic duplicates from the result list.
+## Community visualization
+
+ 1. Identify communities in the Zachary karate club network.
+ 2. Visualize the communities.
+ 3. Add a legend to the plot, showing the index of each community (e.g. a numeric label for each community colour).
 
 
 ## Voronoi partitions
@@ -93,6 +104,17 @@ Visualize the eigenvector centrality in the Zachary karate club network by makin
  5. Same visualization as above, but now vertex and edge betweenness values should be scaled together (i.e. they should be comparable to each other). Add a colour bar as plot legend. Label the plot with the description "Edge and vertex betweenness".
 
 
-## Connected components
+## Custom edge shapes
 
-Implement finding (weakly) connected components from scratch. Do not use the library's built-in connected component finder.
+This is to test the flexibility of the visualization API.
+
+ 1. Plot a small graph with all edges being drawn as S-shaped squiggly lines.
+ 2. Plot a directed graph so that reciprocal edges are curved (i.e. they do not overlap) but unidirectional edges are straight.
+ 3. Plot a directed graph so that reciprocal edges are represented as straight bidirectional arrows, while unidirectional edges are represented as straight unidirectional arrows.
+ 4. Plot a bipartite graph in the style of a Sankey diagram. The two partitions should be laid out in two columns, left and right. The edges should be thick smoothly curving lines, with a horizontal tangent at both ends.
+
+
+## Custom vertex shapes
+
+ 1. Plot a 3-cycle graph so that the vertices are a disk, a square and a triangle.
+ 2. Plot a simple food web so that the vertices are images of the plants and animals. Choose your food web so that it is acyclic, and use the Sugiyama layout. Example: https://www.azolifesciences.com/article/Threats-in-the-Food-Chain.aspx
