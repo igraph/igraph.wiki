@@ -151,3 +151,8 @@ The basic idea of hierarchical edge bundling is:
  - Lay out the vertices on a circle, and use a radial layout of the clustering tree to guide edge shapes
 
 There are many descriptions of the technique on the internet. @szhorvat provides a description as well as a Mathematica implementation here:  https://mathematica.stackexchange.com/q/55367/12
+
+
+## Visualize an Eulerian path
+
+Take an Eulerian graph (for example, octaherdal graph), and visualize an Eulerian cycle by colouring the edges along the cycle using a gradient colour map.
