@@ -156,3 +156,13 @@ There are many descriptions of the technique on the internet. @szhorvat provides
 ## Visualize an Eulerian path
 
 Take an Eulerian graph (for example, octaherdal graph), and visualize an Eulerian cycle by colouring the edges along the cycle using a gradient colour map.
+
+
+## Graph atlas, connected components
+
+This is inspired by a [networkx example](https://networkx.org/documentation/stable/auto_examples/graphviz_layout/plot_atlas.html#sphx-glr-auto-examples-graphviz-layout-plot-atlas-py)
+
+ 1. Take graphs 53 through 208 from the graph atlas. These are all 6-vertex graphs.
+ 2. Filter the connected ones.
+ 3. Create their disjoint union, obtaining a many-component graph.
+ 4. Plot the graph so that each connected component has a different colour.
