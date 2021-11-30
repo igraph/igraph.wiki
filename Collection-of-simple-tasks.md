@@ -10,6 +10,10 @@ Please edit this wiki page, and insert solutions to these little exercises using
 
 Implement finding (weakly) connected components from scratch. Do not use the library's built-in connected component finder.
 
+## Mean neighbour degree
+
+ 1. Write a function to compute the mean degree of the `k`th order neighbourhood of each vertex, excluding the degree of the vertex itself. Write this function from scratch.
+ 2. Compute the result of the the karate club network for `k=1` and `k=2`. 
 
 ## Identifying multi-edges
 
