@@ -1,4 +1,10 @@
 
+## Community visualization
+
+ 1. Identify communities in the Zachary karate club network.
+ 2. Visualize the communities.
+ 3. Add a legend to the plot, showing the index of each community (e.g. a numeric label for each community colour).
+
 ## Identifying multi-edges
 
  1. Create a random multigraph with `n` vertices and `m` edges. Both multi-edges and self-loops are allowed.
@@ -17,6 +23,7 @@ Suggested parameters: `n=20, m=60`.
 
 Suggested parameters: `k=10000, n=30, m=33`.
 
+
 ## Giant component
 
 Create a plot illustrating the giant component phase transition in Erdős-Rényi graphs on `n` vertices. The horizontal axis must be the (edge count) / (vertex count) ratio and range from 0 to 2. The vertical axis must be the fraction of vertices contained within the giant component.
@@ -29,6 +36,19 @@ Suggested parameter: `n=10000`
 Create an undirected preferential attachment graph on `n` vertices, adding `k` edges in each step. Keep removing the highest betweenness vertex until only `n/2` vertices remain. At each step, record the fraction of vertices in the largest component. Plot this value as a function of the number of steps taken.
 
 Suggested parameters: `n=200`, `k=3`.
+
+
+## Isomorphic duplicates
+
+Generate 1000 random graphs with 5 vertices and 5 edges. Remove isomorphic duplicates from the result list.
+
+
+## Voronoi partitions
+
+ 1. Create a _connected_ geometric random graph with `n=100` vertices, cutoff `0.13`. Use rejection sampling to ensure connectedness.
+ 2. Weight the edges by their geometric length.
+ 3. Select three vertices at random. These are our centrepoints.
+ 4. For each centrepoint, identify the group of vertices which are closer to it (in graph distance) than to the others. This gives a partitioning of the vertices. Plot the partitions. The plot should use the original coordinates of the geometric random graph.
 
 
 ## Visualize cliques
