@@ -131,3 +131,13 @@ This is to test the flexibility of the visualization API.
  1. Plot a 3-cycle graph so that the vertices are a disk, a square and a triangle.
  2. Plot a two-path with the first vertex being a tall rectangle and the second a wide rectangle. Both vertices should be labelled underneath. Is label positioning taking into account the vertex shape?
  3. Plot a simple food web so that the vertices are images of the plants and animals. Choose your food web so that it is acyclic, and use the Sugiyama layout. Example: https://www.azolifesciences.com/article/Threats-in-the-Food-Chain.aspx
+
+
+## Implement hierarchical edge bundling
+
+The basic idea of hierarchical edge bundling is:
+
+ - Compute a hierarchical clustering of the graph
+ - Lay out the vertices on a circle, and use a radial layout of the clustering tree to guide edge shapes
+
+There are many descriptions of the technique on the internet. @szhorvat provides a description as well as a Mathematica implementation here:  https://mathematica.stackexchange.com/q/55367/12
