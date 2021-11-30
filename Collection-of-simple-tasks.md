@@ -130,6 +130,7 @@ This is to test the flexibility of the visualization API.
  4. Plot a directed graph so that reciprocal edges are represented as straight bidirectional arrows, while unidirectional edges are represented as straight unidirectional arrows.
  5. Plot this multigraph so that simple edges are straight and multi-edges are curved: `1-2, 1-2, 1-2, 2-3, 3-1, 3-1`.
  6. Plot a bipartite graph in the style of a Sankey diagram. The two partitions should be laid out in two columns, left and right. The edges should be thick smoothly curving lines, with a horizontal tangent at both ends.
+ 7. Visualize a graph without drawing the edges. Vertices should be drawn as usual, retaining all possibilities for vertex shape customization.
 
 
 ## Custom vertex shapes
