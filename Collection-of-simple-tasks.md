@@ -166,3 +166,12 @@ This is inspired by a [networkx example](https://networkx.org/documentation/stab
  2. Filter the connected ones.
  3. Create their disjoint union, obtaining a many-component graph.
  4. Plot the graph so that each connected component has a different colour.
+
+
+## Highlight path, dashed lines
+
+Find a longest shortest path (diameter path) in the karate club network. Visualize this graph so that this path is shown:
+
+ - thicker than other edges
+ - in a different colour
+ - drawn as a dashed line
