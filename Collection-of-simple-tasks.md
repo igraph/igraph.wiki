@@ -6,13 +6,19 @@ Please edit this wiki page, and insert solutions to these little exercises using
 
 # Basic tasks and algorithms
 
-## Vertex attribute
+## Vertex attributes
 
 Add a new numerical vertex attribute which is the distance of the respective vertex from a given vertex `v`.
 
 ## Connected components
 
 Implement finding (weakly) connected components from scratch. Do not use the library's built-in connected component finder.
+
+## Vertex cover
+
+Find a single minimum vertex cover of a graph.
+
+Implementation hints: Every minimum vertex cover is a complement of a maximum independent vertex set. An independent vertex set is a clique in the complement graph.
 
 ## Mean neighbour degree
 
