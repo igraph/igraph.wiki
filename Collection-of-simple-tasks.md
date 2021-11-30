@@ -81,22 +81,22 @@ Create an undirected preferential attachment graph on `n` vertices, adding `k` e
 
 Suggested parameters: `n=200`, `k=3`.
 
-
-# Visualization
-
-## Community visualization
-
- 1. Identify communities in the Zachary karate club network.
- 2. Visualize the communities.
- 3. Add a legend to the plot, showing the index of each community (e.g. a numeric label for each community colour).
-
-
 ## Voronoi partitions
 
  1. Create a _connected_ geometric random graph with `n=100` vertices, cutoff `0.13`. Use rejection sampling to ensure connectedness.
  2. Weight the edges by their geometric length.
  3. Select three vertices at random. These are our centrepoints.
  4. For each centrepoint, identify the group of vertices which are closer to it (in graph distance) than to the others. This gives a partitioning of the vertices. Plot the partitions. The plot should use the original coordinates of the geometric random graph.
+
+
+# Visualization
+
+## Community visualization
+
+ 1. Identify communities in the Zachary karate club network.
+ 2. Visualize the communities in whichever way is simplest.
+ 3. Add a legend to the plot, showing the index of each community (e.g. a numeric label for each community colour).
+ 4. Visualize the communities specifically by assigning a different colour to each community (both to edges and vertices). Edges running between communities should be grey.
 
 
 ## Visualize cliques
