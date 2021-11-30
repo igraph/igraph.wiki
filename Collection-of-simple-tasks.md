@@ -42,6 +42,11 @@ Generate 1000 random graphs with 5 vertices and 5 edges. Remove isomorphic dupli
 
 Compute the block-cut tree of a graph, and visualize it. The tree should be stored as a graph object. It should have a vertex attribute which stores the cut vertex names, or the blocks (as vertex sets). When visualizing the tree, use this attribute for labelling the vertices.
 
+## Local complement
+
+Create a new graph `g2` based on an existing one `g` so that two neighbours of a vertex `v` in `g` will be connected in `g2` precisely when they are not connected in `g`.
+
+
 # Network analysis
 
 ## Clique percolation
