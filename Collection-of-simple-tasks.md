@@ -87,3 +87,7 @@ Visualize the eigenvector centrality in the Zachary karate club network by makin
  4. Colour vertices and edges based on their betweenness value, using a gradient scale. Vertex and edge betweenness should be scaled to their respective colour scales separately.
  5. Same visualization as above, but now vertex and edge betweenness values should be scaled together (i.e. they should be comparable to each other). Add a colour bar as plot legend. Label the plot with the description "Edge and vertex betweenness".
 
+
+## Connected components
+
+Implement finding (weakly) connected components from scratch. Do not use the library's built-in connected component finder.
