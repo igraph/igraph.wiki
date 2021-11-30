@@ -5,6 +5,7 @@
  2. Visualize the communities.
  3. Add a legend to the plot, showing the index of each community (e.g. a numeric label for each community colour).
 
+
 ## Identifying multi-edges
 
  1. Create a random multigraph with `n` vertices and `m` edges. Both multi-edges and self-loops are allowed.
@@ -56,6 +57,11 @@ Generate 1000 random graphs with 5 vertices and 5 edges. Remove isomorphic dupli
  1. Identify all 4-cliques in the Zachary karate club network. There are 11 in total.
  2. Create a figure with 11 subplots, each showing one clique highlighted in the graph in whatever way.
  3. Same as above, but this time the highlighting should be done by using a separate style for both the vertices and edges contained within the clique.
+
+
+## Visualize vertex properties using size
+
+Visualize the eigenvector centrality in the Zachary karate club network by making the area (not radius) of each vertex be proportional to its centrality.
 
 
 ## Visualize vertex and edge properties using colour
