@@ -6,6 +6,21 @@
  3. Add a legend to the plot, showing the index of each community (e.g. a numeric label for each community colour).
 
 
+## Clique percolation
+
+The clique percolation method can identify overlapping communities. It proceeds like this:
+
+ - Find all `k`-cliques.
+ - Two cliques that overlap in at least `k-1` vertices are considered connected.
+ - A community is a connected component of cliques according to the above connectivity rule.
+
+The task:
+
+ 1. Write a function that implements clique percolation for arbitrary `k`. 
+ 2. Compute the result for `k=3` for the karate club network. 
+ 3. Visualize it, making sure to handle overlapping communities correctly.
+
+
 ## Identifying multi-edges
 
  1. Create a random multigraph with `n` vertices and `m` edges. Both multi-edges and self-loops are allowed.
@@ -13,7 +28,7 @@
  3. Create a list of edge-groups corresponding to the above. In igraph, edges should be identified based on their index, thus the output is a list of edge index lists.
  4. Simplify the multi-edges, but keep self-loops. The resulting graph should have edge weights which are equal to the edge multiplicity in the original graph.
 
-Suggested parameters: `n=20, m=60`.
+Suggested parameters: `n=20`, `m=60`.
 
 
 ## Assortativity in connected graphs
