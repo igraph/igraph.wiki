@@ -28,11 +28,13 @@ Implement finding (weakly) connected components from scratch. Do not use the lib
 
 Suggested parameters: `n=20`, `m=60`.
 
-
 ## Isomorphic duplicates
 
 Generate 1000 random graphs with 5 vertices and 5 edges. Remove isomorphic duplicates from the result list.
 
+## Block-cut tree
+
+Compute the block-cut tree of a graph, and visualize it. The tree should be stored as a graph object. It should have a vertex attribute which stores the cut vertex names, or the blocks (as vertex sets). When visualizing the tree, use this attribute for labelling the vertices.
 
 # Network analysis
 
