@@ -111,6 +111,7 @@ Caching of commonly needed graph properties (such as multigraph, loops, connecte
 - Could we use `igraph_get_adjlist` instead of `igraph_adjlist_init` to get the `adjlist` for a graph? That way, `adjlist_init` could represent creating an empty adjacency list for a specific number of nodes, which is now done by `igraph_adjlist_init_empty`. We would then also have `igraph_get_adjlist_complement` instead of `igraph_adjlist_init_complementer`. For consistency, we could then also have `igraph_get_inclist`. A similar `igraph_inclist_init` does not make any sense, since an empty `inclist` does not make any sense.
 - In line with the previous suggestion, could we rename `igraph_isoclass` to `igraph_get_isoclass` and `igraph_isoclass_create` to `igraph_isoclass`? That is at least consistent with tht previously suggested principle that with `get` it gets another representation, while without `get` it is interpreted as a constructor.
 - Could we change `igraph_strvector` to simply be based on the general `igraph_vector` pmt to simplify things? Or at least change the name to be consistent with it (i.e. `igraph_vector_str` instead of `igraph_strvector`)?
+- Should we replace `father` with the more neutral `parent` throughout?
 
 ### Non API changes:
 - We have three `igraph_sample_` functions in `igraph_games.h`. Should they not belong to `igraph_random`? This does not affect the API directly, but it begs a bit the question how such sample functions relate to the actual RNG.
