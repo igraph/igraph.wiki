@@ -83,6 +83,7 @@ Caching of commonly needed graph properties (such as multigraph, loops, connecte
 - Could we introduce`igraph_all_mutual_edges` to check whether all edges are mutual?
 - We should remove the `eids` option in `igraph_get_adjacency`.
 - Do we really need `igraph_sort_vertex_ids_by_degree`? It seems a hugely specific function, is used only once, and can trivially be replaced by a few elementary functions. For some reason I don't see the documentation, although it does seem to be documented.
+- Is the name `subcomponent` commonly known to designate the component of a specific vertex? If not, perhaps we could use something like `vertex_component` instead?
 
 ### Non API changes:
 - We have three `igraph_sample_` functions in `igraph_games.h`. Should they not belong to `igraph_random`? This does not affect the API directly, but it begs a bit the question how such sample functions relate to the actual RNG.
