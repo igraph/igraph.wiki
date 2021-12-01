@@ -81,6 +81,7 @@ Caching of commonly needed graph properties (such as multigraph, loops, connecte
 - Could we introduce `igraph_has_loop_edges` to check if graph has any loops, similar to `igraph_has_multiple_edges`? This now not directly possible. That way, `igraph_is_simple = !igraph_has_loop_edges && !igraph_has_multiple_edges`.
 - Could we rename `igraph_is_mutual` to `igraph_is_mutual_edge`?
 - Could we introduce`igraph_all_mutual_edges` to check whether all edges are mutual?
+- We should remove the `eids` option in `igraph_get_adjacency`.
 
 ### Non API changes:
 - We have three `igraph_sample_` functions in `igraph_games.h`. Should they not belong to `igraph_random`? This does not affect the API directly, but it begs a bit the question how such sample functions relate to the actual RNG.
