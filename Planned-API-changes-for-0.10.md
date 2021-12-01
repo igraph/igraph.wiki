@@ -112,6 +112,7 @@ Caching of commonly needed graph properties (such as multigraph, loops, connecte
 - In line with the previous suggestion, could we rename `igraph_isoclass` to `igraph_get_isoclass` and `igraph_isoclass_create` to `igraph_isoclass`? That is at least consistent with tht previously suggested principle that with `get` it gets another representation, while without `get` it is interpreted as a constructor.
 - Could we change `igraph_strvector` to simply be based on the general `igraph_vector` pmt to simplify things? Or at least change the name to be consistent with it (i.e. `igraph_vector_str` instead of `igraph_strvector`)?
 - Should we replace `father` with the more neutral `parent` throughout?
+- Should we also add a `igraph_dfs_simple` similar to `igraph_bfs_simple`?
 
 ### Non API changes:
 - We have three `igraph_sample_` functions in `igraph_games.h`. Should they not belong to `igraph_random`? This does not affect the API directly, but it begs a bit the question how such sample functions relate to the actual RNG.
