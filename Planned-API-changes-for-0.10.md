@@ -109,8 +109,7 @@ Caching of commonly needed graph properties (such as multigraph, loops, connecte
 
   For some reason this only involves shortest paths, isomorphisms and getting alternative representations of a graph. Could we perhaps restrict this to representing other graphs, for which this makes sense, since without the `get` it would refer to constructing a graph based on such representations. We could then make the others simply `igraph_isomorphisms`, `igraph_all_shortest_paths`, etc.
 - Could we use `igraph_get_adjlist` instead of `igraph_adjlist_init` to get the `adjlist` for a graph? That way, `adjlist_init` could represent creating an empty adjacency list for a specific number of nodes, which is now done by `igraph_adjlist_init_empty`. We would then also have `igraph_get_adjlist_complement` instead of `igraph_adjlist_init_complementer`. For consistency, we could then also have `igraph_get_inclist`. A similar `igraph_inclist_init` does not make any sense, since an empty `inclist` does not make any sense.
-
-
+- Could we change `igraph_strvector` to simply be based on the general `igraph_vector` pmt to simplify things? Or at least change the name to be consistent with it (i.e. `igraph_vector_str` instead of `igraph_strvector`)?
 
 ### Non API changes:
 - We have three `igraph_sample_` functions in `igraph_games.h`. Should they not belong to `igraph_random`? This does not affect the API directly, but it begs a bit the question how such sample functions relate to the actual RNG.
