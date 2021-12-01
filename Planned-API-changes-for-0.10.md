@@ -84,7 +84,33 @@ Caching of commonly needed graph properties (such as multigraph, loops, connecte
 - We should remove the `eids` option in `igraph_get_adjacency`.
 - Do we really need `igraph_sort_vertex_ids_by_degree`? It seems a hugely specific function, is used only once, and can trivially be replaced by a few elementary functions. For some reason I don't see the documentation, although it does seem to be documented.
 - Is the name `subcomponent` commonly known to designate the component of a specific vertex? If not, perhaps we could use something like `vertex_component` instead?
-- At the moment `igraph_laplacian` supports creating both a full and a sparse matrix in a single argument, which contrasts with `igraph_get_adjacency`. In addition, the naming is inconsistent, should it not be called `igraph_get_laplacian`? On the other hand, it is called only `igraph_get_adjacency` because `igraph_adjacency` already refers to the constructor of a `igraph_t` based on an adjacency matrix. Nonetheless, it might be good to review this.
+- At the moment `igraph_laplacian` supports creating both a full and a sparse matrix in a single argument, which contrasts with `igraph_get_adjacency`. In addition, the naming is inconsistent, should it not be called `igraph_get_laplacian`? On the other hand, it is called only `igraph_get_adjacency` because `igraph_adjacency` already refers to the constructor of a `igraph_t` based on an adjacency matrix. Nonetheless, it might be good to review this. These are the existing functions that start with `igraph_get`, we could review:
+    * `igraph_get_edgelist`
+    * `igraph_get_sparsemat`
+    * `igraph_get_eid`
+    * `igraph_get_eids_multi`
+    * `igraph_get_eids`
+    * `igraph_get_isomorphisms_vf2`
+    * `igraph_get_subisomorphisms_vf2`
+    * `igraph_get_incidence`
+    * `igraph_get_adjacency`
+    * `igraph_get_adjacency_sparse`
+    * `igraph_get_stochastic`
+    * `igraph_get_stochastic_sparsemat`
+    * `igraph_get_all_shortest_paths`
+    * `igraph_get_shortest_paths_bellman_ford`
+    * `igraph_get_shortest_paths_dijkstra`
+    * `igraph_get_shortest_paths`
+    * `igraph_get_shortest_path_bellman_ford`
+    * `igraph_get_shortest_path_dijkstra`
+    * `igraph_get_all_shortest_paths_dijkstra`
+    * `igraph_get_shortest_path`
+    * `igraph_get_all_simple_paths`
+
+  For some reason this only involves shortest paths, isomorphisms and getting alternative representations of a graph. Could we perhaps restrict this to representing other graphs, for which this makes sense, since without the `get` it would refer to constructing a graph based on such representations. We could then make the others simply `igraph_isomorphisms`, `igraph_all_shortest_paths`, etc.
+- Could we use `igraph_get_adjlist` instead of `igraph_adjlist_init` to get the `adjlist` for a graph? That way, `adjlist_init` could represent creating an empty adjacency list for a specific number of nodes, which is now done by `igraph_adjlist_init_empty`. We would then also have `igraph_get_adjlist_complement` instead of `igraph_adjlist_init_complementer`. For consistency, we could then also have `igraph_get_inclist`. A similar `igraph_inclist_init` does not make any sense, since an empty `inclist` does not make any sense.
+
+
 
 ### Non API changes:
 - We have three `igraph_sample_` functions in `igraph_games.h`. Should they not belong to `igraph_random`? This does not affect the API directly, but it begs a bit the question how such sample functions relate to the actual RNG.
