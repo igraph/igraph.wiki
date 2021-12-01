@@ -1,1 +1,1 @@
-This page was moved to the [Stimulus repository](https://github.com/igraph/stimulus/docs/index.mdx).
+This page was moved to the [Stimulus repository](https://github.com/igraph/stimulus/blob/main/docs/index.mdx#introduction).
