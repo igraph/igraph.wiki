@@ -6,6 +6,7 @@ This wiki contains useful information for `igraph` development.
  - [[Documentation guidelines]]
  - [[Checklist for new (and old) functions]]
  - [[How to write unit tests?]]
+ - [[Design principles for functions]]
 
 Tutorials:
 
