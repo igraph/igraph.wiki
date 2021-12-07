@@ -46,6 +46,10 @@ Compute the block-cut tree of a graph, and visualize it. The tree should be stor
 
 Create a new graph `g2` based on an existing one `g` so that two neighbours of a vertex `v` in `g` will be connected in `g2` precisely when they are not connected in `g`.
 
+## Strahler stream order
+
+Write a function that computes [the Strahler stream order](https://en.wikipedia.org/wiki/Strahler_number) of each node in a directed out-tree. The function should verify that the input is valid (i.e. it is actually an out-tree).
+
 
 # Network analysis
 
