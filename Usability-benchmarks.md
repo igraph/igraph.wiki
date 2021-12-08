@@ -4,7 +4,7 @@ These little exercises will be solved using various graph libraries in various p
 
 ----
 
-**GitHub for igraph's high-level interfaces:**
+**GitHub issues for igraph's high-level interfaces:**
 
  - R: https://github.com/igraph/rigraph/issues/497
  - Python: https://github.com/igraph/python-igraph/issues/469
