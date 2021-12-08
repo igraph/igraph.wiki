@@ -6,9 +6,16 @@ These little exercises will be solved using various graph libraries in various p
 
 **GitHub issues for igraph's high-level interfaces:**
 
- - R: https://github.com/igraph/rigraph/issues/497
- - Python: https://github.com/igraph/python-igraph/issues/469
- - Mathematica: 
+ - [ ] R: https://github.com/igraph/rigraph/issues/497
+ - [ ] Python: https://github.com/igraph/python-igraph/issues/469
+ - [ ] Mathematica: 
+
+**Other systems to compare to:**
+
+ - [ ] networkx
+ - [ ] SageMath
+ - [ ] Maple
+ - ???
 
 ----
 
