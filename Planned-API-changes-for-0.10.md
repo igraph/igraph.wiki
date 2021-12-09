@@ -26,7 +26,7 @@ We will break a significant part of the API in version 0.10 when we finally tran
   _TN_: If we have iterators, they need to make a copy anyway.
 
   Keep an eye on benchmarks, make sure there's no severe performance impact.
-  
+
 - [ ] `igraph_contract_vertices()` and `igraph_simplify()` simply throw away the vertex / edge attributes if the user specifies no attribute combination object, even for unaffected vertices / edges. We should evaluate whether this makes sense -- maybe it would be better to keep the "first" attribute from any groups of vertices / edges that are merged into one during these operations, or make it possible for the attribute handler to specify "null values" for the attribute types and then use the null values whenever multiple vertices / edges are merged into a single one (while keeping the vertex / edge attributes for cases when the original vertex / edge is unaffected by the operation).
 - [ ] `igraph_to_undirected()` is inconsistent w.r.t. the handling of edge attributes. When the mode is `IGRAPH_TO_UNDIRECTED_EACH` and the user specifies no attribute combination object, the edge attributes are copied to the new graph verbatim. When the mode is anything else and there is no attribute combination object, the edge attributes are discarded. The behaviour should not depend on the `mode` argument.
 - [ ] `igraph_get_stochastic()` returns the stochastic adjacency matrix of a graph as a _dense_ matrix and it requires an _initialized_ matrix object. `igraph_get_stochastic_sparsemat()` returns the same matrix as a _sparse_ matrix and it requires an _uninitialized_ matrix object. This is inconsistent, but maybe it can be explained with how sparse matrices are constructed in general, in which case it is okay but needs to be emphasized.
@@ -38,28 +38,40 @@ Caching of commonly needed graph properties (such as multigraph, loops, connecte
 ## Suggestions that should be discussed
 
 - Some functions like `hub_and_authority_scores` take an `igraph_arpack_options_t`, which makes the interface harder to understand than necessary. Can't we just set the default options?
-  - *TN*: sometimes you need to override the default ARPACK options if the algorithm does not converge and you want to increase the maximum number of iterations. This is the most typical use-case. It also provides some statistics about the last ARPACK operation upon returning from the function. Not sure if anyone have used these ever, though. I'd actually like to hide the fact that we are using ARPACK, but the convergence can really be problematic in certain graphs and it is good if the user has an escape hatch to tweak ARPACK's behaviour. 
+  - *TN*: sometimes you need to override the default ARPACK options if the algorithm does not converge and you want to increase the maximum number of iterations. This is the most typical use-case. It also provides some statistics about the last ARPACK operation upon returning from the function. Not sure if anyone have used these ever, though. I'd actually like to hide the fact that we are using ARPACK, but the convergence can really be problematic in certain graphs and it is good if the user has an escape hatch to tweak ARPACK's behaviour.
   - *SzH:* Agreed.
   - *DN:* Can we accept a NULL pointer to use default options? Then users can first try it without knowing about ARPACK, and then tweak if they have to.
+  - **Decision:** Allow `NULL`.
 - Should `igraph_decompose_destroy()` exist as a separate function for `vector_ptr` destruction? Shouldn't the general `vector_ptr` destructors handle it?
+   - *SzH*: This is not about `decompose` but about lists of `igraph_t` objects. So why tie it to `decompose`?
+   - **Decision:**  This will be discussed together with the type-specific "pointer vectors". We will have an "graph list" type and `decompose_destroy` will be eventually replaced (initially deprecated) by the destructor of that type. **More discussion later when new types are introduced.**
 - Do we need `igraph_order_t`? It is used to signify increasing / decreasing sorting order. Since it's a two-values enum, we could simply use a boolean instead. Right now some functions use a boolean and some `igraph_order_t`. This should be made consistent across the library.
-  - *TN*: two-value enums are used for readability; i.e. it is easier to see that `some_igraph_func(g, IGRAPH_DESCENDING)` does something in descending order than `some_igraph_func(g, 0)`, that's why I typically write the latter as `some_igraph_func(g, /* reversed = */ 0)`. This reasoning applies to all two-valued enums in the API. 
+  - *TN*: two-value enums are used for readability; i.e. it is easier to see that `some_igraph_func(g, IGRAPH_DESCENDING)` does something in descending order than `some_igraph_func(g, 0)`, that's why I typically write the latter as `some_igraph_func(g, /* reversed = */ 0)`. This reasoning applies to all two-valued enums in the API.
   - *SzH:* The above was not my suggestion, but shall we make all functions use `igraph_order_t` then? Can someone add the list of affected functions here? Are there any which use Booleans but "True" represents ascending, and not descending (i.e. the opposite of the numerical values in `igraph_order_t`)?
+  - **Decision:** Replace order-controlling booleans with an `order_t` everywhere.
 - Shouldn't similarity functions (i.e. `cocitation`, `bibcoupling`, `jaccard`, `dice`) return `igraph_sparsemat_t` instead of `igraph_matrix_t`? These functions are now listed in `igraph_cocitation.h`, perhaps this should also be changed to `igraph_similarity.h`? We can then also create a `src/similarity` and split `cocitation.c` into the various similarity functions.
   - *SzH:* I support using sparse matrices. No comment on code reorganization.
+  - **Decision:** Do introduce a sparse version. Maybe deprecate the dense **later** if it is clear that it is not necessary (to be seen, from experience, if dense one is useful in the long term).
 - Should we remove all internal use of `igraph_spmatrix_t` in favour of `igraph_sparsemat_t`, and deprecate the function?
   - *TN*: `igraph_spmatrix_t` is already marked as deprecated in the entire `develop` branch. The only function that uses it is `igraph_get_adjacency_sparse()`, which is also marked as deprecated. We can remove these in 0.11.
+  - `igraph_get_adjacency_sparse()` returns a `spmatrix_t` right now. This function will need to change in 0.10—return a `sparsemat_t`.
+  - Naming convention: sparse variant of functions have `_sparse` suffix.
+  - **Decision:** All agree.
 - `IGRAPH_TOTAL` of `igraph_neimode_t` is never used, I think we can simply remove it?
   - *TN*: It's simply an alias to `IGRAPH_ALL` and I think it never gained much popularity. We can remove it.
   - *SzH:* +1.
-- `igraph_get_adjacency_sparse` should perhaps be called `igraph_get_adjacency_sparsemat`, and per the above point, return a `igraph_sparsemat_t` instead of `igraph_spmatrix_t`?
-  - *TN*: We should keep `igraph_get_adjacency_sparse()` as it is already marked as deprecated, and introduce a new function called `igraph_get_adjacency_sparsemat()`. We can then remove `igraph_get_adjacency_sparse()` in 0.11.
+  - **Decision:** All agree. `IGRAPH_TOTAL` removed in version 0.10.
+
 - We previously discussed creating a special `igraph_vector_of_vector_int_t` in addition to the general `igraph_vector_ptr_t` that would always contains only `igraph_vector_int_t`. This would simplify some of the aspects of ownership and memory management. It seems like a good opportunity to make that transition for 0.10. I can't find where we discussed this previously, perhaps we never put this in writing anywhere.
   - *SzH:* I cautiously support this, i.e. adding one vector-holding container for each vector type. I suggest the concise naming `vector_list`, `vector_int_list`, etc., meaning "list of integer vectors".
+  - **Agreed**, but discuss details on another day.
 - Similar to the previous item, should we support creating a special `igraph_vector_of_vector_igraph_t`? There are quite a few functions that use pointer vectors to store multiple graphs.
+   - **All agree**
 - Should `igraph_get_eids(_multi)` perhaps be split in two functions? Essentially it operates in two distinct modes already, and to me it seems cleaner to separate them really into two separate functions `igraph_get_eids` (for the `pairs`) and `igraph_get_eids_path`.
+   - **Decision:** Tamás will look at the low-level functions, and come up with a simple and consistent API where each function has a single purpose.
 - Should `igraph_clusters` be renamed to `igraph_connected_components`, which is the usual name in graph theory? Note that we have `igraph_biconnected_components`.
   - *TN*: I'm in favour; we can keep `igraph_clusters()` as a deprecated alias and remove it in 0.11.
+  - **Agreed.**
 - Should `igraph_tree` be renamed to something like `igraph_kary_tree`? It cannot generate any tree. We _could_ add a function that can generate arbitrary trees, e.g. for a tree or forest on `n` nodes, the input can be a vector `p` of length `n` where `p[i]` is the index of vertex `i`'s parent in the tree. If `p[i] == -1`, there is no parent (it's a root in a forest). This si essentially the parent vector returned by `igraph_bfs/dfs`.
   - *TN*: It took me a while to realize that `kary` is actually k-ary :) Can we call it `igraph_regular_tree` instead? We can then make `igraph_tree` a deprecated alias to it and remove it in 0.11.
   - *SzH*: I am not sure I support the term *"regular"* because it implies that all degrees are the same. In a binary tree, all non-leaf degrees are 3, _except_ at the root, where it is 2. In a regular tree, the root should have degree 3 as well. A quick search seems to indicate that this is indeed how "regular tree" is used most of the time, thought there are exceptions. More literature search needed.
