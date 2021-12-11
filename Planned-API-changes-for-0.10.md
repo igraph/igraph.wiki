@@ -137,6 +137,10 @@ Caching of commonly needed graph properties (such as multigraph, loops, connecte
 - Could we change `igraph_strvector` to simply be based on the general `igraph_vector` pmt to simplify things? Or at least change the name to be consistent with it (i.e. `igraph_vector_str` instead of `igraph_strvector`)?
 - Should we replace `father` with the more neutral `parent` throughout?
 - Should we also add a `igraph_dfs_simple` similar to `igraph_bfs_simple`?
+- Rework LAD subisomorphism finder API:
+  * Add a callback version (callback is invoked for each subisomorphism, and allows for terminating the search)
+  * Remove time limit feature. This should be implemented with callbacks instead, which are more flexible.
+  * Add simplified API which uses vertex and edge colours instead of the more general `domains` specification. Note that later versions of LAD only handle colours anyway.
 
 ### Non API changes:
 - We have three `igraph_sample_` functions in `igraph_games.h`. Should they not belong to `igraph_random`? This does not affect the API directly, but it begs a bit the question how such sample functions relate to the actual RNG.
