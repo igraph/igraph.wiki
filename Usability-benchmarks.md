@@ -29,6 +29,12 @@ Add a new numerical vertex attribute which is the distance of the respective ver
 
 Implement finding (weakly) connected components from scratch. Do not use the library's built-in connected component finder.
 
+## Number of edges incident to each vertex
+
+Write a function that computes how many edges are incident to each vertex. In undirected graphs with self-loops, this is not the same as the degree. An isolated vertex with a self-loop has one incident edge, but it has degree 2.
+
+Create a random graph with `n` vertices and `m` edges, allowing self-loops. Demonstrate the function on it. `n=6`, `m=12` produces a small example that is easy to check visually.
+
 ## Vertex cover
 
 Find a single minimum vertex cover of a graph.
