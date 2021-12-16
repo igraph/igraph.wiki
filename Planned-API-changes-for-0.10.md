@@ -176,6 +176,7 @@ Caching of commonly needed graph properties (such as multigraph, loops, connecte
   * Add a callback version (callback is invoked for each subisomorphism, and allows for terminating the search)
   * Remove time limit feature. This should be implemented with callbacks instead, which are more flexible.
   * Add simplified API which uses vertex and edge colours instead of the more general `domains` specification. Note that later versions of LAD only handle colours anyway.
+- `igraph_cliques_callback` takes the graph, then the size limits, then the callback. `igraph_maximal_cliques_callback` takes the graph, then the callback, then the size limits. We should pick one or the other but not mix them.
 
 ### Non API changes:
 - We have three `igraph_sample_` functions in `igraph_games.h`. Should they not belong to `igraph_random`? This does not affect the API directly, but it begs a bit the question how such sample functions relate to the actual RNG.
