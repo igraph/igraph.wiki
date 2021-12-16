@@ -78,19 +78,54 @@ Caching of commonly needed graph properties (such as multigraph, loops, connecte
 
     What do other systems call this function? networkx: `full_rary_tree`, Mathematica: `KaryTree`, Maple: `CompleteKaryTree`, Sage: `BalancedTree`. Most common is "x-ary" with your favourite choice of "x". While `balanced_tree` is tempting, I note that igraph may not return a truly balanced tree depending on how many vertices are requested. There are two approaches in general: (1) input is number `n` of nodes (networkx, igraph, Mathematica), and depending on `n`, the tree may be incomplete (2) input is number of levels (Sage, Maple), tree is always fully balanced.
   - *SzH*: I would like to have a separate and different `igraph_regular_tree(igraph_integer_t k, igraph_integer_t levels)` function as a special case of `igraph_symmetric_tree()` being implemented in [PR #1859](https://github.com/igraph/igraph/pull/1859)
+  - **Decision:** Rename to `kary_tree`, and add `regular_tree`.
 - `igraph_lattice`:
   * This should be renamed, as it can only create square lattices (in `n` dimensions), but later we will likely have functions for other types of lattices (tri, hex in 2D)
   * There is a proposal for granular periodicity control, which would be API-breaking ([#1375](https://github.com/igraph/igraph/issues/1375))
   * *TN*: we can add a new function with the periodicity control feature, make `igraph_lattice()` be a deprecated frontend to it with identical signature to what we have now, and then remove `igraph_lattice()` in 0.11.
+  * **Decision:** Break it!!! Rename to `rectangular_lattice`, add periodicity control.
 - `igraph_neighbors` and `igraph_degree` should both have fine-grained self-loop controls, just like `igraph_adjlist_init` (count loops zero, one or two times). This is not just a matter of a user-friendly API, but an important need. These three functions (degrees, neighbours, adjlist) are sometimes used together, and certain issues cannot be fixed because right now we cannot match their behaviours. This is necessary e.g. for fixing [#183](https://github.com/igraph/igraph/issues/183) and for allowing VF2 to work on graphs with loops.
+
+   **Decision:** Agree, add loops argument to _public_ version as well.
+   
 - The naming of shortest path length functions is confusing. Most would assume that `igraph_shortest_paths` returns shortest paths. In fact it returns _distances_, i.e. shortest path _lengths_, and not shortest _paths_. [Example of confused user on SO.](https://stackoverflow.com/q/70083722/) The R interface already uses better terminology (`distances` for distances/shortest path lengths, and  `shortest_paths` for paths), and so does the Mathematica interface. This is a proposal to also update the naming in C.
+
+   **Decision:** Agreed.
+   
 - The naming of `igraph_get_incidence()` is not ideal because it deals with _bipartite incidence matrices_. Another (more common) meaning of incidence matrix is the matrix that described the edge-vertex incidence. The edge-vertex incidence matrix is relevant for many applications, such as Kirchhoff's laws / electrical circuits, and we should have it in igraph as well. It would be better to have more specific naming for these functions.
+
+    **Agree:** Rename it. `incidence` --> `bipartite_incidence`, `igraph_get_bipartite_incidence()`.
+
+    These are just throughts, decide on final naming when we add edge-vertex incidence matrix functions:
+
+    `igraph_get_incidence_matrix()` --> edge-vertex incidence matrix
+
+    We do not re-use the name `igraph_get_incidence()` to avoid confusion.
+
 - There are many functions which can potentially generate a very large number of results, such as clique finders and isomorphism finders. For some applications, it is sufficient to return a single result out of the many possible ones. As discussed before, ideally, this would be done with "iterators". However, that is a big and complicated project. As a stopgap measure, shall we introduce an additional parameter that limits the number of returned results? I.e., we can get all cliques, or at most 1 clique, or at most 10 cliques. This is currently achievable with the callback function interface, so this change would only provide a convenience for C users (in high-level languages it's different). Also, for isomorphisms, we already have a way to return a single one (`igraph_isomorphic_vf2` gets one, `igraph_get_isomorphisms_vf2` gets all of them).
+
+   **Agree.**
+
 - We currently have edge and vertex iterators (and sequences). The interface for iterators that is currently used can perhaps be simplified (e.g. `IGRAPH_EIT_NEXT` does the same things as `IGRAPH_VIT_NEXT`). Should we perhaps try to think about the iterator interface and implement that at least for edge and vertex iterators. We won't be able to implement efficient iterators for 0.10, which can be left for 0.11, but this way we might make a start with the implementation.
+
+   **Postpone** to 0.11
+
 - We currently have a few graph "visitors" (BFS,DFS,Random Walk). Perhaps we can implement these in terms of a general "iterator" style, so that we don't need to store all results in vectors, but can simply process this exploration in a streaming fashion? This might be a simple enough process to implement as an iterator to start with.
+
+   **Postpone** as related to iterators, 0.11.
+   
 - Consistent naming for functions that take callbacks? We have `igraph_cliques_callback()`, `maximal_cliques_callback()`, `igraph_motifs_randesu_callback()`, _but_ we have `igraph_isomorphic_function_vf2()` and `igraph_subisomorphic_function_vf2()` instead of `igraph_get_isomorphisms_vf2_callback()` which would fit better into the general naming scheme.
+
+   **Agreed.** At one point write down a naming conventions document.
+
 - Should we remove the `modularity` argument to many community functions? In principle, calculation of modularity of any partition can be done separately, and not all community functions actually optimise this function, and not all community functions return "modularity" as calculated by `igraph_modularity`. It also suggests that modularity is *the* quality function for partition, while it is actually only one of many.
+
+   **Decision:** Case-by-case. E.g. remove from label_prop because it doesn't use modularity internally.
+
 - We have `igraph_split_join_distance` and `igraph_compare_communities` which uses `igraph_community_comparison_t` to select a specific way to compare functions. These should be made uniform preferably (i.e. both implemented in `igraph_compare_communities` or all as separate functions).
+
+   **Skip for now**
+
 - Should we consider changing `game` for "random graph models" to something that is a bit clearer? Using "random graph model" might be  clear but perhaps a bit long. Perhaps simply "random" or something, or "generator" (although this is sometimes also used in other contexts) or "model" is simpler, but I'm not sure if it conveys the intended meaning? We could also use something like `rgm` as an abbreviation, but I am not sure if this is clear.
 - We have `igraph_heap_init_array` but `igraph_vector_init_copy` to construct heaps and vectors respectively from a C array. We should unify that terminology. `igraph_stack`, `igraph_array3`, `igraph_dqueue` and `igraph_matrix` has no such constructor, but it might be useful?
 - It seems we have both `igraph_lsap` and `igraph_maximum_bipartite_matching`. Don't they do the same thing?
