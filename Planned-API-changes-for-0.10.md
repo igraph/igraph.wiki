@@ -1,23 +1,24 @@
 We will break a significant part of the API in version 0.10 when we finally transition from `igraph_vector_t` to `igraph_vector_int_t` (32-bit or 64-bit) to store values that are treated as indices (e.g., vertex or edge indices). We should take this opportunity to also fix any long-standing issues with the current igraph API design. This wiki page lists proposals for additional changes in the API of version 0.10 that are _not_ directly related to the integer transition.
 
+Checked items are the ones that have already been implemented in the `develop` branch. Items without checkboxes have been declared as 'wontfix'.
+
 
 ## Open, _non-wishlist_ issues that imply an API change
 
-- [X] Jaccard and Dice similarity should allow from_vs and to_vs instead of a single vs ([#175](/igraph/igraph/issues/175)).
-- [ ] Handling arbitrary delimiters in edge list files ([#797](https://github.com/igraph/igraph/issues/797)), and / or adding a proper CSV parser with an arbitrary delimiter and a quoting character? **Decision:** Won't fix.
+- [ ] Jaccard and Dice similarity should allow from_vs and to_vs instead of a single vs ([#175](/igraph/igraph/issues/175)).
+- Handling arbitrary delimiters in edge list files ([#797](https://github.com/igraph/igraph/issues/797)), and / or adding a proper CSV parser with an arbitrary delimiter and a quoting character? **Decision:** Won't fix.
 - [ ] BFS/DFS output redesign ([#814](https://github.com/igraph/igraph/issues/814)). Right now the output of the BFS/DFS traversal contains several vectors (`father`, `pred` etc) where the i-th element refers to the i-th vertex, and these vectors contain NaN for unvisited vertices (will change to -1 with the integer transition if nothing changes). I'm not sure if this is the best representation, especially if the graph is very large but the BFS/DFS traverses only a small part of it. The alternative would be to consider the `order` vector as the primary result, and list the parent / predecessor vertices in `father`, `pred` etc in the order the vertices appear in `order`. **Postpone. We break API, need specific proposals for solutions.**
 - [X] `fixed` argument of DrL layout should be removed as it never worked anyway ([#916](https://github.com/igraph/igraph/issues/916))
 - [ ] `VECTOR` and `STR` pollute the C global namespace ([#1001](https://github.com/igraph/igraph/issues/1001)). This is a valid argument; OTOH, working with igraph becomes much more tedious if these were renamed to `IGRAPH_VECTOR` and `IGRAPH_STR`. My proposal was to protect these with a macro named `IGRAPH_PLEASE_DONT_POLLUTE_THE_GLOBAL_NAMESPACE`; users who are concerned with us hijacking `VECTOR` and `STR` could then define this macro before including igraph headers and then get the `IGRAPH_`-prefixed variant.
 - [ ] Multiple problems with `igraph_unfold_tree()` ([#1146](https://github.com/igraph/igraph/issues/1146)), the biggest one being that it accepts multiple roots but does not handle them properly. Another proposal is to return the edge index mapping.
-- [X] Some functions that take an `igraph_bool_t loops` argument should take an enum instead that allows the user to specify whether loops should be counted once, twice or not at all ([#1193](https://github.com/igraph/igraph/issues/1193)).
-- [ ] Callback versions of clique and maximum independent vertex set finder functions ([#1220](https://github.com/igraph/igraph/issues/1220)). **This is not API breaking.**
-- [X] Callbacks should return an `igraph_error_t` to allow errors from callbacks to propagate back to the igraph core, and also for planned termination of the search by the user (by returning `IGRAPH_STOP`) ([#1791](https://github.com/igraph/igraph/issues/1791)). **Supported, but check if doable with Cliquer**
+- [ ] Some functions that take an `igraph_bool_t loops` argument should take an enum instead that allows the user to specify whether loops should be counted once, twice or not at all ([#1193](https://github.com/igraph/igraph/issues/1193)).
+- [X] Callbacks should return an `igraph_error_t` to allow errors from callbacks to propagate back to the igraph core, and also for planned termination of the search by the user (by returning `IGRAPH_STOP`) ([#1791](https://github.com/igraph/igraph/issues/1791)).
 
 
 ## Other problems that we have found on our own
 
 - [ ] It is impossible to retrieve the edge IDs of all the edges between two vertices without knowing in advance how many such edges there are; there should be an obvious way to retrieve all such edge IDs into an integer vector. **Needs API proposal (pls open issue).**
-- [X] Callbacks should be consistent in the sense that they should _maintain_ their ownership over vectors and other dynamically allocated objects passed to the user in the callback; this is because in the vast majority of cases the user is using a callback because he is _not_ interested in storing all the items it receives via the callback. Currently this is not consistent; for instance, the callbacks in `igraph_maximal_clique_callback()` pass a newly allocated vector to the user, and the user is responsible for freeing it if he does not want to hold on to it, which leads to lots of unnecessary allocations and deallocations when the user is simply aggregating something from the cliques (e.g., finding the size of the largest clique).
+- [ ] Callbacks should be consistent in the sense that they should _maintain_ their ownership over vectors and other dynamically allocated objects passed to the user in the callback; this is because in the vast majority of cases the user is using a callback because he is _not_ interested in storing all the items it receives via the callback. Currently this is not consistent; for instance, the callbacks in `igraph_maximal_clique_callback()` pass a newly allocated vector to the user, and the user is responsible for freeing it if he does not want to hold on to it, which leads to lots of unnecessary allocations and deallocations when the user is simply aggregating something from the cliques (e.g., finding the size of the largest clique).
 
   _SzH_: Maybe another way to put it: Will the callback have access to bits of the internal state of the main algorithm? _TN_: Of course, the callback may take this argument as `const`.
 
@@ -33,66 +34,66 @@ We will break a significant part of the API in version 0.10 when we finally tran
 
 ## Caching of graph properties
 
-Caching of commonly needed graph properties (such as multigraph, loops, connected, etc.) is going to require changes to the graph data structure and the "small core" API. It would make sense to do this at the same time, as the project is not very large (not nearly as large as the integer transition).  We still need to open an issue for this and describe a concrete proposal.
+- [ ] Caching of commonly needed graph properties (such as multigraph, loops, connected, etc.) is going to require changes to the graph data structure and the "small core" API. It would make sense to do this at the same time, as the project is not very large (not nearly as large as the integer transition).  We still need to open an issue for this and describe a concrete proposal.
 
 ## Suggestions that should be discussed
 
-- Some functions like `hub_and_authority_scores` take an `igraph_arpack_options_t`, which makes the interface harder to understand than necessary. Can't we just set the default options?
+- [ ] Some functions like `hub_and_authority_scores` take an `igraph_arpack_options_t`, which makes the interface harder to understand than necessary. Can't we just set the default options?
   - *TN*: sometimes you need to override the default ARPACK options if the algorithm does not converge and you want to increase the maximum number of iterations. This is the most typical use-case. It also provides some statistics about the last ARPACK operation upon returning from the function. Not sure if anyone have used these ever, though. I'd actually like to hide the fact that we are using ARPACK, but the convergence can really be problematic in certain graphs and it is good if the user has an escape hatch to tweak ARPACK's behaviour.
   - *SzH:* Agreed.
   - *DN:* Can we accept a NULL pointer to use default options? Then users can first try it without knowing about ARPACK, and then tweak if they have to.
   - **Decision:** Allow `NULL`.
-- Should `igraph_decompose_destroy()` exist as a separate function for `vector_ptr` destruction? Shouldn't the general `vector_ptr` destructors handle it?
+- [ ] Should `igraph_decompose_destroy()` exist as a separate function for `vector_ptr` destruction? Shouldn't the general `vector_ptr` destructors handle it?
    - *SzH*: This is not about `decompose` but about lists of `igraph_t` objects. So why tie it to `decompose`?
    - **Decision:**  This will be discussed together with the type-specific "pointer vectors". We will have an "graph list" type and `decompose_destroy` will be eventually replaced (initially deprecated) by the destructor of that type. **More discussion later when new types are introduced.**
-- Do we need `igraph_order_t`? It is used to signify increasing / decreasing sorting order. Since it's a two-values enum, we could simply use a boolean instead. Right now some functions use a boolean and some `igraph_order_t`. This should be made consistent across the library.
+- [X] Do we need `igraph_order_t`? It is used to signify increasing / decreasing sorting order. Since it's a two-values enum, we could simply use a boolean instead. Right now some functions use a boolean and some `igraph_order_t`. This should be made consistent across the library.
   - *TN*: two-value enums are used for readability; i.e. it is easier to see that `some_igraph_func(g, IGRAPH_DESCENDING)` does something in descending order than `some_igraph_func(g, 0)`, that's why I typically write the latter as `some_igraph_func(g, /* reversed = */ 0)`. This reasoning applies to all two-valued enums in the API.
   - *SzH:* The above was not my suggestion, but shall we make all functions use `igraph_order_t` then? Can someone add the list of affected functions here? Are there any which use Booleans but "True" represents ascending, and not descending (i.e. the opposite of the numerical values in `igraph_order_t`)?
   - **Decision:** Replace order-controlling booleans with an `order_t` everywhere.
-- Shouldn't similarity functions (i.e. `cocitation`, `bibcoupling`, `jaccard`, `dice`) return `igraph_sparsemat_t` instead of `igraph_matrix_t`? These functions are now listed in `igraph_cocitation.h`, perhaps this should also be changed to `igraph_similarity.h`? We can then also create a `src/similarity` and split `cocitation.c` into the various similarity functions.
+- [ ] Shouldn't similarity functions (i.e. `cocitation`, `bibcoupling`, `jaccard`, `dice`) return `igraph_sparsemat_t` instead of `igraph_matrix_t`? These functions are now listed in `igraph_cocitation.h`, perhaps this should also be changed to `igraph_similarity.h`? We can then also create a `src/similarity` and split `cocitation.c` into the various similarity functions.
   - *SzH:* I support using sparse matrices. No comment on code reorganization.
   - **Decision:** Do introduce a sparse version. Maybe deprecate the dense **later** if it is clear that it is not necessary (to be seen, from experience, if dense one is useful in the long term).
-- Should we remove all internal use of `igraph_spmatrix_t` in favour of `igraph_sparsemat_t`, and deprecate the function?
+- [X] Should we remove all internal use of `igraph_spmatrix_t` in favour of `igraph_sparsemat_t`, and deprecate the function?
   - *TN*: `igraph_spmatrix_t` is already marked as deprecated in the entire `develop` branch. The only function that uses it is `igraph_get_adjacency_sparse()`, which is also marked as deprecated. We can remove these in 0.11.
   - `igraph_get_adjacency_sparse()` returns a `spmatrix_t` right now. This function will need to change in 0.10—return a `sparsemat_t`.
   - Naming convention: sparse variant of functions have `_sparse` suffix.
   - **Decision:** All agree.
-- `IGRAPH_TOTAL` of `igraph_neimode_t` is never used, I think we can simply remove it?
+- [ ] `IGRAPH_TOTAL` of `igraph_neimode_t` is never used, I think we can simply remove it?
   - *TN*: It's simply an alias to `IGRAPH_ALL` and I think it never gained much popularity. We can remove it.
   - *SzH:* +1.
   - **Decision:** All agree. `IGRAPH_TOTAL` removed in version 0.10.
 
-- We previously discussed creating a special `igraph_vector_of_vector_int_t` in addition to the general `igraph_vector_ptr_t` that would always contains only `igraph_vector_int_t`. This would simplify some of the aspects of ownership and memory management. It seems like a good opportunity to make that transition for 0.10. I can't find where we discussed this previously, perhaps we never put this in writing anywhere.
+- [ ] We previously discussed creating a special `igraph_vector_of_vector_int_t` in addition to the general `igraph_vector_ptr_t` that would always contains only `igraph_vector_int_t`. This would simplify some of the aspects of ownership and memory management. It seems like a good opportunity to make that transition for 0.10. I can't find where we discussed this previously, perhaps we never put this in writing anywhere.
   - *SzH:* I cautiously support this, i.e. adding one vector-holding container for each vector type. I suggest the concise naming `vector_list`, `vector_int_list`, etc., meaning "list of integer vectors".
   - **Agreed**, but discuss details on another day.
-- Similar to the previous item, should we support creating a special `igraph_vector_of_vector_igraph_t`? There are quite a few functions that use pointer vectors to store multiple graphs.
+- [ ] Similar to the previous item, should we support creating a special `igraph_vector_of_vector_igraph_t`? There are quite a few functions that use pointer vectors to store multiple graphs.
    - **All agree**
-- Should `igraph_get_eids(_multi)` perhaps be split in two functions? Essentially it operates in two distinct modes already, and to me it seems cleaner to separate them really into two separate functions `igraph_get_eids` (for the `pairs`) and `igraph_get_eids_path`.
+- [ ] Should `igraph_get_eids(_multi)` perhaps be split in two functions? Essentially it operates in two distinct modes already, and to me it seems cleaner to separate them really into two separate functions `igraph_get_eids` (for the `pairs`) and `igraph_get_eids_path`.
    - **Decision:** Tamás will look at the low-level functions, and come up with a simple and consistent API where each function has a single purpose.
-- Should `igraph_clusters` be renamed to `igraph_connected_components`, which is the usual name in graph theory? Note that we have `igraph_biconnected_components`.
+- [ ] Should `igraph_clusters` be renamed to `igraph_connected_components`, which is the usual name in graph theory? Note that we have `igraph_biconnected_components`.
   - *TN*: I'm in favour; we can keep `igraph_clusters()` as a deprecated alias and remove it in 0.11.
   - **Agreed.**
-- Should `igraph_tree` be renamed to something like `igraph_kary_tree`? It cannot generate any tree. We _could_ add a function that can generate arbitrary trees, e.g. for a tree or forest on `n` nodes, the input can be a vector `p` of length `n` where `p[i]` is the index of vertex `i`'s parent in the tree. If `p[i] == -1`, there is no parent (it's a root in a forest). This si essentially the parent vector returned by `igraph_bfs/dfs`.
+- [ ] Should `igraph_tree` be renamed to something like `igraph_kary_tree`? It cannot generate any tree. We _could_ add a function that can generate arbitrary trees, e.g. for a tree or forest on `n` nodes, the input can be a vector `p` of length `n` where `p[i]` is the index of vertex `i`'s parent in the tree. If `p[i] == -1`, there is no parent (it's a root in a forest). This si essentially the parent vector returned by `igraph_bfs/dfs`.
   - *TN*: It took me a while to realize that `kary` is actually k-ary :) Can we call it `igraph_regular_tree` instead? We can then make `igraph_tree` a deprecated alias to it and remove it in 0.11.
   - *SzH*: I am not sure I support the term *"regular"* because it implies that all degrees are the same. In a binary tree, all non-leaf degrees are 3, _except_ at the root, where it is 2. In a regular tree, the root should have degree 3 as well. A quick search seems to indicate that this is indeed how "regular tree" is used most of the time, thought there are exceptions. More literature search needed.
 
     What do other systems call this function? networkx: `full_rary_tree`, Mathematica: `KaryTree`, Maple: `CompleteKaryTree`, Sage: `BalancedTree`. Most common is "x-ary" with your favourite choice of "x". While `balanced_tree` is tempting, I note that igraph may not return a truly balanced tree depending on how many vertices are requested. There are two approaches in general: (1) input is number `n` of nodes (networkx, igraph, Mathematica), and depending on `n`, the tree may be incomplete (2) input is number of levels (Sage, Maple), tree is always fully balanced.
   - *SzH*: I would like to have a separate and different `igraph_regular_tree(igraph_integer_t k, igraph_integer_t levels)` function as a special case of `igraph_symmetric_tree()` being implemented in [PR #1859](https://github.com/igraph/igraph/pull/1859)
   - **Decision:** Rename to `kary_tree`, and add `regular_tree`.
-- `igraph_lattice`:
+- [ ] `igraph_lattice`:
   * This should be renamed, as it can only create square lattices (in `n` dimensions), but later we will likely have functions for other types of lattices (tri, hex in 2D)
   * There is a proposal for granular periodicity control, which would be API-breaking ([#1375](https://github.com/igraph/igraph/issues/1375))
   * *TN*: we can add a new function with the periodicity control feature, make `igraph_lattice()` be a deprecated frontend to it with identical signature to what we have now, and then remove `igraph_lattice()` in 0.11.
   * **Decision:** Break it!!! Rename to `rectangular_lattice`, add periodicity control.
-- `igraph_neighbors` and `igraph_degree` should both have fine-grained self-loop controls, just like `igraph_adjlist_init` (count loops zero, one or two times). This is not just a matter of a user-friendly API, but an important need. These three functions (degrees, neighbours, adjlist) are sometimes used together, and certain issues cannot be fixed because right now we cannot match their behaviours. This is necessary e.g. for fixing [#183](https://github.com/igraph/igraph/issues/183) and for allowing VF2 to work on graphs with loops.
+- [ ] `igraph_neighbors` and `igraph_degree` should both have fine-grained self-loop controls, just like `igraph_adjlist_init` (count loops zero, one or two times). This is not just a matter of a user-friendly API, but an important need. These three functions (degrees, neighbours, adjlist) are sometimes used together, and certain issues cannot be fixed because right now we cannot match their behaviours. This is necessary e.g. for fixing [#183](https://github.com/igraph/igraph/issues/183) and for allowing VF2 to work on graphs with loops.
 
    **Decision:** Agree, add loops argument to _public_ version as well.
    
-- The naming of shortest path length functions is confusing. Most would assume that `igraph_shortest_paths` returns shortest paths. In fact it returns _distances_, i.e. shortest path _lengths_, and not shortest _paths_. [Example of confused user on SO.](https://stackoverflow.com/q/70083722/) The R interface already uses better terminology (`distances` for distances/shortest path lengths, and  `shortest_paths` for paths), and so does the Mathematica interface. This is a proposal to also update the naming in C.
+- [ ] The naming of shortest path length functions is confusing. Most would assume that `igraph_shortest_paths` returns shortest paths. In fact it returns _distances_, i.e. shortest path _lengths_, and not shortest _paths_. [Example of confused user on SO.](https://stackoverflow.com/q/70083722/) The R interface already uses better terminology (`distances` for distances/shortest path lengths, and  `shortest_paths` for paths), and so does the Mathematica interface. This is a proposal to also update the naming in C.
 
    **Decision:** Agreed.
    
-- The naming of `igraph_get_incidence()` is not ideal because it deals with _bipartite incidence matrices_. Another (more common) meaning of incidence matrix is the matrix that described the edge-vertex incidence. The edge-vertex incidence matrix is relevant for many applications, such as Kirchhoff's laws / electrical circuits, and we should have it in igraph as well. It would be better to have more specific naming for these functions.
+- [ ] The naming of `igraph_get_incidence()` is not ideal because it deals with _bipartite incidence matrices_. Another (more common) meaning of incidence matrix is the matrix that described the edge-vertex incidence. The edge-vertex incidence matrix is relevant for many applications, such as Kirchhoff's laws / electrical circuits, and we should have it in igraph as well. It would be better to have more specific naming for these functions.
 
     **Agree:** Rename it. `incidence` --> `bipartite_incidence`, `igraph_get_bipartite_incidence()`.
 
@@ -102,7 +103,7 @@ Caching of commonly needed graph properties (such as multigraph, loops, connecte
 
     We do not re-use the name `igraph_get_incidence()` to avoid confusion.
 
-- There are many functions which can potentially generate a very large number of results, such as clique finders and isomorphism finders. For some applications, it is sufficient to return a single result out of the many possible ones. As discussed before, ideally, this would be done with "iterators". However, that is a big and complicated project. As a stopgap measure, shall we introduce an additional parameter that limits the number of returned results? I.e., we can get all cliques, or at most 1 clique, or at most 10 cliques. This is currently achievable with the callback function interface, so this change would only provide a convenience for C users (in high-level languages it's different). Also, for isomorphisms, we already have a way to return a single one (`igraph_isomorphic_vf2` gets one, `igraph_get_isomorphisms_vf2` gets all of them).
+- [ ] There are many functions which can potentially generate a very large number of results, such as clique finders and isomorphism finders. For some applications, it is sufficient to return a single result out of the many possible ones. As discussed before, ideally, this would be done with "iterators". However, that is a big and complicated project. As a stopgap measure, shall we introduce an additional parameter that limits the number of returned results? I.e., we can get all cliques, or at most 1 clique, or at most 10 cliques. This is currently achievable with the callback function interface, so this change would only provide a convenience for C users (in high-level languages it's different). Also, for isomorphisms, we already have a way to return a single one (`igraph_isomorphic_vf2` gets one, `igraph_get_isomorphisms_vf2` gets all of them).
 
    **Agree.**
 
@@ -114,17 +115,21 @@ Caching of commonly needed graph properties (such as multigraph, loops, connecte
 
    **Postpone** as related to iterators, 0.11.
    
-- Consistent naming for functions that take callbacks? We have `igraph_cliques_callback()`, `maximal_cliques_callback()`, `igraph_motifs_randesu_callback()`, _but_ we have `igraph_isomorphic_function_vf2()` and `igraph_subisomorphic_function_vf2()` instead of `igraph_get_isomorphisms_vf2_callback()` which would fit better into the general naming scheme.
+- [ ] Consistent naming for functions that take callbacks? We have `igraph_cliques_callback()`, `maximal_cliques_callback()`, `igraph_motifs_randesu_callback()`, _but_ we have `igraph_isomorphic_function_vf2()` and `igraph_subisomorphic_function_vf2()` instead of `igraph_get_isomorphisms_vf2_callback()` which would fit better into the general naming scheme.
 
    **Agreed.** At one point write down a naming conventions document.
 
-- Should we remove the `modularity` argument to many community functions? In principle, calculation of modularity of any partition can be done separately, and not all community functions actually optimise this function, and not all community functions return "modularity" as calculated by `igraph_modularity`. It also suggests that modularity is *the* quality function for partition, while it is actually only one of many.
+- [ ] Should we remove the `modularity` argument to many community functions? In principle, calculation of modularity of any partition can be done separately, and not all community functions actually optimise this function, and not all community functions return "modularity" as calculated by `igraph_modularity`. It also suggests that modularity is *the* quality function for partition, while it is actually only one of many.
 
    **Decision:** Case-by-case. E.g. remove from label_prop because it doesn't use modularity internally.
 
 - We have `igraph_split_join_distance` and `igraph_compare_communities` which uses `igraph_community_comparison_t` to select a specific way to compare functions. These should be made uniform preferably (i.e. both implemented in `igraph_compare_communities` or all as separate functions).
 
    **Skip for now**
+
+---
+
+Items from this point onwards have not been discussed internally yet.
 
 - Should we consider changing `game` for "random graph models" to something that is a bit clearer? Using "random graph model" might be  clear but perhaps a bit long. Perhaps simply "random" or something, or "generator" (although this is sometimes also used in other contexts) or "model" is simpler, but I'm not sure if it conveys the intended meaning? We could also use something like `rgm` as an abbreviation, but I am not sure if this is clear.
 - We have `igraph_heap_init_array` but `igraph_vector_init_copy` to construct heaps and vectors respectively from a C array. We should unify that terminology. `igraph_stack`, `igraph_array3`, `igraph_dqueue` and `igraph_matrix` has no such constructor, but it might be useful?
@@ -179,5 +184,6 @@ Caching of commonly needed graph properties (such as multigraph, loops, connecte
 - `igraph_cliques_callback` takes the graph, then the size limits, then the callback. `igraph_maximal_cliques_callback` takes the graph, then the callback, then the size limits. We should pick one or the other but not mix them.
 
 ### Non API changes:
+
 - We have three `igraph_sample_` functions in `igraph_games.h`. Should they not belong to `igraph_random`? This does not affect the API directly, but it begs a bit the question how such sample functions relate to the actual RNG.
 - Some `enum`s are not defined in `igraph_constants.h` but in their own headers (e.g. `igraph_edge_type_sw_t`). Do we want to unify that and move all `enum`s to `igraph_constants.h`?
