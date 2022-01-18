@@ -58,7 +58,7 @@ Checked items are the ones that have already been implemented in the `develop` b
   - `igraph_get_adjacency_sparse()` returns a `spmatrix_t` right now. This function will need to change in 0.10—return a `sparsemat_t`.
   - Naming convention: sparse variant of functions have `_sparse` suffix.
   - **Decision:** All agree.
-- [ ] `IGRAPH_TOTAL` of `igraph_neimode_t` is never used, I think we can simply remove it?
+- [X] `IGRAPH_TOTAL` of `igraph_neimode_t` is never used, I think we can simply remove it?
   - *TN*: It's simply an alias to `IGRAPH_ALL` and I think it never gained much popularity. We can remove it.
   - *SzH:* +1.
   - **Decision:** All agree. `IGRAPH_TOTAL` removed in version 0.10.
@@ -70,7 +70,7 @@ Checked items are the ones that have already been implemented in the `develop` b
    - **All agree**
 - [ ] Should `igraph_get_eids(_multi)` perhaps be split in two functions? Essentially it operates in two distinct modes already, and to me it seems cleaner to separate them really into two separate functions `igraph_get_eids` (for the `pairs`) and `igraph_get_eids_path`.
    - **Decision:** Tamás will look at the low-level functions, and come up with a simple and consistent API where each function has a single purpose.
-- [ ] Should `igraph_clusters` be renamed to `igraph_connected_components`, which is the usual name in graph theory? Note that we have `igraph_biconnected_components`.
+- [X] Should `igraph_clusters` be renamed to `igraph_connected_components`, which is the usual name in graph theory? Note that we have `igraph_biconnected_components`.
   - *TN*: I'm in favour; we can keep `igraph_clusters()` as a deprecated alias and remove it in 0.11.
   - **Agreed.**
 - [ ] Should `igraph_tree` be renamed to something like `igraph_kary_tree`? It cannot generate any tree. We _could_ add a function that can generate arbitrary trees, e.g. for a tree or forest on `n` nodes, the input can be a vector `p` of length `n` where `p[i]` is the index of vertex `i`'s parent in the tree. If `p[i] == -1`, there is no parent (it's a root in a forest). This si essentially the parent vector returned by `igraph_bfs/dfs`.
