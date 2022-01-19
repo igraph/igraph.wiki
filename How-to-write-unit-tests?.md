@@ -1,4 +1,4 @@
-**Note:** Currently (before the igraph 0.9 release), all new additions should be contributed to the `develop` branch.
+**Note:** Currently (before the igraph 0.10 release), all new additions should be contributed to the `develop` branch.
 
 Prerequsites for this tutorial:
 
