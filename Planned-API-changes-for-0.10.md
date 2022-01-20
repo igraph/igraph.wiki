@@ -17,7 +17,7 @@ Checked items are the ones that have already been implemented in the `develop` b
 
 ## Other problems that we have found on our own
 
-- [ ] It is impossible to retrieve the edge IDs of all the edges between two vertices without knowing in advance how many such edges there are; there should be an obvious way to retrieve all such edge IDs into an integer vector. **Needs API proposal (pls open issue).**
+- [X] It is impossible to retrieve the edge IDs of all the edges between two vertices without knowing in advance how many such edges there are; there should be an obvious way to retrieve all such edge IDs into an integer vector. **Fixed, we have `igraph_get_all_eids_between()` now.**
 - [ ] Callbacks should be consistent in the sense that they should _maintain_ their ownership over vectors and other dynamically allocated objects passed to the user in the callback; this is because in the vast majority of cases the user is using a callback because he is _not_ interested in storing all the items it receives via the callback. Currently this is not consistent; for instance, the callbacks in `igraph_maximal_clique_callback()` pass a newly allocated vector to the user, and the user is responsible for freeing it if he does not want to hold on to it, which leads to lots of unnecessary allocations and deallocations when the user is simply aggregating something from the cliques (e.g., finding the size of the largest clique).
 
   _SzH_: Maybe another way to put it: Will the callback have access to bits of the internal state of the main algorithm? _TN_: Of course, the callback may take this argument as `const`.
@@ -68,8 +68,9 @@ Checked items are the ones that have already been implemented in the `develop` b
   - **Agreed**, but discuss details on another day.
 - [ ] Similar to the previous item, should we support creating a special `igraph_vector_of_vector_igraph_t`? There are quite a few functions that use pointer vectors to store multiple graphs.
    - **All agree**
-- [ ] Should `igraph_get_eids(_multi)` perhaps be split in two functions? Essentially it operates in two distinct modes already, and to me it seems cleaner to separate them really into two separate functions `igraph_get_eids` (for the `pairs`) and `igraph_get_eids_path`.
+- [X] Should `igraph_get_eids(_multi)` perhaps be split in two functions? Essentially it operates in two distinct modes already, and to me it seems cleaner to separate them really into two separate functions `igraph_get_eids` (for the `pairs`) and `igraph_get_eids_path`.
    - **Decision:** Tamás will look at the low-level functions, and come up with a simple and consistent API where each function has a single purpose.
+   - **Update from Tamás:** `igraph_get_eids()` now takes vertex pairs only; there is a helper function to expand a vertex path vector into a pairlist. `igraph_get_eids_multi()` is gone, but we have `igraph_get_all_eids_between()` instead.
 - [X] Should `igraph_clusters` be renamed to `igraph_connected_components`, which is the usual name in graph theory? Note that we have `igraph_biconnected_components`.
   - *TN*: I'm in favour; we can keep `igraph_clusters()` as a deprecated alias and remove it in 0.11.
   - **Agreed.**
@@ -111,13 +112,14 @@ Checked items are the ones that have already been implemented in the `develop` b
 
    **Postpone** to 0.11
 
-- We currently have a few graph "visitors" (BFS,DFS,Random Walk). Perhaps we can implement these in terms of a general "iterator" style, so that we don't need to store all results in vectors, but can simply process this exploration in a streaming fashion? This might be a simple enough process to implement as an iterator to start with.
+- We currently have a few graph "visitors" (BFS, DFS, random walk). Perhaps we can implement these in terms of a general "iterator" style, so that we don't need to store all results in vectors, but can simply process this exploration in a streaming fashion? This might be a simple enough process to implement as an iterator to start with.
 
    **Postpone** as related to iterators, 0.11.
    
-- [ ] Consistent naming for functions that take callbacks? We have `igraph_cliques_callback()`, `maximal_cliques_callback()`, `igraph_motifs_randesu_callback()`, _but_ we have `igraph_isomorphic_function_vf2()` and `igraph_subisomorphic_function_vf2()` instead of `igraph_get_isomorphisms_vf2_callback()` which would fit better into the general naming scheme.
+- [X] Consistent naming for functions that take callbacks? We have `igraph_cliques_callback()`, `maximal_cliques_callback()`, `igraph_motifs_randesu_callback()`, _but_ we have `igraph_isomorphic_function_vf2()` and `igraph_subisomorphic_function_vf2()` instead of `igraph_get_isomorphisms_vf2_callback()` which would fit better into the general naming scheme.
 
    **Agreed.** At one point write down a naming conventions document.
+   **Update:** `igraph_isomorphic_function_vf2()` and `igraph_subisomorphic_function_vf2()` are now renamed.
 
 - [ ] Should we remove the `modularity` argument to many community functions? In principle, calculation of modularity of any partition can be done separately, and not all community functions actually optimise this function, and not all community functions return "modularity" as calculated by `igraph_modularity`. It also suggests that modularity is *the* quality function for partition, while it is actually only one of many.
 
