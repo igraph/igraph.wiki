@@ -158,7 +158,11 @@ Items from this point onwards have not been discussed internally yet.
 - Should we remove `igraph_local_scan_0`? It is simply equal to `igraph_degree` or `igraph_strength`, so I don't see the benefit of this function. Anyone interested in this will probably use `igraph_degree` and `igraph_strength` anyway, not `igraph_local_scan_0`. Similarly, should we really keep `igraph_local_scan_1_ecount` when people can just use `igraph_local_scan_k_ecount` with `k=1`? Similar remarks can be made for `igraph_local_scan_.*_them`. In addition, `igraph_local_scan_neighborhood_ecount` is not clear what it actually does. Is it using `igraph_local_scan_1_ecount`, or something else? Again, this could be simplified to just use `igraph_local_scan_k_ecount` and make the pre-calculated `neighborhoods` an optional argument.
 - Could we revise whether `RNG_BEGIN` and `RNG_END` are really needed in the C core? They are required to support the R interface basically, getting and putting the RNG state. However, I think these calls can be transferred to the R interface. People using the C interface would be accustomed to seeding an RNG manually anyhow, so for C users it won't be necessary I believe.
 - Could we rename `igraph_count_multiple` to `igraph_edge_multiplicity`?
-- Could we change `igraph_is_multiple` to return `true` (i.e. `1`) for each edge that is part of a multiple instead of only the first one? The current syntax is also not entirely unambiguous: what second edge will be marked as multiple if the "first" multiple edge is not provided in the `igraph_es_t` edge sequence? Additionally, could we change the name to `igraph_is_multiple_edge`?
+- Could we change `igraph_is_multiple` to return `true` (i.e. `1`) for each edge that is part of a multiple instead of only the first one? The current syntax is also not entirely unambiguous: what second edge will be marked as multiple if the "first" multiple edge is not provided in the `igraph_es_t` edge sequence? 
+
+    *SzH*: Related: https://github.com/igraph/rigraph/issues/484
+
+- Additionally, could we change the name to `igraph_is_multiple_edge`?
 - Could we rename `igraph_has_multiple` to `igraph_has_multiple_edges`?
 - Could we rename `igraph_is_loop` to `igraph_is_loop_edge`?
 
