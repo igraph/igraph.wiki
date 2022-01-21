@@ -147,7 +147,13 @@ Items from this point onwards have not been discussed internally yet.
 - Could we change `igraph_is_multiple` to return `true` (i.e. `1`) for each edge that is part of a multiple instead of only the first one? The current syntax is also not entirely unambiguous: what second edge will be marked as multiple if the "first" multiple edge is not provided in the `igraph_es_t` edge sequence? Additionally, could we change the name to `igraph_is_multiple_edge`?
 - Could we rename `igraph_has_multiple` to `igraph_has_multiple_edges`?
 - Could we rename `igraph_is_loop` to `igraph_is_loop_edge`?
+
+   *SzH:* I am not in favour of either of the two renamings, `multiple_edges` or `loop_edges`. I prefer to achieve clarity through consistency rather than verbosity, and I think there is value in short names. "Loop" and "multiple" are already used consistently in the API. If the motivation for this request is to avoid confusion with cycles, just don't ever use the word "loop" to mean cycle anywhere in the docs, variable names or API. 
+
 - Could we introduce `igraph_has_loop_edges` to check if graph has any loops, similar to `igraph_has_multiple_edges`? This now not directly possible. That way, `igraph_is_simple = !igraph_has_loop_edges && !igraph_has_multiple_edges`.
+
+   *SzH:* Can you clarify? Was far as I can tell, `is_simple` is now precisely `!has_loop && !has_multiple`. When does this not work?
+
 - Could we rename `igraph_is_mutual` to `igraph_is_mutual_edge`?
 - Could we introduce`igraph_all_mutual_edges` to check whether all edges are mutual?
 - We should remove the `eids` option in `igraph_get_adjacency`.
