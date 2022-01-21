@@ -177,6 +177,9 @@ Items from this point onwards have not been discussed internally yet.
 - We should remove the `eids` option in `igraph_get_adjacency`.
 - Do we really need `igraph_sort_vertex_ids_by_degree`? It seems a hugely specific function, is used only once, and can trivially be replaced by a few elementary functions. For some reason I don't see the documentation, although it does seem to be documented.
 - Is the name `subcomponent` commonly known to designate the component of a specific vertex? If not, perhaps we could use something like `vertex_component` instead?
+
+    *SzH*: +1
+
 - At the moment `igraph_laplacian` supports creating both a full and a sparse matrix in a single argument, which contrasts with `igraph_get_adjacency`. In addition, the naming is inconsistent, should it not be called `igraph_get_laplacian`? On the other hand, it is called only `igraph_get_adjacency` because `igraph_adjacency` already refers to the constructor of a `igraph_t` based on an adjacency matrix. Nonetheless, it might be good to review this. These are the existing functions that start with `igraph_get`, we could review:
     * `igraph_get_edgelist`
     * `igraph_get_sparsemat`
@@ -200,7 +203,10 @@ Items from this point onwards have not been discussed internally yet.
     * `igraph_get_shortest_path`
     * `igraph_get_all_simple_paths`
 
-  For some reason this only involves shortest paths, isomorphisms and getting alternative representations of a graph. Could we perhaps restrict this to representing other graphs, for which this makes sense, since without the `get` it would refer to constructing a graph based on such representations. We could then make the others simply `igraph_isomorphisms`, `igraph_all_shortest_paths`, etc.
+    For some reason this only involves shortest paths, isomorphisms and getting alternative representations of a graph. Could we perhaps restrict this to representing other graphs, for which this makes sense, since without the `get` it would refer to constructing a graph based on such representations. We could then make the others simply `igraph_isomorphisms`, `igraph_all_shortest_paths`, etc.
+
+    *SzH:* I opened https://github.com/igraph/igraph/issues/1936 before I saw this point in the wiki.
+
 - Could we use `igraph_get_adjlist` instead of `igraph_adjlist_init` to get the `adjlist` for a graph? That way, `adjlist_init` could represent creating an empty adjacency list for a specific number of nodes, which is now done by `igraph_adjlist_init_empty`. We would then also have `igraph_get_adjlist_complement` instead of `igraph_adjlist_init_complementer`. For consistency, we could then also have `igraph_get_inclist`. A similar `igraph_inclist_init` does not make any sense, since an empty `inclist` does not make any sense.
 - In line with the previous suggestion, could we rename `igraph_isoclass` to `igraph_get_isoclass` and `igraph_isoclass_create` to `igraph_isoclass`? That is at least consistent with tht previously suggested principle that with `get` it gets another representation, while without `get` it is interpreted as a constructor.
 - Could we change `igraph_strvector` to simply be based on the general `igraph_vector` pmt to simplify things? Or at least change the name to be consistent with it (i.e. `igraph_vector_str` instead of `igraph_strvector`)?
