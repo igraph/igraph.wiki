@@ -123,9 +123,10 @@ Checked items are the ones that have already been implemented in the `develop` b
    **Agreed.** At one point write down a naming conventions document.
    **Update:** `igraph_isomorphic_function_vf2()` and `igraph_subisomorphic_function_vf2()` are now renamed.
 
-- [ ] Should we remove the `modularity` argument to many community functions? In principle, calculation of modularity of any partition can be done separately, and not all community functions actually optimise this function, and not all community functions return "modularity" as calculated by `igraph_modularity`. It also suggests that modularity is *the* quality function for partition, while it is actually only one of many.
+- [X] Should we remove the `modularity` argument to many community functions? In principle, calculation of modularity of any partition can be done separately, and not all community functions actually optimise this function, and not all community functions return "modularity" as calculated by `igraph_modularity`. It also suggests that modularity is *the* quality function for partition, while it is actually only one of many.
 
    **Decision:** Case-by-case. E.g. remove from label_prop because it doesn't use modularity internally.
+   **Update:** `modularity` argument was removed from `igraph_community_label_propagation()` and `igraph_community_fluid_communities()` because these algorithms clearly do not optimize the modularity. It was kept for `igraph_community_edge_betweenness()`, which does not optimize the modularity _but_ it uses modularity to decide where to "cut" the dendrogram in order to provide a flat clustering.
 
 - We have `igraph_split_join_distance` and `igraph_compare_communities` which uses `igraph_community_comparison_t` to select a specific way to compare functions. These should be made uniform preferably (i.e. both implemented in `igraph_compare_communities` or all as separate functions).
 
