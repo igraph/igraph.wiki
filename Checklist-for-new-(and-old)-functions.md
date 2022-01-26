@@ -20,6 +20,8 @@
 
  - If the algorithm works with weighted graphs, does it require non-negative or strictly positive weights? Does the program check the weight vector for validity (including length and the absence of NaN values)?
 
+ - Could some input parameters lead to integer overflow with disastrous effects (such as segmentation fault)? Use the macros from `math/safe_intop.h` for overflow-safe arithmetic, if necessary. When creating new graphs from an `edges` vector, pay attention to the allocation of this vector. Does it exceed the maximum size?
+
 ### For implementations that use C++
 
  - Make sure to catch any exceptions and translate them to igraph error codes. No exception should escape an `extern "C"` function. Remember that C++ standard library functions may throw exceptions too (e.g. out of memory). `core/exceptions.h` (in particular, the `IGRAPH_HANDLE_EXCEPTIONS` macro therein) can help with this.
