@@ -218,6 +218,7 @@ Items from this point onwards have not been discussed internally yet.
   * Remove time limit feature. This should be implemented with callbacks instead, which are more flexible.
   * Add simplified API which uses vertex and edge colours instead of the more general `domains` specification. Note that later versions of LAD only handle colours anyway.
 - `igraph_cliques_callback` takes the graph, then the size limits, then the callback. `igraph_maximal_cliques_callback` takes the graph, then the callback, then the size limits. We should pick one or the other but not mix them.
+- Low priority suggestion: ensure that all tree generators, such as `tree_game()`, ues `igraph_tree_mode_t` instead of a simple `directed` argument.
 
 ### Non API changes:
 
