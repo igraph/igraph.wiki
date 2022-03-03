@@ -45,9 +45,10 @@ Checked items are the ones that have already been implemented in the `develop` b
   - *SzH:* Agreed.
   - *DN:* Can we accept a NULL pointer to use default options? Then users can first try it without knowing about ARPACK, and then tweak if they have to.
   - **Decision:** Allow `NULL`.
-- [ ] Should `igraph_decompose_destroy()` exist as a separate function for `vector_ptr` destruction? Shouldn't the general `vector_ptr` destructors handle it?
+- [X] Should `igraph_decompose_destroy()` exist as a separate function for `vector_ptr` destruction? Shouldn't the general `vector_ptr` destructors handle it?
    - *SzH*: This is not about `decompose` but about lists of `igraph_t` objects. So why tie it to `decompose`?
    - **Decision:**  This will be discussed together with the type-specific "pointer vectors". We will have an "graph list" type and `decompose_destroy` will be eventually replaced (initially deprecated) by the destructor of that type. **More discussion later when new types are introduced.**
+   - **Done:** We now have `igraph_graph_list_t` and `igraph_decompose()` uses that so all is good.
 - [X] Do we need `igraph_order_t`? It is used to signify increasing / decreasing sorting order. Since it's a two-values enum, we could simply use a boolean instead. Right now some functions use a boolean and some `igraph_order_t`. This should be made consistent across the library.
   - *TN*: two-value enums are used for readability; i.e. it is easier to see that `some_igraph_func(g, IGRAPH_DESCENDING)` does something in descending order than `some_igraph_func(g, 0)`, that's why I typically write the latter as `some_igraph_func(g, /* reversed = */ 0)`. This reasoning applies to all two-valued enums in the API.
   - *SzH:* The above was not my suggestion, but shall we make all functions use `igraph_order_t` then? Can someone add the list of affected functions here? Are there any which use Booleans but "True" represents ascending, and not descending (i.e. the opposite of the numerical values in `igraph_order_t`)?
@@ -65,11 +66,13 @@ Checked items are the ones that have already been implemented in the `develop` b
   - *SzH:* +1.
   - **Decision:** All agree. `IGRAPH_TOTAL` removed in version 0.10.
 
-- [ ] We previously discussed creating a special `igraph_vector_of_vector_int_t` in addition to the general `igraph_vector_ptr_t` that would always contains only `igraph_vector_int_t`. This would simplify some of the aspects of ownership and memory management. It seems like a good opportunity to make that transition for 0.10. I can't find where we discussed this previously, perhaps we never put this in writing anywhere.
+- [X] We previously discussed creating a special `igraph_vector_of_vector_int_t` in addition to the general `igraph_vector_ptr_t` that would always contains only `igraph_vector_int_t`. This would simplify some of the aspects of ownership and memory management. It seems like a good opportunity to make that transition for 0.10. I can't find where we discussed this previously, perhaps we never put this in writing anywhere.
   - *SzH:* I cautiously support this, i.e. adding one vector-holding container for each vector type. I suggest the concise naming `vector_list`, `vector_int_list`, etc., meaning "list of integer vectors".
   - **Agreed**, but discuss details on another day.
-- [ ] Similar to the previous item, should we support creating a special `igraph_vector_of_vector_igraph_t`? There are quite a few functions that use pointer vectors to store multiple graphs.
-   - **All agree**
+  - **Implemented** as `igraph_vector_int_list_t`.
+- [X] Similar to the previous item, should we support creating a special `igraph_vector_of_igraph_t`? There are quite a few functions that use pointer vectors to store multiple graphs.
+  - **All agree**
+  - **Implemented** as `igraph_graph_list_t`.
 - [X] Should `igraph_get_eids(_multi)` perhaps be split in two functions? Essentially it operates in two distinct modes already, and to me it seems cleaner to separate them really into two separate functions `igraph_get_eids` (for the `pairs`) and `igraph_get_eids_path`.
    - **Decision:** Tamás will look at the low-level functions, and come up with a simple and consistent API where each function has a single purpose.
    - **Update from Tamás:** `igraph_get_eids()` now takes vertex pairs only; there is a helper function to expand a vertex path vector into a pairlist. `igraph_get_eids_multi()` is gone, but we have `igraph_get_all_eids_between()` instead.
@@ -177,7 +180,7 @@ Items from this point onwards have not been discussed internally yet.
 
 - Could we rename `igraph_is_mutual` to `igraph_is_mutual_edge`?
 - Could we introduce`igraph_all_mutual_edges` to check whether all edges are mutual?
-- We should remove the `eids` option in `igraph_get_adjacency`.
+[X] We should remove the `eids` option in `igraph_get_adjacency`. (**TN**: It's gone now).
 - Do we really need `igraph_sort_vertex_ids_by_degree`? It seems a hugely specific function, is used only once, and can trivially be replaced by a few elementary functions. For some reason I don't see the documentation, although it does seem to be documented.
 - Is the name `subcomponent` commonly known to designate the component of a specific vertex? If not, perhaps we could use something like `vertex_component` instead?
 
