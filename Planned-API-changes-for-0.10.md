@@ -40,7 +40,7 @@ Checked items are the ones that have already been implemented in the `develop` b
 
 ## Suggestions that should be discussed
 
-- [ ] Some functions like `hub_and_authority_scores` take an `igraph_arpack_options_t`, which makes the interface harder to understand than necessary. Can't we just set the default options?
+- [X] Some functions like `hub_and_authority_scores` take an `igraph_arpack_options_t`, which makes the interface harder to understand than necessary. Can't we just set the default options?
   - *TN*: sometimes you need to override the default ARPACK options if the algorithm does not converge and you want to increase the maximum number of iterations. This is the most typical use-case. It also provides some statistics about the last ARPACK operation upon returning from the function. Not sure if anyone have used these ever, though. I'd actually like to hide the fact that we are using ARPACK, but the convergence can really be problematic in certain graphs and it is good if the user has an escape hatch to tweak ARPACK's behaviour.
   - *SzH:* Agreed.
   - *DN:* Can we accept a NULL pointer to use default options? Then users can first try it without knowing about ARPACK, and then tweak if they have to.
