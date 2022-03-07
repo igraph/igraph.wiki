@@ -226,6 +226,9 @@ Items from this point onwards have not been discussed internally yet.
 - Low priority suggestion: ensure that all tree generators, such as `tree_game()`, ues `igraph_tree_mode_t` instead of a simple `directed` argument.
 - [x] `igraph_degseq_t` constants should be renamed to better represent standard terminology
 - `igraph_rng_min()` is deprecated in 0.9.3 and should be removed in 0.10. RNG structs should be changed accordingly (i.e. no more `min` field).
+- Consider removing unimplemented functions, or at least making them non-public for the time being. This will give us the flexibility to change their API when we actually implement them. Examples:
+    * [ ] `igraph_eigen_laplacian()`
+    * [ ] `igraph_maximum_matching()`
 
 ### Non API changes:
 
