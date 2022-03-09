@@ -96,7 +96,7 @@ Checked items are the ones that have already been implemented in the `develop` b
 
    **Decision:** Agree, add loops argument to _public_ version as well.
    
-- [ ] The naming of shortest path length functions is confusing. Most would assume that `igraph_shortest_paths` returns shortest paths. In fact it returns _distances_, i.e. shortest path _lengths_, and not shortest _paths_. [Example of confused user on SO.](https://stackoverflow.com/q/70083722/) The R interface already uses better terminology (`distances` for distances/shortest path lengths, and  `shortest_paths` for paths), and so does the Mathematica interface. This is a proposal to also update the naming in C.
+- [X] The naming of shortest path length functions is confusing. Most would assume that `igraph_shortest_paths` returns shortest paths. In fact it returns _distances_, i.e. shortest path _lengths_, and not shortest _paths_. [Example of confused user on SO.](https://stackoverflow.com/q/70083722/) The R interface already uses better terminology (`distances` for distances/shortest path lengths, and  `shortest_paths` for paths), and so does the Mathematica interface. This is a proposal to also update the naming in C.
 
    **Decision:** Agreed.
    
