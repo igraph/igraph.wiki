@@ -87,7 +87,7 @@ Checked items are the ones that have already been implemented in the `develop` b
   - *SzH*: I would like to have a separate and different `igraph_regular_tree(igraph_integer_t k, igraph_integer_t levels)` function as a special case of `igraph_symmetric_tree()` being implemented in [PR #1859](https://github.com/igraph/igraph/pull/1859)
   - **Decision:** Rename to `kary_tree`, and add `regular_tree`.
   - **Update:** `igraph_tree` renamed to `igraph_kary_tree`, `igraph_tree` is kept as a deprecated alias. As for `regular_tree`, that's not API breaking so we can add it any time we want.
-- [ ] `igraph_lattice`:
+- [X] `igraph_lattice`:
   * This should be renamed, as it can only create square lattices (in `n` dimensions), but later we will likely have functions for other types of lattices (tri, hex in 2D)
   * There is a proposal for granular periodicity control, which would be API-breaking ([#1375](https://github.com/igraph/igraph/issues/1375))
   * *TN*: we can add a new function with the periodicity control feature, make `igraph_lattice()` be a deprecated frontend to it with identical signature to what we have now, and then remove `igraph_lattice()` in 0.11.
