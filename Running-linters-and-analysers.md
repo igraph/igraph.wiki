@@ -54,4 +54,28 @@ The `--use-checker-build` argument must point not to an executable, but to the r
 
 ## [cppcheck](http://cppcheck.sourceforge.net/)
 
-TODO
+Within a clean `build` directory:
+
+```
+cmake -DCMAKE_EXPORT_COMPILE_COMMANDS=ON ..
+```
+
+Now build igraph (`make` or `ninja`) in order to generate the parser sources. `cppcheck` needs to have all files in places before it will run.
+
+Run `cppcheck`:
+
+```
+cppcheck --project=compile_commands.json --xml 2> err.xml
+```
+
+Generate a HTML report
+
+```
+cppcheck-htmlreport --file=err.xml --report-dir=report --source-dir=.
+```
+
+## [GCC's static analyzer](https://gcc.gnu.org/onlinedocs/gcc-11.2.0/gcc/Static-Analyzer-Options.html)
+
+Simplify add `-fanalyzer` to the compilation options.
+
+It is best to use `make` (i.e. `cmake -G'Unix Makefiles'`) in order to allow coloured output. GCC will write its report to the terminal, so colouring is very helpful in interpretation.
