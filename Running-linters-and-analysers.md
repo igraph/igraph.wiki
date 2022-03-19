@@ -79,3 +79,5 @@ cppcheck-htmlreport --file=err.xml --report-dir=report --source-dir=.
 Simplify add `-fanalyzer` to the compilation options.
 
 It is best to use `make` (i.e. `cmake -G'Unix Makefiles'`) in order to allow coloured output. GCC will write its report to the terminal, so colouring is very helpful in interpretation.
+
+As of 2022-03-19, GCC finds many false positives in `strvector.c`.
