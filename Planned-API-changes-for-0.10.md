@@ -229,6 +229,7 @@ Items from this point onwards have not been discussed internally yet.
 - [x] Consider removing unimplemented functions, or at least making them non-public for the time being. This will give us the flexibility to change their API when we actually implement them. Examples:
     * [ ] `igraph_eigen_laplacian()`
     * [ ] `igraph_maximum_matching()`
+- I would like to slowly transition away from `vector_init_seq()` (a constructor) towards a non-constructor version `vector_seq()`. First step is to add this function. -- Sz.
 
 ### Non API changes:
 
