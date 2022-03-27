@@ -29,5 +29,9 @@ When igraph is compiled with AddressSanitizer, the default error handler will pr
 
 igraph is continuously tested with sanitizers through its CI setup (the `linux_static_vendored` run, Address, Undefined and Leak) as well as OSS-fuzz (Address, Undefined, Leak, Memory).
 
+### Troubleshooting
+
+ - The "ASan runtime does not come first in initial library list; you should either link runtime to your application or manually preload it with LD_PRELOAD." error message may be caused by entries being present in `/etc/ld.so.preload`. This is the case on Raspbian. The simplest workaround is to link to ASan statically with `-static-libasan`. See https://raspberrypi.stackexchange.com/q/98654/15099 for more details.
+
 
 
