@@ -10,7 +10,7 @@ This setting typically causes the following compiler/linker options to be set:
 
 The `-g` option is necessary to get line number references in stack traces. This is automatically set when `BUILD_TYPE` is `Debug`.
 
-Programs linking to a sanitizer-instrumented igraph must also be compiled with the same sanitizers enables, using the above-mentioned options. When this is not possible (e.g. because you are using pre-compiled binaries) then the appropriate sanitizer libraries must be preloaded. This is accomplished with the `DYLD_INSERT_LIBRARIES` and `LD_PRELOAD` environment variables on macOS and Linux, respectively.  For example, start the program as `DYLD_INSERT_LIBRARIES=/path/to/libclang_rt.asan_osx_dynamic.dylib myprog`
+Programs linking to a sanitizer-instrumented igraph must also be compiled with the same sanitizers enabled, using the above-mentioned options. When this is not possible (e.g. because you are using pre-compiled binaries) then the appropriate sanitizer libraries must be preloaded. This is accomplished with the `DYLD_INSERT_LIBRARIES` and `LD_PRELOAD` environment variables on macOS and Linux, respectively.  For example, start the program as `DYLD_INSERT_LIBRARIES=/path/to/libclang_rt.asan_osx_dynamic.dylib myprog`
 
 ### Useful options
 
