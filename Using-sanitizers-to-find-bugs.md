@@ -31,7 +31,7 @@ igraph is continuously tested with sanitizers through its CI setup (the `linux_s
 
 ### Troubleshooting
 
- - The "ASan runtime does not come first in initial library list; you should either link runtime to your application or manually preload it with LD_PRELOAD." error message may be caused by entries being present in `/etc/ld.so.preload`. This is the case on Raspbian. The simplest workaround is to link to ASan statically with `-static-libasan`. See https://raspberrypi.stackexchange.com/q/98654/15099 for more details.
+ - The "_ASan runtime does not come first in initial library list; you should either link runtime to your application or manually preload it with LD_PRELOAD._" error message on Linux may be caused by entries being present in `/etc/ld.so.preload`. This is the case on Raspbian. The simplest workaround is to link to ASan statically with `-static-libasan`. See https://raspberrypi.stackexchange.com/q/98654/15099 for more details.
 
 
 
