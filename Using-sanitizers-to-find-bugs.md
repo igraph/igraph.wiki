@@ -65,7 +65,7 @@ export IGRAPH_CMAKE_EXTRA_ARGS='-DUSE_SANITIZER=Address;Undefined -DCMAKE_BUILD_
 We build the glue code with instrumentation as well:
 
 ```
-CC='clang-mp-14 -fsanitize=address' CXX='clang++-mp-14 -fsanitize=address' python setup.py install
+CC='clang-mp-14 -fsanitize=address -fsanitize=undefined' CXX='clang++-mp-14 -fsanitize=address -fsanitize=undefined' python setup.py install
 ```
 
 Since Python itself is not instrumented, the sanitizer libraries must be pre-loaded before running it. The most convenient way to find out how to do this is to attempt to run the test suite without this pre-loading, `python -m unittest`. This will conveniently print pre-loading instructions, for example:
@@ -87,6 +87,8 @@ ASAN_OPTIONS='detect_leaks=1' DYLD_INSERT_LIBRARIES=/opt/local/libexec/llvm-14/l
 #### R/igraph
 
 Doing this requires [R itself to be re-built with sanitizers](https://cran.r-project.org/doc/manuals/r-release/R-exts.html#Using-Address-Sanitizer).
+
+When building R/igraph, instead of adding `-fsanitize=address` and `-fsanitize=undefined` to the compiler flags variable, add it directly to the compiler command as `CC="clang -fsanitize=address"`. This ensures that it will be used during linking.
 
 TODO
 
