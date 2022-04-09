@@ -43,7 +43,10 @@ Running the test suite of high-level interfaces with sanitizers is useful for ca
 
 #### IGraph/M
 
-TODO
+ - Build the C core with Address and Undefined sanitizers enabled.
+ - In `BuildSettings.m`, set `$useAddressSanitizer = True`.
+ - AddressSanitizer must be pre-loaded using `DYLD_INSERT_LIBRARIES` or `LD_PRELOAD` when starting the Mathematica kernel. Otherwise, loading an instrumented IGraph/M will abort the kernel.
+ - When using the notebook interface, [consider setting up a kernel that shows a terminal](http://szhorvat.net/pelican/displaying-debug-messages-coming-from-librarylink.html).
 
 #### python-igraph
 
