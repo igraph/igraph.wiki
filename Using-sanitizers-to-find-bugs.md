@@ -83,7 +83,7 @@ ASAN_OPTIONS='detect_leaks=1' DYLD_INSERT_LIBRARIES=/opt/local/libexec/llvm-14/l
 
 #### R/igraph
 
-Doing this requires R itself to be re-built with sanitizers.
+Doing this requires [R itself to be re-built with sanitizers](https://cran.r-project.org/doc/manuals/r-release/R-exts.html#Using-Address-Sanitizer).
 
 TODO
 
