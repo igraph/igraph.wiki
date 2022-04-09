@@ -1,3 +1,5 @@
+## Sanitizing the C core
+
 ### Basic usage
 
 [Sanitizers](https://github.com/google/sanitizers/) are useful for finding bugs in igraph. They are most conveniently enabled through the `USE_SANITIZERS` CMake option, typically set to `Address;Undefined`. Other useful values are `Address`, `Undefined`, `Leak`, `Memory` and `MemoryWithOrigins`. Note that the memory sanitizer [requires all dependencies (including the C++ standard library) to be instrumented as well](https://github.com/google/sanitizers/wiki/MemorySanitizerLibcxxHowTo), otherwise it produces false positives.
@@ -29,7 +31,13 @@ When igraph is compiled with AddressSanitizer, the default error and fatal error
 
 igraph is continuously tested with sanitizers through its CI setup (the `linux_static_vendored` run, Address, Undefined and Leak) as well as OSS-fuzz (Address, Undefined, Leak, Memory).
 
-### Sanitizing high-level interfaces
+### Troubleshooting
+
+ - The "_ASan runtime does not come first in initial library list; you should either link runtime to your application or manually preload it with LD_PRELOAD._" error message on Linux may be caused by entries being present in `/etc/ld.so.preload`. This is the case on Raspbian. The simplest workaround is to link to ASan statically with `-static-libasan`. See https://raspberrypi.stackexchange.com/q/98654/15099 for more details.
+
+----
+
+## Sanitizing high-level interfaces
 
 Running the test suite of high-level interfaces with sanitizers is useful for catching bugs in igraph's C core as well.
 
@@ -39,17 +47,19 @@ TODO
 
 #### python-igraph
 
-It is not necessary to build Python itself with sanitizers. First set up a virtual environment into which the sanitizer-instrumented python-igraph can be installed.
+It is not necessary to build Python itself with sanitizers.
 
 The following assumes that the C and C++ compilers are named `clang-mp-14` and `clang++-mp-14`, as is the case with the MacPorts compilers. Adjust these names to your system. Note that the compilers that ship with Xcode on macOS may not provide all sanitizer features.
 
-First, set the necessary options to build the vendored C core with instrumentation:
+First set up a virtual environment into which the sanitizer-instrumented python-igraph can be installed.
+
+Set the necessary options to build the vendored C core with instrumentation:
 
 ```
 export IGRAPH_CMAKE_EXTRA_ARGS='-DUSE_SANITIZER=Address;Undefined -DCMAKE_BUILD_TYPE=Debug'
 ```
 
-Then we build the glue code with instrumentation as well:
+We build the glue code with instrumentation as well:
 
 ```
 CC='clang-mp-14 -fsanitize=address' CXX='clang++-mp-14 -fsanitize=address' python setup.py install
@@ -76,10 +86,6 @@ ASAN_OPTIONS='detect_leaks=1' DYLD_INSERT_LIBRARIES=/opt/local/libexec/llvm-14/l
 Doing this requires R itself to be re-built with sanitizers.
 
 TODO
-
-### Troubleshooting
-
- - The "_ASan runtime does not come first in initial library list; you should either link runtime to your application or manually preload it with LD_PRELOAD._" error message on Linux may be caused by entries being present in `/etc/ld.so.preload`. This is the case on Raspbian. The simplest workaround is to link to ASan statically with `-static-libasan`. See https://raspberrypi.stackexchange.com/q/98654/15099 for more details.
 
 
 
