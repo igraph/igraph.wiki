@@ -79,7 +79,7 @@ Finally we can run the test suite like so:
 ASAN_OPTIONS='detect_leaks=1' DYLD_INSERT_LIBRARIES=/opt/local/libexec/llvm-14/lib/clang/14.0.0/lib/darwin/libclang_rt.asan_osx_dynamic.dylib python -m unittest
 ```
 
-`ASAN_OPTIONS='detect_leaks=1'` is necessary on macOS only (not Linux) to enable leak detection. This will detect leaks in other Python packages that are being exercised. Specifically, it detects a large number of leaks in `matplotlib`, and a new in `numpy`. To avoid printing these leak warnings, disable running the affected tests, for example by not installing `matplotlib` into your virtualenv.
+`ASAN_OPTIONS='detect_leaks=1'` is necessary on macOS only (not Linux) to enable leak detection. This will also detect leaks in other Python packages that are being exercised. Specifically, it detects a large number of leaks in `matplotlib`, and a few in `numpy`. To avoid printing these leak warnings, disable running the affected tests, for example by not installing `matplotlib` into your virtualenv.
 
 #### R/igraph
 
