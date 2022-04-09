@@ -23,11 +23,59 @@ Some useful options:
 
 ### Stack traces on error
 
-When igraph is compiled with AddressSanitizer, the default error handler will print a stack trace before aborting the program.
+When igraph is compiled with AddressSanitizer, the default error and fatal error handlers will print a stack trace before aborting the program. This implies that `IGRAPH_ASSERT()` will also print a stack trace.
 
 ### Testing setup
 
 igraph is continuously tested with sanitizers through its CI setup (the `linux_static_vendored` run, Address, Undefined and Leak) as well as OSS-fuzz (Address, Undefined, Leak, Memory).
+
+### Sanitizing high-level interfaces
+
+Running the test suite of high-level interfaces with sanitizers is useful for catching bugs in igraph's C core as well.
+
+#### IGraph/M
+
+TODO
+
+#### python-igraph
+
+It is not necessary to build Python itself with sanitizers. First set up a virtual environment into which the sanitizer-instrumented python-igraph can be installed.
+
+The following assumes that the C and C++ compilers are named `clang-mp-14` and `clang++-mp-14`, as is the case with the MacPorts compilers. Adjust these names to your system. Note that the compilers that ship with Xcode on macOS may not provide all sanitizer features.
+
+First, set the necessary options to build the vendored C core with instrumentation:
+
+```
+export IGRAPH_CMAKE_EXTRA_ARGS='-DUSE_SANITIZER=Address;Undefined -DCMAKE_BUILD_TYPE=Debug'
+```
+
+Then we build the glue code with instrumentation as well:
+
+```
+CC='clang-mp-14 -fsanitize=address' CXX='clang++-mp-14 -fsanitize=address' python setup.py install
+```
+
+Since Python itself is not instrumented, the sanitizer libraries must be pre-loaded before running it. The most convenient way to find out how to do this is to attempt to run the test suite without this pre-loading, `python -m unittest`. This will conveniently print pre-loading instructions, for example:
+
+```
+==74717==ERROR: Interceptors are not working. This may be because AddressSanitizer is loaded too late (e.g. via dlopen). Please launch the executable with:
+DYLD_INSERT_LIBRARIES=/opt/local/libexec/llvm-14/lib/clang/14.0.0/lib/darwin/libclang_rt.asan_osx_dynamic.dylib
+"interceptors not installed" && 0
+```
+
+Finally we can run the test suite like so:
+
+```
+ASAN_OPTIONS='detect_leaks=1' DYLD_INSERT_LIBRARIES=/opt/local/libexec/llvm-14/lib/clang/14.0.0/lib/darwin/libclang_rt.asan_osx_dynamic.dylib python -m unittest
+```
+
+`ASAN_OPTIONS='detect_leaks=1'` is necessary on macOS only (not Linux) to enable leak detection. This will detect leaks in other Python packages that are being exercised. Specifically, it detects a large number of leaks in `matplotlib`, and a new in `numpy`. To avoid printing these leak warnings, disable running the affected tests, for example by not installing `matplotlib` into your virtualenv.
+
+#### R/igraph
+
+Doing this requires R itself to be re-built with sanitizers.
+
+TODO
 
 ### Troubleshooting
 
