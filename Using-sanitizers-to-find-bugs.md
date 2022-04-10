@@ -86,11 +86,11 @@ ASAN_OPTIONS='detect_leaks=1' DYLD_INSERT_LIBRARIES=/opt/local/libexec/llvm-14/l
 
 #### R/igraph
 
-In order to intrument igraph, [R itself need to be re-built with sanitizers as well](https://cran.r-project.org/doc/manuals/r-release/R-exts.html#Using-Address-Sanitizer). Instructions for building R from https://github.com/wch/r-source/ are at https://github.com/wch/r-source/wiki.
+In order to intrument igraph, [R itself must be built with sanitizers as well](https://cran.r-project.org/doc/manuals/r-release/R-exts.html#Using-Address-Sanitizer). Instructions for building R from https://github.com/wch/r-source/ are at https://github.com/wch/r-source/wiki.
 
 To enable AddressSanitizer, add the `-fsanitize=address` flags directly to the compiler commands (i.e. `CC`, `CXX`, `OBJC`, `FC`) instead of `CFLAGS`, so that they will be used for linking as well.
 
-**Warning:** Do not mix AddressSanitizer from Clang and GCC ([ref](https://github.com/google/sanitizers/issues/1085)). If you are using Clang and gfortran together, only enable AddressSanitizer for Clang, not for gfortran.
+**Warning:** Do not mix AddressSanitizer-instrumented code from Clang and GCC ([ref](https://github.com/google/sanitizers/issues/1085)). If you are using Clang and gfortran together, only enable AddressSanitizer for Clang, not for gfortran.
 
 On macOS with MacPorts, the setup could look as follows. Adapt these settings to your own system and compiler.
 
@@ -99,7 +99,7 @@ export CC="clang-mp-14 -fsanitize=address" CXX="clang++-mp-14 -fsanitize=address
 export CPPFLAGS=-I/opt/local/include CFLAGS="-g -fno-omit-frame-pointer -Og" CXXFLAGS="-g -fno-omit-frame-pointer -Og" LDFLAGS="-L/opt/local/lib"
 ```
 
-After setting these evnironment variables, configure and build R, and install it to a custom prefix.
+After setting these environment variables, configure and build R, and install it to a custom prefix.
 
 ```
 ./configure --prefix=$HOME/my_r_prefix
