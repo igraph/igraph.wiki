@@ -90,7 +90,7 @@ Doing this requires [R itself to be re-built with sanitizers](https://cran.r-pro
 
 To enable AddressSanitizer, add the `-fsanitize=address` flags directly to the compiler commands (i.e. `CC`, `CXX`, `OBJC`, `FC`) instead of `CFLAGS`, so that they will be used for linking as well.
 
-**Warning:** Do not mix AddressSanitizer from Clang and GCC ([ref](https://github.com/google/sanitizers/issues/1085)). If you use Clang for gfortran, only enable AddressSanitizer for gfortran, not for Clang.
+**Warning:** Do not mix AddressSanitizer from Clang and GCC ([ref](https://github.com/google/sanitizers/issues/1085)). If you are using Clang and gfortran together, only enable AddressSanitizer for Clang, not for gfortran.
 
 On macOS with MacPorts, the setup could look like this:
 
