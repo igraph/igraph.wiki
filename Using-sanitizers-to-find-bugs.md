@@ -107,7 +107,9 @@ make
 make install
 ```
 
-TODO
+Start R, and check that the value of `.libPaths()` points to a location with the private prefix you chose.
+
+Before compiling R/igraph: if you have a custom `~/.R/Makevars`, disable it temporarily so that R would use the default compilers and flags, i.e. the same ones it was built with.
 
 
 
