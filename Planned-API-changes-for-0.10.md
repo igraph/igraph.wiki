@@ -154,6 +154,8 @@ Items from this point onwards have not been discussed internally yet.
 
   *TN:* No. `igraph_solve_lsap()` is for _balanced_ assignment problems where the number of tasks is equal to the number of workers. Plus, it takes its input as a _dense_ matrix. `igraph_maximum_bipartite_matching()` is for _unbalanced_ problems and its takes its input as a graph (which is essentially a sparse matrix). `igraph_solve_lsap()` is exported but otherwise unused in igraph itself, but it is used by the R interface where it is the workhorse of a `match_vertices()` function that attempts to match two graphs given the adjacency matrices and some seed assignment of vertices. I think there is no action to be taken here, apart from maybe deprecating `igraph_solve_lsap()` eventually if we don't want to maintain it further.
 
+  *SzH:* I'd love to see R's graph matching implementation moved into the C core and made available to other interfaces.
+
 - We have `igraph_Calloc`, `igraph_Realloc` and `igraph_Free` as aliases for the fully uppercase versions. Couldn't we keep only the uppercase versions? We have the fully lowercase versions as functions (to be able to push to the `FINAL` stack), which we should obviously keep. We do not have a fully lowercase `igraph_calloc` or `ighraph_realloc` function, might it not be nice to also introduce those for consistency? We do have `igraph_malloc`.
 
     *SzH:* Note: `igraph_Calloc()` was replaced by `IGRAPH_CALLOC()` in 0.10. `igraph_Calloc()` was kept for backwards compatibility. What to do depends on whether we consider `igraph_Calloc()` public API. If yes, first deprecate then remove only in 0.11. If not, it's okay to remove in 0.10. Personally, I think it should not be public API for reasons below.
