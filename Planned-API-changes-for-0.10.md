@@ -146,7 +146,10 @@ Items from this point onwards have not been discussed internally yet.
 
    *SzH:* The R interface uses `sample`, which is nice and short. So `igraph_sample_trees()` (sample what?), `igraph_sample_forest_fire()` (sample from which model?), `igraph_sample_degseq_graph()` (not `sample_degseq()` because we do not sample degree sequences, but graphs).
 
-- We have `igraph_heap_init_array` but `igraph_vector_init_copy` to construct heaps and vectors respectively from a C array. We should unify that terminology. `igraph_stack`, `igraph_array3`, `igraph_dqueue` and `igraph_matrix` has no such constructor, but it might be useful?
+- [X] We have `igraph_heap_init_array` but `igraph_vector_init_copy` to construct heaps and vectors respectively from a C array. We should unify that terminology. `igraph_stack`, `igraph_array3`, `igraph_dqueue` and `igraph_matrix` has no such constructor, but it might be useful?
+
+   *TN:* I tried to improve consistency of naming by always using `init_array()` for cases when something is initialized from an array and `init_copy()` for cases when something is initialized from an object of the same type. The exception for the time being is `igraph_copy()` because `igraph_t` has many constructors and I don't want to force `_init_` into each and every single one of them. As for adding these functions to `igraph_stack`, `igraph_array3`, `igraph_dqueue` and `igraph_matrix`: these are not API-breaking and not urgently needed, hence I consider this bullet point complete.
+
 - It seems we have both `igraph_lsap` and `igraph_maximum_bipartite_matching`. Don't they do the same thing?
 - We have `igraph_Calloc`, `igraph_Realloc` and `igraph_Free` as aliases for the fully uppercase versions. Couldn't we keep only the uppercase versions? We have the fully lowercase versions as functions (to be able to push to the `FINAL` stack), which we should obviously keep. We do not have a fully lowercase `igraph_calloc` or `ighraph_realloc` function, might it not be nice to also introduce those for consistency? We do have `igraph_malloc`.
 
