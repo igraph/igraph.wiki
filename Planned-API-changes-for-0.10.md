@@ -146,6 +146,8 @@ Items from this point onwards have not been discussed internally yet.
 
    *SzH:* The R interface uses `sample`, which is nice and short. So `igraph_sample_trees()` (sample what?), `igraph_sample_forest_fire()` (sample from which model?), `igraph_sample_degseq_graph()` (not `sample_degseq()` because we do not sample degree sequences, but graphs).
 
+   **LATER**
+
 - [X] We have `igraph_heap_init_array` but `igraph_vector_init_copy` to construct heaps and vectors respectively from a C array. We should unify that terminology. `igraph_stack`, `igraph_array3`, `igraph_dqueue` and `igraph_matrix` has no such constructor, but it might be useful?
 
    *TN:* I tried to improve consistency of naming by always using `init_array()` for cases when something is initialized from an array and `init_copy()` for cases when something is initialized from an object of the same type. The exception for the time being is `igraph_copy()` because `igraph_t` has many constructors and I don't want to force `_init_` into each and every single one of them. As for adding these functions to `igraph_stack`, `igraph_array3`, `igraph_dqueue` and `igraph_matrix`: these are not API-breaking and not urgently needed, hence I consider this bullet point complete.
@@ -172,33 +174,61 @@ Items from this point onwards have not been discussed internally yet.
 
 - Standardize argument order. The "input" argument (often an `igraph_t`) is typically the first argument. The "output" argument (often simply called `res`) is often the second argument, but sometimes also the last argument. Parameters for the function that affect the operation are sometimes provided as final argument, sometime provided between input and output. By standardizing this, it might make it easier to readily see how to use a certain function.
 
+    **LATER**
+
 - [x] Should we remove `igraph_local_scan_0`? It is simply equal to `igraph_degree` or `igraph_strength`, so I don't see the benefit of this function. Anyone interested in this will probably use `igraph_degree` and `igraph_strength` anyway, not `igraph_local_scan_0`. Similarly, should we really keep `igraph_local_scan_1_ecount` when people can just use `igraph_local_scan_k_ecount` with `k=1`? Similar remarks can be made for `igraph_local_scan_.*_them`. In addition, `igraph_local_scan_neighborhood_ecount` is not clear what it actually does. Is it using `igraph_local_scan_1_ecount`, or something else? Again, this could be simplified to just use `igraph_local_scan_k_ecount` and make the pre-calculated `neighborhoods` an optional argument.
 
     *TN*: In my opinion `igraph_local_scan_0()` is such a simple piece of code that it has no maintenance burden and it's unlikely to generate additional burden in the future, so I'd keep it. If it really bothers you guys, we need to go through a deprecation cycle, which _adds_ burden compared to the current situation. `igraph_local_scan_1_ecount()` is an optimized implementation of the case of `k=1` and `directed=FALSE` (just like `igraph_local_scan_0()` is an optimized implementation of the case of `k=0`), and it is called appropriately from `igraph_local_scan_k_ecount()` so again, there's no harm in keeping it and the deprecation would just add more work. As for unifying `igraph_local_scan_k_ecount()` and `igraph_local_scan_neighborhood_ecount()`, this would mean that you have a function where _either_ you need to specify `k` and ignore the neighborhood argument, _or_ you need to specify the neighborhood argument and ignore `k`, so it's the typical two-functions-in-one situation that I'd rather like to avoid. I mark this as resolved but feel free to reopen if you disagree.
 
 - Could we revise whether `RNG_BEGIN` and `RNG_END` are really needed in the C core? They are required to support the R interface basically, getting and putting the RNG state. However, I think these calls can be transferred to the R interface. People using the C interface would be accustomed to seeding an RNG manually anyhow, so for C users it won't be necessary I believe.
+
+    **Postpone until just before 0.10 would be released, depending on needs of R interface.** (Or maybe after 0.10.)
+
 - Could we rename `igraph_count_multiple` to `igraph_edge_multiplicity`?
+
+   **No stylistic (as opposed to functional) name changes in 0.10**
+
 - Could we change `igraph_is_multiple` to return `true` (i.e. `1`) for each edge that is part of a multiple instead of only the first one? The current syntax is also not entirely unambiguous: what second edge will be marked as multiple if the "first" multiple edge is not provided in the `igraph_es_t` edge sequence? 
 
     *SzH*: Related: https://github.com/igraph/rigraph/issues/484
 
+    The function `igraph_get_all_eids_between()` can now be used to retrieve all edges between two vertices.
+
+    **LATER**
+
 - Additionally, could we change the name to `igraph_is_multiple_edge`?
+
+   **LATER**
+
 - Could we rename `igraph_has_multiple` to `igraph_has_multiple_edges`?
+
+   **LATER**
+
 - Could we rename `igraph_is_loop` to `igraph_is_loop_edge`?
 
    *SzH:* I am not in favour of either of the two renamings, `multiple_edges` or `loop_edges`. I prefer to achieve clarity through consistency rather than verbosity, and I think there is value in short names. "Loop" and "multiple" are already used consistently in the API. If the motivation for this request is to avoid confusion with cycles, just don't ever use the word "loop" to mean cycle anywhere in the docs, variable names or API. 
 
-- Could we introduce `igraph_has_loop_edges` to check if graph has any loops, similar to `igraph_has_multiple_edges`? This now not directly possible. That way, `igraph_is_simple = !igraph_has_loop_edges && !igraph_has_multiple_edges`.
-
-   *SzH:* Can you clarify? Was far as I can tell, `is_simple` is now precisely `!has_loop && !has_multiple`. When does this not work?
+   **LATER**
 
 - Could we rename `igraph_is_mutual` to `igraph_is_mutual_edge`?
-- Could we introduce`igraph_all_mutual_edges` to check whether all edges are mutual?
-[X] We should remove the `eids` option in `igraph_get_adjacency`. (**TN**: It's gone now).
+
+   **LATER**
+
+- Could we introduce `igraph_all_mutual_edges` to check whether all edges are mutual?
+
+   **LATER**
+
+- [X] We should remove the `eids` option in `igraph_get_adjacency`. (**TN**: It's gone now).
+
 - Do we really need `igraph_sort_vertex_ids_by_degree`? It seems a hugely specific function, is used only once, and can trivially be replaced by a few elementary functions. For some reason I don't see the documentation, although it does seem to be documented.
+
+   **Make internal for 0.10,** used only in Reingold-Tilford tree layout.
+
 - Is the name `subcomponent` commonly known to designate the component of a specific vertex? If not, perhaps we could use something like `vertex_component` instead?
 
     *SzH*: +1
+
+    **LATER**
 
 - At the moment `igraph_laplacian` supports creating both a full and a sparse matrix in a single argument, which contrasts with `igraph_get_adjacency`. In addition, the naming is inconsistent, should it not be called `igraph_get_laplacian`? On the other hand, it is called only `igraph_get_adjacency` because `igraph_adjacency` already refers to the constructor of a `igraph_t` based on an adjacency matrix. Nonetheless, it might be good to review this. These are the existing functions that start with `igraph_get`, we could review:
     * `igraph_get_edgelist`
@@ -227,25 +257,63 @@ Items from this point onwards have not been discussed internally yet.
 
     *SzH:* I opened https://github.com/igraph/igraph/issues/1936 before I saw this point in the wiki.
 
+    *VT:* `get` should be used when creating an alternative representation of the graph, without `get` reconstructs the graph (e.g. `get_adjacency` and `adjacency`).
+
+    **Laplacian done, other matrix functions in progress for 0.10**
+
+    **Shortest paths renamed to `distances` already**
+
+    **`shortest_path()` stays deprecated in 0.10, repurpose only in 0.11**
+
 - Could we use `igraph_get_adjlist` instead of `igraph_adjlist_init` to get the `adjlist` for a graph? That way, `adjlist_init` could represent creating an empty adjacency list for a specific number of nodes, which is now done by `igraph_adjlist_init_empty`. We would then also have `igraph_get_adjlist_complement` instead of `igraph_adjlist_init_complementer`. For consistency, we could then also have `igraph_get_inclist`. A similar `igraph_inclist_init` does not make any sense, since an empty `inclist` does not make any sense.
-- In line with the previous suggestion, could we rename `igraph_isoclass` to `igraph_get_isoclass` and `igraph_isoclass_create` to `igraph_isoclass`? That is at least consistent with tht previously suggested principle that with `get` it gets another representation, while without `get` it is interpreted as a constructor.
+
+    **See above, not in 0.10**
+
+- In line with the previous suggestion, could we rename `igraph_isoclass` to `igraph_get_isoclass` and `igraph_isoclass_create` to `igraph_isoclass`? That is at least consistent with the previously suggested principle that with `get` it gets another representation, while without `get` it is interpreted as a constructor.
+
+    **See above, not in 0.10**
+
 - Could we change `igraph_strvector` to simply be based on the general `igraph_vector` pmt to simplify things? Or at least change the name to be consistent with it (i.e. `igraph_vector_str` instead of `igraph_strvector`)?
+
+    **`strvector` is already refactored in a different way, it's too different to base it on vector.pmt** Nothing else to do here.
+
 - Should we replace `father` with the more neutral `parent` throughout?
+
+    **Rename C function arguments in 0.10, but be careful about what to do in hihgh-level interfaces because there the arg name is part of the interface**
+
 - Should we also add a `igraph_dfs_simple` similar to `igraph_bfs_simple`?
+
+    **LATER**
+
 - Rework LAD subisomorphism finder API:
   * Add a callback version (callback is invoked for each subisomorphism, and allows for terminating the search)
   * Remove time limit feature. This should be implemented with callbacks instead, which are more flexible.
   * Add simplified API which uses vertex and edge colours instead of the more general `domains` specification. Note that later versions of LAD only handle colours anyway.
+
+  **LATER**
+  
 - `igraph_cliques_callback` takes the graph, then the size limits, then the callback. `igraph_maximal_cliques_callback` takes the graph, then the callback, then the size limits. We should pick one or the other but not mix them.
-- Low priority suggestion: ensure that all tree generators, such as `tree_game()`, ues `igraph_tree_mode_t` instead of a simple `directed` argument.
+
+   **Fix in 0.10 because the API of these functions is already changed there**
+
+- Low priority suggestion: ensure that all tree generators, such as `tree_game()`, use `igraph_tree_mode_t` instead of a simple `directed` argument.
+
+    **LATER, but: pay attention to newly added functions**
+
 - [x] `igraph_degseq_t` constants should be renamed to better represent standard terminology
+
 - [x] `igraph_rng_min()` is deprecated in 0.9.3 and should be removed in 0.10. RNG structs should be changed accordingly (i.e. no more `min` field).
+
 - [x] Consider removing unimplemented functions, or at least making them non-public for the time being. This will give us the flexibility to change their API when we actually implement them. Examples:
     * [ ] `igraph_eigen_laplacian()`
     * [ ] `igraph_maximum_matching()`
+    
 - I would like to slowly transition away from `vector_init_seq()` (a constructor) towards a non-constructor version `vector_seq()`. First step is to add this function. -- Sz.
+
+    **LATER**
 
 ### Non API changes:
 
 - We have three `igraph_sample_` functions in `igraph_games.h`. Should they not belong to `igraph_random`? This does not affect the API directly, but it begs a bit the question how such sample functions relate to the actual RNG.
+
 - Some `enum`s are not defined in `igraph_constants.h` but in their own headers (e.g. `igraph_edge_type_sw_t`). Do we want to unify that and move all `enum`s to `igraph_constants.h`?
