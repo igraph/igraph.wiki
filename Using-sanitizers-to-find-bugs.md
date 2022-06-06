@@ -6,7 +6,7 @@
 
 This setting typically causes the following compiler/linker options to be set:
 
- - `fsanitize=address` (or another values), enabling the sanitizer
+ - `-fsanitize=address` (or another values), enabling the sanitizer
  - `-fno-omit-frame-pointer`, necessary for usable stack traces
  - When `BUILD_TYPE` is `Debug`, `-Og` is set for reasonable performance.
 
