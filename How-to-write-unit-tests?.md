@@ -31,8 +31,8 @@ In order for a test to pass:
 
 For unit tests only:
 
- - Be sure to `#include "test_utilities.inc"` at the start of the program, and add `VERIFY_FINALLY_STACK()` just before the final `return 0`.
- - `test_utilities.inc` contains many utility functions for outputting various data structures such as vectors or graphs. Use these whenever possible. 
+ - Be sure to `#include "test_utilities.h"` at the start of the program, and add `VERIFY_FINALLY_STACK()` just before the final `return 0`.
+ - `test_utilities.h` contains many utility functions for outputting various data structures such as vectors or graphs. Use these whenever possible. 
 
 For examples only:
 
@@ -47,12 +47,13 @@ For examples only:
 
 ### Tips and things to pay attention to
 
- - Make sure that the name you choose for the test is not already taken. No two tests may have the same name, even if they are in different directories (e.g. `examples/simple` and `tests/unit`).
- - Make sure that when everything is as expected, the test program returns with exit code 0 (don't forget the `return 0`).
+ - Make sure that when everything is as expected, the test program returns with exit code 0 (**don't forget the `return 0`**).
  - Do not record the program's output blindly when creating `.out` files. Do verify manually that the output is indeed as expected. 
  - Simple things, such as an expected value, can be checked using `IGRAPH_ASSERT(value == 42)`. If the test fails, `IGRAPH_ASSERT` will print an informative message that includes the line number. _Do not use `assert` from `assert.h` as it gets disabled when compiling in "release" mode with `NDEBUG` defined!_
  - More complicated things, such an expected output vector, are better tested by printing them and using an `.out` file.
  - Try to write tests in such a way that if they fail, it is easy to tell what exactly failed. For example, when outputting many values, also output what they are, e.g. `printf("Foo centrality for g1:\n"); print_vector(&foo);`.
+ - `test_utilities.h` contains many useful helper functions for printing vectors, matrices and graphs in a way that is suitable for tests, or checking for expected errors.
+ - **Test must be fast.** They should take time at most on the order of 0.01 s, unless testing a feature absolutely requires longer runtimes.
 
 ### Running tests
 
