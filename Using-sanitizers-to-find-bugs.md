@@ -76,10 +76,12 @@ DYLD_INSERT_LIBRARIES=/opt/local/libexec/llvm-14/lib/clang/14.0.1/lib/darwin/lib
 "interceptors not installed" && 0
 ```
 
+Note: If you do not see any error message then something is wrong.
+
 Finally we can run the test suite like so:
 
 ```
-ASAN_OPTIONS='detect_leaks=1' DYLD_INSERT_LIBRARIES=/opt/local/libexec/llvm-14/lib/clang/14.0.1/lib/darwin/libclang_rt.asan_osx_dynamic.dylib python -m unittest
+ASAN_OPTIONS='detect_leaks=1' DYLD_INSERT_LIBRARIES=/opt/local/libexec/llvm-14/lib/clang/14.0.6/lib/darwin/libclang_rt.asan_osx_dynamic.dylib python -m unittest
 ```
 
 `ASAN_OPTIONS='detect_leaks=1'` is necessary on macOS only (not Linux) to enable leak detection. This will also detect leaks in other Python packages that are being exercised. Specifically, it detects a large number of leaks in `matplotlib`, and a few in `numpy`. To avoid printing these leak warnings, disable running the affected tests, for example by not installing `matplotlib` into your virtualenv.
