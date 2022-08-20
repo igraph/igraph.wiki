@@ -76,7 +76,7 @@ cppcheck-htmlreport --file=err.xml --report-dir=report --source-dir=.
 
 ## [GCC's static analyzer](https://gcc.gnu.org/onlinedocs/gcc-11.2.0/gcc/Static-Analyzer-Options.html)
 
-Simplify add `-fanalyzer` to the compilation options.
+Simply add `-fanalyzer` to the compilation options.
 
 It is best to use `make` (i.e. `cmake -G'Unix Makefiles'`) in order to allow coloured output. GCC will write its report to the terminal, so colouring is very helpful in interpretation.
 
