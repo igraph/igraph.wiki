@@ -47,9 +47,9 @@
  * \example examples/simple/igraph_similarity.c
  */
 
-int igraph_similarity_dice(const igraph_t *graph, igraph_matrix_t *res,
-                           const igraph_vs_t vids,
-                           igraph_neimode_t mode, igraph_bool_t loops)
+igraph_error_t igraph_similarity_dice(const igraph_t *graph, igraph_matrix_t *res,
+                                      const igraph_vs_t vids,
+                                      igraph_neimode_t mode, igraph_bool_t loops)
 ```
 ----
 
