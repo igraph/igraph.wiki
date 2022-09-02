@@ -8,7 +8,7 @@
 
  - Did you make sure that all allocated memory is freed even if the function is interrupted? (See `IGRAPH_FINALLY`.)
 
- - Did you include the function definition in `functions.def`? This file is needed to build the R interface. See [[Code generation using Stimulus]] for help with the syntax.
+ - Did you include the function definition in `functions.yaml`? This file is needed to build the R interface. See [[Code generation using Stimulus]] for help with the syntax.
 
 ### Check the input for validity
 
