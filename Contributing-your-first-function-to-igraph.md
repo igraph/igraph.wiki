@@ -12,38 +12,39 @@ We don't want to police new contributors: the purpose of this page is to help yo
 ## Step 2: Open a draft pull request
 Once your idea has been discussed a little and it is clear that the function is missing, it's time to open a **draft pull request**. Here's how that goes:
 
-1. Make a GitHub account if you don't have one
-2. Fork the igraph/igraph repo and clone the fork onto your computer.
-3. Pull in the igraph/develop branch from our upstream repository to ensure that you are working on an up-to-date version of our development branch:
+ 1. Make a GitHub account if you don't have one
+ 2. Fork the igraph/igraph repo and clone the fork onto your computer.
+ 3. Pull in the igraph/develop branch from our upstream repository to ensure that you are working on an up-to-date version of our development branch:
 
-```bash
-git remote add upstream https://github.com/igraph/igraph.git
-git fetch upstream
-git checkout -b develop
-git merge upstream/develop
-```
+    ```bash
+    git remote add upstream https://github.com/igraph/igraph.git
+    git fetch upstream
+    git checkout -b develop
+    git merge upstream/develop
+    ```
 
-4. Create a new branch for your work. We typically use the `fix/` prefix for bugfixes and the `feat/` prefix for new features, so you could start with something like:
+ 4. Create a new branch for your work. We typically use the `fix/` prefix for bugfixes and the `feat/` prefix for new features, so you could start with something like:
 
-```bash
-git checkout -b feat/simple_algo
-```
+    ```bash
+    git checkout -b feat/simple_algo
+    ```
 
-5. Push your branch to your online fork and open the draft pull request:
+ 5. Push your branch to your online fork and open the draft pull request:
 
-```bash
-git push --set-upstream origin feat/simple_algo
-```
+    ```bash
+    git push --set-upstream origin feat/simple_algo
+    ```
 
-and then refresh the webpage of your repo and at the top you'll find a green button: **Start pull request**. Click on it and make sure you open:
-- a **draft** PR
-- against the **igraph/develop** branch
+    and then refresh the webpage of your repo and at the top you'll find a green button: **Start pull request**. Click on it and make sure you open:
+    - a *draft* PR
+    - against the `master` branch
 
 At that point, we know you've started working on it. Because it's a draft, we also know you're not done with it yet.
 
 ## Step 3: Start coding!
+
 ### Public function signature
-Each one of us codes in a different style, but typically you would start by deciding the **name** (which must start with `igraph_`) and **arguments** of your function, i.e. the function **signature**.
+Each one of us codes in a different style, but typically you would start by deciding the **name** (which must start with `igraph_`) and *arguments* of your function, i.e. the function *signature*.
 
 The `include` folder contains header `.h` files with all public function declarations. Each file describes a specific topic within the vast realm of graphs. If you find a header file that is related to your function, open it and add the declaration in a place that looks reasonable, e.g.:
 
@@ -52,22 +53,25 @@ IGRAPH_EXPORT igraph_error_t igraph_simple_algo(const igraph_t *graph, igraph_in
 ```
 
 Notice:
-- `IGRAPH_EXPORT` comes before anything else.
-- Many functions return an `igraph_error_t` error code. In fact, if your function can fail in any way, it _must_ return an `igraph_error_t` with an igraph error code, and you need to use output arguments for the "real" result of the function.
-- Input arguments that do not change, and are passed by reference (i.e. a pointer), must be marked `const`. Atomic types such as `int` that are passed by value do not need to be marked `const`.
-- The result of the function is passed as a pointer. The order of arguments is typically: the graph itself, then any mandatory arguments for which there are no reasonable defaults, then the output argument(s), then the remaining input arguments for which reasonable defaults may exist in higher-level interfaces.
+
+ - `IGRAPH_EXPORT` comes before anything else.
+ - Many functions return an `igraph_error_t` error code. In fact, if your function can fail in any way, it _must_ return an `igraph_error_t` with an igraph error code, and you need to use output arguments for the "real" result of the function.
+ - Input arguments that do not change, and are passed by reference (i.e. a pointer), must be marked `const`. Atomic types such as `int` that are passed by value do not need to be marked `const`.
+ - The result of the function is passed as a pointer. The order of arguments is typically: the graph itself, then any mandatory arguments for which there are no reasonable defaults, then the output argument(s), then the remaining input arguments for which reasonable defaults may exist in higher-level interfaces.
 
 It is common to push a commit (or several) during this process to discuss the function signature. Feel free to ping us on the forum when you are done or if you are unsure what signature is best!
 
 ### Implementation skeleton
+
 Implementation `.c` files are in subdirectories of the `src` directory. Each subdirectory refers to a different topic.
 
 If your function fits into an existing `.c` file, add it at the bottom. If your function is a whole new kind of fish, just create a new `.c` file in the appropriate subdirectory.
 
 #### New C file
+
 If you are starting a new `.c` file, at the top of the file you must include igraph's license message:
 
-```C
+```c
 /*
    IGraph library.
    Copyright (C) 2022  The igraph development team <igraph@igraph.org>
@@ -108,14 +112,15 @@ igraph_error_t igraph_simple_algo(const igraph_t *graph, igraph_integer_t initia
 }
 ```
 
-If you created a new `.c `file, it must be added to the build system. Simply add it to the file `src/CMakeLists.txt` in the "Declare the files needed to compile the igraph library" section.
+If you created a new `.c` file, it must be added to the build system. Simply add it to the file `src/CMakeLists.txt` in the "Declare the files needed to compile the igraph library" section.
 
 It is a good idea at this point to commit into the PR to signal you are ready for the actual implementation.
 
 ## Step 4: Flesh out the implementation
+
 If your function is simple enough, you can just code the algorithm down, e.g.:
 
-```C
+```c
 igraph_error_t igraph_simple_algo(const igraph_t *graph, igraph_integer_t initial_node, igraph_vector_int_t *res) {
     /* This is a simple algorithm that computes the number of nodes and edges in the graph. */
     igraph_integer_t no_of_nodes = igraph_vcount(graph);
@@ -130,14 +135,16 @@ igraph_error_t igraph_simple_algo(const igraph_t *graph, igraph_integer_t initia
     return IGRAPH_SUCCESS;
 }
 ```
+
 The code need not be perfect at this stage, but please check out our [[Tips on writing igraph code]].
 
 ### Auxiliary functions
+
 If your code is not very simple, you might want to separate chunks of code into auxiliary functions. In igraph, an auxiliary function that is too specific to become a public—or API—function will not appear in the header files, but only in the `.c` file of the function it supports.
 
 Auxiliary non-public functions have names starting with `igraph_i_` where the `_i_` stands for *internal*, i.e. not for public use. This function should also be declared `static` to ensure it is not visible to other compilation units (unless you need it from another file of course). For instance we could outsource the edge calculation to a—rather silly, admittedly—aux function:
 
-```C
+```c
 static igraph_error_t igraph_i_simple_algo_count_edges(const igraph_t *graph, igraph_integer_t *n) {
     *n = igraph_ecount(graph);
     return IGRAPH_SUCCESS;
@@ -166,9 +173,10 @@ If your auxiliary function can fail and it returns an igraph error code, you als
 Committing regularly during the fleshing out is common. It gives you savepoints and can elicit useful feedback from the igraph team. Don't worry too much about bad code for now: the PR is in *draft* state, so we won't criticize for silliness or inaccuracies!
 
 ## Step 5. Documentation
+
 Public functions are documented before the function definition in the `.c` file using a special syntax which is described in our [[Documentation guidelines]]. For instance:
 
-```C
+```c
 /**
  * \function igraph_simple_algo
  * \brief Number of nodes and edges.
@@ -193,13 +201,14 @@ To build the documentation, each function must be included in one of the `.xxml`
 Commit to the draft PR once documentation is in place.
 
 ## Step 6. Tests
+
 Good tests are essential! In igraph:
  - Tests sit in the `tests/unit` directory.
  - Tests are registered within `tests/CMakeLists.txt`.
 
 First, let's add a file called `igraph_simple_algo.c` into `examples/tests`:
 
-```C
+```c
 /*
    IGraph library.
    Copyright (C) 2021  The igraph development team <igraph@igraph.org>
@@ -260,9 +269,10 @@ In case you wonder what `IGRAPH_PRId` means in the middle of the `printf` statem
 
 Then, we create a file `igraph_simple_algo.out` in the same folder that contains the expected result:
 
-```C
+```
 No. of nodes: 10, no. of edges: 2.
 ```
+
 (Pay attention to the newline.)
 
 Finally, we look through the categories in `tests/CMakeLists.txt` and identify one that seems related, and add the name of the test there. If none are related, we create a new block:
@@ -281,11 +291,13 @@ Commit once the tests are in place.
 For more information, see [[How to write unit tests?]]
 
 ## Step 7. Polish
+
 The implementation above is generally finished. Now is the time to go through our [[Checklist for new (and old) functions]] and verify that your function is memory safe and in line with the general coding style of igraph.
 
 Among other things, we need to add the function name to `interfaces/functions.yaml` to ensure the function will be usable by igraph's interface generator, and visible in the R language interface.
 
 ## Step 8. Congratulations!
+
 This concludes this simple journey about adding a function to igraph.
 
 For details or if you have suggestions on how to improve this guide, contact us on the [igraph forum](https://igraph.discourse.group/)!
