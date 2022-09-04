@@ -48,11 +48,11 @@ Each one of us codes in a different style, but typically you would start by deci
 The `include` folder contains header `.h` files with all public function declarations. Each file describes a specific topic within the vast realm of graphs. If you find a header file that is related to your function, open it and add the declaration in a place that looks reasonable, e.g.:
 
 ```C
-DECLDIR igraph_error_t igraph_simple_algo(const igraph_t *graph, igraph_integer_t initial_node, igraph_vector_int_t *res);
+IGRAPH_EXPORT igraph_error_t igraph_simple_algo(const igraph_t *graph, igraph_integer_t initial_node, igraph_vector_int_t *res);
 ```
 
 Notice:
-- `DECLDIR` comes before anything else.
+- `IGRAPH_EXPORT` comes before anything else.
 - Many functions return an `igraph_error_t` error code. In fact, if your function can fail in any way, it _must_ return an `igraph_error_t` with an igraph error code, and you need to use output arguments for the "real" result of the function.
 - Input arguments that do not change, and are passed by reference (i.e. a pointer), must be marked `const`. Atomic types such as `int` that are passed by value do not need to be marked `const`.
 - The result of the function is passed as a pointer. The order of arguments is typically: the graph itself, then any mandatory arguments for which there are no reasonable defaults, then the output argument(s), then the remaining input arguments for which reasonable defaults may exist in higher-level interfaces.
