@@ -220,7 +220,7 @@ First, let's add a file called `igraph_simple_algo.c` into `examples/tests`:
 
 #include <igraph.h>
 
-#include "test_utilities.inc"
+#include "test_utilities.h"
 
 int main() {
     igraph_t graph;
