@@ -12,15 +12,15 @@ We don't want to police new contributors: the purpose of this page is to help yo
 ## Step 2: Open a draft pull request
 Once your idea has been discussed a little and it is clear that the function is missing, it's time to open a **draft pull request**. Here's how that goes:
 
- 1. Make a GitHub account if you don't have one
+ 1. Create a GitHub account if you don't have one.
  2. Fork the igraph/igraph repo and clone the fork onto your computer.
- 3. Pull in the igraph/develop branch from our upstream repository to ensure that you are working on an up-to-date version of our development branch:
+ 3. Pull in the igraph/master branch from our upstream repository:
 
     ```bash
     git remote add upstream https://github.com/igraph/igraph.git
     git fetch upstream
-    git checkout -b develop
-    git merge upstream/develop
+    git checkout -b master
+    git merge upstream/master
     ```
 
  4. Create a new branch for your work. We typically use the `fix/` prefix for bugfixes and the `feat/` prefix for new features, so you could start with something like:
