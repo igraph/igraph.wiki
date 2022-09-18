@@ -11,6 +11,7 @@ This wiki contains useful information for `igraph` development.
 Tutorials:
 
 - [[Contributing your first function to igraph]]
+- An example igraph project is found at https://github.com/igraph/igraph-example
 
 Notes for developers:
 
