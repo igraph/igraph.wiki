@@ -21,6 +21,7 @@ Some sanitizer behaviour can be controlled [through options set in environment v
 Some useful options:
 
  - `detect_leaks=1` to enable leak finding when using AddressSanitizer (and not LeakSanitizer). This is enabled by default on some, but not all platforms.
+ - `detect_stack_use_after_return=1` detects accesses to local variables in a function after that function has already returned. In igraph, such an invalid access would typically happen when unwinding the "finally" stack.
  - `color=always` uses colour output even when not writing to the terminal. Useful for enabling colours when running tests using `ctest`.
 
 ### Stack traces on error
