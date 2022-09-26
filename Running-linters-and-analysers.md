@@ -84,6 +84,6 @@ As of 2022-03-19, GCC finds many false positives in `strvector.c`.
 
 ## [Coverity](https://scan.coverity.com/)
 
-A Coverity scan is run automatically once per days. It may also be triggered manually in GitHub Actions. Please do not trigger it more than twice per day, otherwise igraph's quota will be exceeded and the scheduled run will fail.
+A Coverity scan is run automatically once per day. It may also be triggered manually in GitHub Actions. Please do not trigger it more than twice per day, otherwise igraph's quota will be exceeded and the scheduled run will fail.
 
 You can request access to the scan results [here](https://scan.coverity.com/projects/igraph-igraph/).
