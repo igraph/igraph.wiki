@@ -81,3 +81,9 @@ Simply add `-fanalyzer` to the compilation options.
 It is best to use `make` (i.e. `cmake -G'Unix Makefiles'`) in order to allow coloured output. GCC will write its report to the terminal, so colouring is very helpful in interpretation.
 
 As of 2022-03-19, GCC finds many false positives in `strvector.c`.
+
+## [Coverity](https://scan.coverity.com/)
+
+A Coverity scan is run automatically once per days. It may also be triggered manually in GitHub Actions. Please do not trigger it more than twice per day, otherwise igraph's quota will be exceeded and the scheduled run will fail.
+
+You can request access to the scan results [here](https://scan.coverity.com/projects/igraph-igraph/).
