@@ -60,13 +60,15 @@ Within a clean `build` directory:
 cmake -DCMAKE_EXPORT_COMPILE_COMMANDS=ON ..
 ```
 
-Now build igraph (`make` or `ninja`) in order to generate the parser sources. `cppcheck` needs to have all files in places before it will run.
+Now build the `parsersources` target, e.g. `ninja parsersources`. `cppcheck` needs to have all files in places before it will run.
 
 Run `cppcheck`:
 
 ```
 cppcheck --project=compile_commands.json --xml 2> err.xml
 ```
+
+You may use `-j4` or similar to run 4 parallel threads at the same time.
 
 Generate a HTML report
 
