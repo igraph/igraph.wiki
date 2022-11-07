@@ -13,6 +13,12 @@ There is no public interface for many basic attribute operations, such as settin
 
  - https://github.com/igraph/igraph/issues/2073
 
+### Support for ILP64 BLAS/LAPACK
+
+Currently igraph assumes that BLAS/LAPACK use an `int`-equivalent to represent integers, and does not support 64-bit BLAS/LAPACK.
+
+ - https://github.com/igraph/igraph/issues/2033
+
 ### Consistent representation of permutations
 
 The representation of permutations is inconsistent. Some functions use a "direct", some an "inverse" representation.
