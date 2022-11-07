@@ -9,7 +9,7 @@ Progress handling can't be improved due to no support for nesting functions that
 
 ### Re-working attribute handling
 
-There is no public interface for many based attribute operations, such as setting individual attribute values. The way to do this is specific to each attribute handler.
+There is no public interface for many basic attribute operations, such as setting individual attribute values. The way to do this is specific to each attribute handler.
 
  - https://github.com/igraph/igraph/issues/2073
 
