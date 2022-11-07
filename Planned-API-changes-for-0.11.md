@@ -1,4 +1,8 @@
-We will break a significant part of the API in version 0.10 when we finally transition from `igraph_vector_t` to `igraph_vector_int_t` (32-bit or 64-bit) to store values that are treated as indices (e.g., vertex or edge indices). We should take this opportunity to also fix any long-standing issues with the current igraph API design. This wiki page lists proposals for additional changes in the API of version 0.10 that are _not_ directly related to the integer transition.
+**Note:** The remaining issues in this list are now retargeted for 0.11. 0.10 is now released with some of the changes described in this document.
+
+----
+
+We will break a significant part of the API in version 0.11 when we finally transition from `igraph_vector_t` to `igraph_vector_int_t` (32-bit or 64-bit) to store values that are treated as indices (e.g., vertex or edge indices). We should take this opportunity to also fix any long-standing issues with the current igraph API design. This wiki page lists proposals for additional changes in the API of version 0.11 that are _not_ directly related to the integer transition.
 
 Checked items are the ones that have already been implemented in the `develop` branch. Items without checkboxes have been declared as 'wontfix'.
 
