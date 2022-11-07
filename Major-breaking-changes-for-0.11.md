@@ -26,3 +26,8 @@ The representation of permutations is inconsistent. Some functions use a "direct
 
  - https://github.com/igraph/igraph/issues/1930
 
+### Unifying the handling of "mapping" vectors
+
+The representation of mappings from new vertex IDs to old vertex IDs or vice versa is consistent with user expectations in most functions; however, there are two exceptions (`igraph_induced_subgraph_map()` and `igraph_delete_vertices_idx()`) where one of the mapping vectors uses an offset of +1 to allow zero to represent "unmapped" vertices. This will be fixed in 0.11.
+
+ - https://github.com/igraph/igraph/issues/2255
