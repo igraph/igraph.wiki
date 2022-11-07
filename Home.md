@@ -15,4 +15,4 @@ Tutorials:
 
 Notes for developers:
 
-- [[Planned API changes for 0.10]]
+- [[Planned API changes for 0.11]]
