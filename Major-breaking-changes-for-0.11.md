@@ -14,6 +14,12 @@ There is no public interface for many basic attribute operations, such as settin
  - https://github.com/igraph/igraph/issues/2073
  - https://github.com/igraph/igraph/issues/1317
 
+### Re-work graph union / intersection
+
+This has an impact on attribute handling.
+
+ - https://github.com/igraph/igraph/issues/2258
+
 ### Support for ILP64 BLAS/LAPACK
 
 Currently igraph assumes that BLAS/LAPACK use an `int`-equivalent to represent integers, and does not support 64-bit BLAS/LAPACK.
@@ -32,6 +38,3 @@ The representation of mappings from new vertex IDs to old vertex IDs or vice ver
 
  - https://github.com/igraph/igraph/issues/2255
 
-### Re-work graph union / intersection
-
- - https://github.com/igraph/igraph/issues/2258
