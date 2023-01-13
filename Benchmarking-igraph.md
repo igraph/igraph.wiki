@@ -17,4 +17,4 @@ Be aware that on some platforms it is possible for igraph to use one BLAS librar
 Some igraph functions also use OpenMP. Use `OMP_NUM_THREADS` to control the number of threads.  Currently, the following part of igraph use OpenMP:
 
  - PRPACK (PageRank functions with PRPACK method)
- - plfit (`igraph_power_law_fit`) — not yet enabled as of 2021-04-23.
+ - plfit (`igraph_power_law_fit`)
