@@ -8,15 +8,22 @@ Most of the following settings are undocumented, but useful during igraph develo
 
 ## Build targets
 
+The following targets are useful to build manually using `cmake --build . --target targetname`.
+
  - `all` (the default) builds only the library.
 
 #### Testing
 
- - `checks` builds and runs tests.
- - `test` runs tests (but does not build them).
- - `build_tests` builds all tests.
+ - `checks` builds and runs tests. This is the usual way to run the entire test suite.
+ - `test` runs tests and examples (but does not build them).
+ - `build_tests` builds all tests and examples.
+ - `test_name` or `example_name` builds the test or example program `name.c`. This is useful for (re)building individual tests. These tests can then be run selectively using `ctest -R testname --output-on-failure`.
+
+#### Benchmarking
+
  - `build_benchmarks` builds all benchmarks.
- - `test_name`, `example_name` and `benchmark_name` build the test, example or benchmark program `name.c`. This is useful for building only individual tests or benchmarks.
+ - `benchmark` builds and runs all benchmarks. It is best to first finish building benchmarks using the `build_benchmarks` target, then wait for the CPU to cool before running them, to avoid thermal throttling.
+ - `benchmark_name` builds the benchmark program `name.c`. This is useful for (re)building individual benchmarks. The `benchmark_name` executable will be present in the `tests` directory.
 
 #### Documentation
 
@@ -28,8 +35,6 @@ These will only work if all necessary tools were detected during configuration t
 
 #### Other
 
- - `parsersources` generates C sources for the file format parsers (from the Bison and Flex files).
+ - `parsersources` generates C sources for the file format parsers (from the Bison and Flex files). This is useful if you need all C source files to be present, for example so that an IDE can index them.
  - `dist` creates a ready to compile source archive that includes the parser sources and HTML documentation. This is how source archives published through GitHub releases are generated.
-
- 
 
