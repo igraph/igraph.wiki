@@ -14,6 +14,10 @@ There is no public interface for many basic attribute operations, such as settin
  - https://github.com/igraph/igraph/issues/2073
  - https://github.com/igraph/igraph/issues/1317
 
+Apparently there's also no way to retrieve the type of an attribute, which would be needed by others:
+
+ - https://github.com/shadow/tgen/blob/fa98ebdcd309e1e5a3d9596e58dda05efd99c5e7/src/tgen-markovmodel.c#L96
+
 ### Re-work graph union / intersection
 
 This has an impact on attribute handling.
