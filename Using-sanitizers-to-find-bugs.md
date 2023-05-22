@@ -114,5 +114,7 @@ Start R, and check that the value of `.libPaths()` points to a location within t
 
 Before compiling R/igraph: if you have a custom `~/.R/Makevars`, disable it temporarily so that R would use the default compilers and flags, i.e. the same ones it was built with.
 
+When running the R/igraph test suite, disable parallel testing by setting the `TESTTHAT_PARALLEL=false` environment variable. This is necessary to make sure that the tests are run in the main process, and that LeakSanitizer appear will be printed upon exiting.
+
 
 
