@@ -53,7 +53,7 @@ Running the test suite of high-level interfaces with sanitizers is useful for ca
 
 It is not necessary to build Python itself with sanitizers.
 
-The following assumes that the C and C++ compilers are named `clang-mp-14` and `clang++-mp-14`, as is the case with the MacPorts compilers. Adjust these names to your system. Note that the compilers that ship with Xcode on macOS may not provide all sanitizer features.
+The following assumes that the C and C++ compilers are named `clang-mp-15` and `clang++-mp-15`, as is the case with the MacPorts compilers. Adjust these names to your system. Note that the compilers that ship with Xcode on macOS may not provide all sanitizer features.
 
 First set up a virtual environment into which the sanitizer-instrumented python-igraph can be installed.
 
@@ -66,7 +66,7 @@ export IGRAPH_CMAKE_EXTRA_ARGS='-DUSE_SANITIZER=Address;Undefined -DCMAKE_BUILD_
 We build the glue code with instrumentation as well:
 
 ```
-CC='clang-mp-14 -fsanitize=address -fsanitize=undefined' CXX='clang++-mp-14 -fsanitize=address -fsanitize=undefined' python setup.py install
+CC='clang-mp-15 -fsanitize=address -fsanitize=undefined' CXX='clang++-mp-15 -fsanitize=address -fsanitize=undefined' python setup.py install
 ```
 
 Since Python itself is not instrumented, the sanitizer libraries must be pre-loaded before running it. The most convenient way to find out how to do this is to attempt to run the test suite without this pre-loading, `python -m unittest`. This will conveniently print pre-loading instructions, for example:
@@ -89,7 +89,7 @@ ASAN_OPTIONS='detect_leaks=1' DYLD_INSERT_LIBRARIES=/opt/local/libexec/llvm-14/l
 
 #### R/igraph
 
-In order to intrument igraph, [R itself must be built with sanitizers as well](https://cran.r-project.org/doc/manuals/r-release/R-exts.html#Using-Address-Sanitizer). Instructions for building R from https://github.com/wch/r-source/ are at https://github.com/wch/r-source/wiki.
+In order to instrument igraph, [R itself must be built with sanitizers as well](https://cran.r-project.org/doc/manuals/r-release/R-exts.html#Using-Address-Sanitizer). Instructions for building R from https://github.com/wch/r-source/ are at https://github.com/wch/r-source/wiki.
 
 To enable AddressSanitizer, add the `-fsanitize=address` flags directly to the compiler commands (i.e. `CC`, `CXX`, `OBJC`, `FC`) instead of `CFLAGS`, so that they will be used for linking as well.
 
@@ -98,7 +98,7 @@ To enable AddressSanitizer, add the `-fsanitize=address` flags directly to the c
 On macOS with MacPorts, the setup could look as follows. Adapt these settings to your own system and compiler.
 
 ```
-export CC="clang-mp-14 -fsanitize=address" CXX="clang++-mp-14 -fsanitize=address" FC=gfortran-mp-11 OBJC="clang-mp-14 -fsanitize=address"
+export CC="clang-mp-15 -fsanitize=address" CXX="clang++-mp-15 -fsanitize=address" FC=gfortran-mp-11 OBJC="clang-mp-15 -fsanitize=address"
 export CPPFLAGS=-I/opt/local/include CFLAGS="-g -fno-omit-frame-pointer -Og" CXXFLAGS="-g -fno-omit-frame-pointer -Og" LDFLAGS="-L/opt/local/lib"
 ```
 
@@ -115,6 +115,8 @@ Start R, and check that the value of `.libPaths()` points to a location within t
 Before compiling R/igraph: if you have a custom `~/.R/Makevars`, disable it temporarily so that R would use the default compilers and flags, i.e. the same ones it was built with.
 
 When running the R/igraph test suite, disable parallel testing by setting the `TESTTHAT_PARALLEL=false` environment variable. This is necessary to make sure that the tests are run in the main process, and that LeakSanitizer appear will be printed upon exiting.
+
+In order to get line numbers in ASan stack traces, igraph must be loaded from the development directory instead of an installed location. Do this using `library(devtools); load_all()`.
 
 
 
