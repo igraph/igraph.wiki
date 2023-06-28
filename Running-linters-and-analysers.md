@@ -34,6 +34,8 @@ Browsing the reports is more convenient within Xcode. First, create an Xcode pro
 cmake -GXcode ..
 ```
 
+Note: Recent versions of Xcode enable many strict warnings, thus passing `-DIGRAPH_WARNINGS_AS_ERRORS=OFF` is necessary for successful analysis.
+
 Now open it:
 
 ```
