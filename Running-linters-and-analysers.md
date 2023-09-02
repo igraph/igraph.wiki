@@ -92,11 +92,11 @@ A Coverity scan is run automatically once per day. It may also be triggered manu
 
 You can request access to the scan results [here](https://scan.coverity.com/projects/igraph-igraph/).
 
-## clang-tidy
+## [clang-tidy](https://clang.llvm.org/extra/clang-tidy/)
 
-Docs are at https://clang.llvm.org/extra/clang-tidy/
+[CMake has clang-tidy integration.](https://cmake.org/cmake/help/latest/prop_tgt/LANG_CLANG_TIDY.html)
 
-CMake has clang-tidy integration. Example use:
+Example use:
 
 ```
 CT='clang-tidy;--use-color;--checks=misc-no-recursion' cmake .. -DCMAKE_C_CLANG_TIDY=$CT -DCMAKE_CXX_CLANG_TIDY=$CT
