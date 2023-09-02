@@ -107,4 +107,4 @@ Note that the clang-tidy command and its arguments must be separated by `;`, as 
 Relevant options:
 
  - `--use-color` produces coloured output
- - `--checks` disables or enables checks. Prefixing a check name with `-` disables it. Wildcards are accepted, so `-*` would disable all checks, after which specific checks can be enabled.
+ - `--checks` takes a comma-separated list of check names to be enabled or disabled. Prefixing a check name with `-` disables it. Wildcards are accepted, so `--checks=-*` would disable all checks, after which specific checks can be enabled.
