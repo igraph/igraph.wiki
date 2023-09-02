@@ -102,7 +102,7 @@ Example use:
 CT='clang-tidy;--use-color;--checks=misc-no-recursion' cmake .. -DCMAKE_C_CLANG_TIDY=$CT -DCMAKE_CXX_CLANG_TIDY=$CT
 ```
 
-Note that the command and its arguments must be separated by `;`, as we're building a CMake list.
+Note that the clang-tidy command and its arguments must be separated by `;`, as we're building a CMake list.
 
 Relevant options:
 
