@@ -91,3 +91,20 @@ As of 2022-03-19, GCC finds many false positives in `strvector.c`.
 A Coverity scan is run automatically once per day. It may also be triggered manually in GitHub Actions. Please do not trigger it more than twice per day, otherwise igraph's quota will be exceeded and the scheduled run will fail.
 
 You can request access to the scan results [here](https://scan.coverity.com/projects/igraph-igraph/).
+
+## clang-tidy
+
+Docs are at https://clang.llvm.org/extra/clang-tidy/
+
+CMake has clang-tidy integration. Example use:
+
+```
+CT='clang-tidy;--use-color;--checks=misc-no-recursion' cmake .. -DCMAKE_C_CLANG_TIDY=$CT -DCMAKE_CXX_CLANG_TIDY=$CT
+```
+
+Note that the command and its arguments must be separated by `;`, as we're building a CMake list.
+
+Relevant options:
+
+ - `--use-color` produces coloured output
+ - `--checks` disables or enables checks. Prefixing a check name with `-` disables it. Wildcards are accepted, so `-*` would disable all checks, after which specific checks can be enabled.
