@@ -2,7 +2,7 @@
 
 igraph's graph format readers are currently being fuzzed continuously on OSS-fuzz, see https://oss-fuzz.com/
 
-Part of the setup lives in the igraph repo, https://github.com/igraph/igraph/tree/master/fuzzing Another part lives in the OSS-fuzz repo, https://github.com/google/oss-fuzz/tree/master/projects/igraph
+Part of the setup lives in the igraph repo, https://github.com/igraph/igraph/tree/master/fuzzing. Another part lives in the OSS-fuzz repo, https://github.com/google/oss-fuzz/tree/master/projects/igraph
 
 ## Testing fuzzers locally
 
