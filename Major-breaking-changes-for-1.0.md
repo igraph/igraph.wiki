@@ -1,4 +1,4 @@
-This document keeps track of planned major changes for 0.11 that have a global impact on the library, affecting many different functions. Modifications to individual functions that do not have broad impact are not listed here. See also [[Planned API changes for 0.11]].
+This document keeps track of planned major changes for 1.0 that have a global impact on the library, affecting many different functions. Modifications to individual functions that do not have broad impact are not listed here. See also [[Planned API changes for 1.0]].
 
 ### Re-working progress handling
 
@@ -38,7 +38,7 @@ The representation of permutations is inconsistent. Some functions use a "direct
 
 ### Unifying the handling of "mapping" vectors
 
-The representation of mappings from new vertex IDs to old vertex IDs or vice versa is consistent with user expectations in most functions; however, there are two exceptions (`igraph_induced_subgraph_map()` and `igraph_delete_vertices_idx()`) where one of the mapping vectors uses an offset of +1 to allow zero to represent "unmapped" vertices. This will be fixed in 0.11.
+The representation of mappings from new vertex IDs to old vertex IDs or vice versa is consistent with user expectations in most functions; however, there are two exceptions (`igraph_induced_subgraph_map()` and `igraph_delete_vertices_idx()`) where one of the mapping vectors uses an offset of +1 to allow zero to represent "unmapped" vertices. This will be fixed in 1.0.
 
  - https://github.com/igraph/igraph/issues/2255
 
