@@ -16,4 +16,4 @@ Tutorials:
 
 Notes for developers:
 
-- [[Planned API changes for ~~0.11~~ 1.0]]
+- [[Planned API changes for 1.0]]
