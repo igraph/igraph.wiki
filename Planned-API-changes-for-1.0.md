@@ -1,4 +1,4 @@
-**Note:** The remaining issues in this list are now retargeted for 0.11. 0.10 is now released with some of the changes described in this document.
+**Note:** The remaining issues in this list are now retargeted for 1.0. 0.10 is now released with some of the changes described in this document.
 
 ----
 
@@ -6,7 +6,7 @@ See also [[Major breaking changes for 1.0]].
 
 ----
 
-We will break a significant part of the API in version 0.11 when we finally transition from `igraph_vector_t` to `igraph_vector_int_t` (32-bit or 64-bit) to store values that are treated as indices (e.g., vertex or edge indices). We should take this opportunity to also fix any long-standing issues with the current igraph API design. This wiki page lists proposals for additional changes in the API of version 0.11 that are _not_ directly related to the integer transition.
+We will break a significant part of the API in version 1.0 when we finally transition from `igraph_vector_t` to `igraph_vector_int_t` (32-bit or 64-bit) to store values that are treated as indices (e.g., vertex or edge indices). We should take this opportunity to also fix any long-standing issues with the current igraph API design. This wiki page lists proposals for additional changes in the API of version 1.0 that are _not_ directly related to the integer transition.
 
 Checked items are the ones that have already been implemented in the `develop` branch. Items without checkboxes have been declared as 'wontfix'.
 
@@ -65,7 +65,7 @@ Checked items are the ones that have already been implemented in the `develop` b
   - *SzH:* I support using sparse matrices. No comment on code reorganization.
   - **Decision:** Do introduce a sparse version. Maybe deprecate the dense **later** if it is clear that it is not necessary (to be seen, from experience, if dense one is useful in the long term).
 - [X] Should we remove all internal use of `igraph_spmatrix_t` in favour of `igraph_sparsemat_t`, and deprecate the function?
-  - *TN*: `igraph_spmatrix_t` is already marked as deprecated in the entire `develop` branch. The only function that uses it is `igraph_get_adjacency_sparse()`, which is also marked as deprecated. We can remove these in 0.11.
+  - *TN*: `igraph_spmatrix_t` is already marked as deprecated in the entire `develop` branch. The only function that uses it is `igraph_get_adjacency_sparse()`, which is also marked as deprecated. We can remove these in 1.0.
   - `igraph_get_adjacency_sparse()` returns a `spmatrix_t` right now. This function will need to change in 0.10—return a `sparsemat_t`.
   - Naming convention: sparse variant of functions have `_sparse` suffix.
   - **Decision:** All agree.
@@ -85,10 +85,10 @@ Checked items are the ones that have already been implemented in the `develop` b
    - **Decision:** Tamás will look at the low-level functions, and come up with a simple and consistent API where each function has a single purpose.
    - **Update from Tamás:** `igraph_get_eids()` now takes vertex pairs only; there is a helper function to expand a vertex path vector into a pairlist. `igraph_get_eids_multi()` is gone, but we have `igraph_get_all_eids_between()` instead.
 - [X] Should `igraph_clusters` be renamed to `igraph_connected_components`, which is the usual name in graph theory? Note that we have `igraph_biconnected_components`.
-  - *TN*: I'm in favour; we can keep `igraph_clusters()` as a deprecated alias and remove it in 0.11.
+  - *TN*: I'm in favour; we can keep `igraph_clusters()` as a deprecated alias and remove it in 1.0.
   - **Agreed.**
 - [X] Should `igraph_tree` be renamed to something like `igraph_kary_tree`? It cannot generate any tree. We _could_ add a function that can generate arbitrary trees, e.g. for a tree or forest on `n` nodes, the input can be a vector `p` of length `n` where `p[i]` is the index of vertex `i`'s parent in the tree. If `p[i] == -1`, there is no parent (it's a root in a forest). This si essentially the parent vector returned by `igraph_bfs/dfs`.
-  - *TN*: It took me a while to realize that `kary` is actually k-ary :) Can we call it `igraph_regular_tree` instead? We can then make `igraph_tree` a deprecated alias to it and remove it in 0.11.
+  - *TN*: It took me a while to realize that `kary` is actually k-ary :) Can we call it `igraph_regular_tree` instead? We can then make `igraph_tree` a deprecated alias to it and remove it in 1.0.
   - *SzH*: I am not sure I support the term *"regular"* because it implies that all degrees are the same. In a binary tree, all non-leaf degrees are 3, _except_ at the root, where it is 2. In a regular tree, the root should have degree 3 as well. A quick search seems to indicate that this is indeed how "regular tree" is used most of the time, thought there are exceptions. More literature search needed.
 
     What do other systems call this function? networkx: `full_rary_tree`, Mathematica: `KaryTree`, Maple: `CompleteKaryTree`, Sage: `BalancedTree`. Most common is "x-ary" with your favourite choice of "x". While `balanced_tree` is tempting, I note that igraph may not return a truly balanced tree depending on how many vertices are requested. There are two approaches in general: (1) input is number `n` of nodes (networkx, igraph, Mathematica), and depending on `n`, the tree may be incomplete (2) input is number of levels (Sage, Maple), tree is always fully balanced.
@@ -98,7 +98,7 @@ Checked items are the ones that have already been implemented in the `develop` b
 - [X] `igraph_lattice`:
   * This should be renamed, as it can only create square lattices (in `n` dimensions), but later we will likely have functions for other types of lattices (tri, hex in 2D)
   * There is a proposal for granular periodicity control, which would be API-breaking ([#1375](https://github.com/igraph/igraph/issues/1375))
-  * *TN*: we can add a new function with the periodicity control feature, make `igraph_lattice()` be a deprecated frontend to it with identical signature to what we have now, and then remove `igraph_lattice()` in 0.11.
+  * *TN*: we can add a new function with the periodicity control feature, make `igraph_lattice()` be a deprecated frontend to it with identical signature to what we have now, and then remove `igraph_lattice()` in 1.0.
   * **Decision:** Break it!!! Rename to `rectangular_lattice`, add periodicity control.
 - [ ] `igraph_neighbors` and `igraph_degree` should both have fine-grained self-loop controls, just like `igraph_adjlist_init` (count loops zero, one or two times). This is not just a matter of a user-friendly API, but an important need. These three functions (degrees, neighbours, adjlist) are sometimes used together, and certain issues cannot be fixed because right now we cannot match their behaviours. This is necessary e.g. for fixing [#183](https://github.com/igraph/igraph/issues/183) and for allowing VF2 to work on graphs with loops.
 
@@ -122,13 +122,13 @@ Checked items are the ones that have already been implemented in the `develop` b
 
    **Agree.**
 
-- We currently have edge and vertex iterators (and sequences). The interface for iterators that is currently used can perhaps be simplified (e.g. `IGRAPH_EIT_NEXT` does the same things as `IGRAPH_VIT_NEXT`). Should we perhaps try to think about the iterator interface and implement that at least for edge and vertex iterators. We won't be able to implement efficient iterators for 0.10, which can be left for 0.11, but this way we might make a start with the implementation.
+- We currently have edge and vertex iterators (and sequences). The interface for iterators that is currently used can perhaps be simplified (e.g. `IGRAPH_EIT_NEXT` does the same things as `IGRAPH_VIT_NEXT`). Should we perhaps try to think about the iterator interface and implement that at least for edge and vertex iterators. We won't be able to implement efficient iterators for 0.10, which can be left for 1.0, but this way we might make a start with the implementation.
 
-   **Postpone** to 0.11
+   **Postpone** to 1.0
 
 - We currently have a few graph "visitors" (BFS, DFS, random walk). Perhaps we can implement these in terms of a general "iterator" style, so that we don't need to store all results in vectors, but can simply process this exploration in a streaming fashion? This might be a simple enough process to implement as an iterator to start with.
 
-   **Postpone** as related to iterators, 0.11.
+   **Postpone** as related to iterators, 1.0.
    
 - [X] Consistent naming for functions that take callbacks? We have `igraph_cliques_callback()`, `maximal_cliques_callback()`, `igraph_motifs_randesu_callback()`, _but_ we have `igraph_isomorphic_function_vf2()` and `igraph_subisomorphic_function_vf2()` instead of `igraph_get_isomorphisms_vf2_callback()` which would fit better into the general naming scheme.
 
@@ -168,7 +168,7 @@ Items from this point onwards have not been discussed internally yet.
 
 - [X] We have `igraph_Calloc`, `igraph_Realloc` and `igraph_Free` as aliases for the fully uppercase versions. Couldn't we keep only the uppercase versions? We have the fully lowercase versions as functions (to be able to push to the `FINAL` stack), which we should obviously keep. We do not have a fully lowercase `igraph_calloc` or `ighraph_realloc` function, might it not be nice to also introduce those for consistency? We do have `igraph_malloc`.
 
-    *SzH:* Note: `igraph_Calloc()` was replaced by `IGRAPH_CALLOC()` in 0.10. `igraph_Calloc()` was kept for backwards compatibility. What to do depends on whether we consider `igraph_Calloc()` public API. If yes, first deprecate then remove only in 0.11. If not, it's okay to remove in 0.10. Personally, I think it should not be public API for reasons below.
+    *SzH:* Note: `igraph_Calloc()` was replaced by `IGRAPH_CALLOC()` in 0.10. `igraph_Calloc()` was kept for backwards compatibility. What to do depends on whether we consider `igraph_Calloc()` public API. If yes, first deprecate then remove only in 1.0. If not, it's okay to remove in 0.10. Personally, I think it should not be public API for reasons below.
 
     As for introducing `igraph_calloc()`: If we do this, it can't be consistent with `IGRAPH_CALLOC()`. The macro conveniently takes a typename as second argument while the function must take a size.
 
@@ -271,7 +271,7 @@ Items from this point onwards have not been discussed internally yet.
 
     **Shortest paths renamed to `distances` already**
 
-    **`shortest_path()` stays deprecated in 0.10, repurpose only in 0.11**
+    **`shortest_path()` stays deprecated in 0.10, repurpose only in 1.0**
 
 - Could we use `igraph_get_adjlist` instead of `igraph_adjlist_init` to get the `adjlist` for a graph? That way, `adjlist_init` could represent creating an empty adjacency list for a specific number of nodes, which is now done by `igraph_adjlist_init_empty`. We would then also have `igraph_get_adjlist_complement` instead of `igraph_adjlist_init_complementer`. For consistency, we could then also have `igraph_get_inclist`. A similar `igraph_inclist_init` does not make any sense, since an empty `inclist` does not make any sense.
 
