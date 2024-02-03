@@ -2,7 +2,7 @@
 
 ----
 
-See also [[Major breaking changes for 0.11]].
+See also [[Major breaking changes for 1.0]].
 
 ----
 
