@@ -12,6 +12,14 @@ Configure igraph with `-DBUILD_FUZZING=ON` then build the `build_fuzzers` target
 
 It makes sense to also enable sanitizers.
 
+## How to use the fuzz targets?
+
+ - Just run them to fuzz with random data
+ - Provide a directory as the command line argument to take the initial test cases from there. The fuzzer will further mutate them.
+ - Provide a file as the command line argument to run with a _single_ test case
+ - Use the `-minimize_crash=1` command line parameter, along with a test case, to produce a minimal test case.
+ - Use `-help=1` to get help.
+
 ## Build recipes (for convenience)
 
 #### MacPorts
