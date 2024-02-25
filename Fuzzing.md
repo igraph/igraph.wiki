@@ -12,6 +12,14 @@ Configure igraph with `-DBUILD_FUZZING=ON` then build the `build_fuzzers` target
 
 It makes sense to also enable sanitizers.
 
+## Build recipes (for convenience)
+
+#### MacPorts
+
+```
+CC=clang-mp-17 CXX=clang++-mp-17 cmake .. -DBUILD_FUZZING=ON -DUSE_SANITIZER=Address -DCMAKE_BUILD_TYPE=Debug
+```
+
 ## Running the test suite when igraph is configured with `-DBUILD_FUZZING=ON`
 
 Fuzzing mode interferes with the test suite. If you need to run both tests and fuzzers, it is best to build them in separate build directories.
