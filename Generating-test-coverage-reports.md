@@ -1,3 +1,5 @@
+**Note:** This document describes generating coverage reports locally. In most cases, it is more convenient to use https://app.codecov.io/gh/igraph/igraph
+
 Code coverage reports indicate what fraction of the code is exercised by the unit tests. This is useful information when writing new tests or extending existing tests. See [[How to write unit tests?]]
 
 Currently, code coverage reports can only be generated on Unix-like systems (i.e. Linux or macOS) with a gcc-like compiler (gcc or clang).
