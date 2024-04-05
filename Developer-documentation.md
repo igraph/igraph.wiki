@@ -32,6 +32,7 @@ These will only work if all necessary tools were detected during configuration t
  - `doc` builds documentation in all formats.
  - `html` builds only the HTML documentation.
  - `pdf` builds only the PDF documentation.
+ - `info` builds the Texinfo documentation.
 
 #### Other
 
