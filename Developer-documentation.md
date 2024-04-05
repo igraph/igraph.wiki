@@ -1,4 +1,4 @@
-Most of the following settings are undocumented, but useful during igraph development.
+Most of the following settings are undocumented, but useful during igraph development. For documented aspects of configuration and installation, see https://igraph.org/c/html/latest/igraph-Installation.html
 
 ## CMake flags
 
