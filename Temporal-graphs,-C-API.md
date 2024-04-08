@@ -1,3 +1,5 @@
+**Note: Temporal graphs are not currently on the roadmap as of April 2024!**
+
 ### Introduction
 
 Note: as a first step, we handle growing graphs, i.e. no vertices and edges are ever deleted from the graph.
