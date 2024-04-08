@@ -1,3 +1,5 @@
+**Note: Temporal graphs are not currently on the roadmap as of April 2024!**
+
 ### Introduction
 
 Essentially we need a data structure in which we can assign time labels to vertices and edges. In the most general framework, one can assign a list containing "birth" and "death" time points, to each vertex and edge. This might seem overkill, but it is needed as soon as we have data in which vertices can disappear and reappear.
