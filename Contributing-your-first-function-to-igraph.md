@@ -14,13 +14,13 @@ Once your idea has been discussed a little and it is clear that the function is 
 
  1. Create a GitHub account if you don't have one.
  2. Fork the igraph/igraph repo and clone the fork onto your computer.
- 3. Pull in the igraph/master branch from our upstream repository:
+ 3. Pull in the igraph/develop branch from our upstream repository:
 
     ```bash
     git remote add upstream https://github.com/igraph/igraph.git
     git fetch upstream
-    git checkout -b master
-    git merge upstream/master
+    git checkout -b develop
+    git merge upstream/develop
     ```
 
  4. Create a new branch for your work. We typically use the `fix/` prefix for bugfixes and the `feat/` prefix for new features, so you could start with something like:
@@ -37,7 +37,7 @@ Once your idea has been discussed a little and it is clear that the function is 
 
     and then refresh the webpage of your repo and at the top you'll find a green button: **Start pull request**. Click on it and make sure you open:
     - a *draft* PR
-    - against the `master` branch
+    - against the `develop` branch
 
 At that point, we know you've started working on it. Because it's a draft, we also know you're not done with it yet.
 
