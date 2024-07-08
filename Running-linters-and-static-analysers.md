@@ -108,3 +108,38 @@ Relevant options:
 
  - `--use-color` produces coloured output
  - `--checks` takes a comma-separated list of check names to be enabled or disabled. Prefixing a check name with `-` disables it. Wildcards are accepted, so `--checks=-*` would disable all checks, after which specific checks can be enabled.
+
+## [CodeChecker](https://codechecker.readthedocs.io/)
+
+CodeChecker is an interface to several of the above analyzers. Example use:
+
+```
+cmake .. -DCMAKE_EXPORT_COMPILE_COMMANDS=1 
+```
+
+Now perform a build so all generated files (such as parsers are created).
+
+Create a skipfile to avoid analysing irrelevant files. The following is an example contents of `skipfile.txt`:
+
+```
+-*/tests/unit/*
+-*/tests/regression/*
+-*/tests/benchmarks/*
+-*/examples/*
+-*/build/src/io/parsers/*
+-*/vendor/*
+```
+
+Run the analyser (example command):
+
+```
+CC_ANALYZER_BIN='clangsa:clang-mp-18;gcc:gcc-mp-14;clang-tidy:clang-tidy-mp-18'  CodeChecker analyze --ctu -i skipfile.txt --disable core.StackAddressEscape compile_commands.json -o reports
+```
+
+Using `CC_ANALYZER_BIN` is optional, but may be necessary on systems where compiler names are non-standard. `--ctu` is only available with some Clang versions (excluding Apple Clang). There are many false positives with `core.StackAddressEscape`, so it is worth disabling this.
+
+Create the HTML report:
+
+```
+CodeChecker parse ./reports -e html -o ./reports_html 
+```
