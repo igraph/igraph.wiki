@@ -1,4 +1,8 @@
-This wiki contains useful information for `igraph` development.
+For users:
+
+ - [[Troubleshooting FAQ]]
+
+This wiki mainly contains useful information for `igraph` development.
 
  - To get started, see [Contributing to igraph](https://github.com/igraph/igraph/blob/master/CONTRIBUTING.md)
  - [[Tips on writing igraph code]]
@@ -9,7 +13,7 @@ This wiki contains useful information for `igraph` development.
  - [[How to write unit tests?]]
  - [[Design principles for functions]]
 
-Tutorials:
+Tutorials for getting started with igraph development:
 
 - [[Contributing your first function to igraph]]
 - An example project that makes use of igraph is at https://github.com/igraph/igraph-example
