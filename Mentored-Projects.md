@@ -25,7 +25,7 @@ This page maintains a list of mentored project ideas for students interested in 
 
 ## Interface to network data repositories
 
- - Description: The goal of this project is to create a framework within igraph's Python interface for directly importing data from online network repositories. The primary repository to use is [Netzschleuder](https://networks.skewed.de/). Time allowing, additional repositories can be considered. Candidates with a very strong knowledge of R can discuss implementing this for igraph's R interface instead of Python. The work involves investigating the most convenient format for importing the data from Netzschleuder, and potentially developing a new importer if this is deemed necessary.
+ - Description: The goal of this project is to create a framework within igraph's Python interface for directly importing data from online network repositories. The primary repository to use is [Netzschleuder](https://networks.skewed.de/). Time allowing, additional repositories can be considered. Candidates with a very strong knowledge of R can discuss implementing this for igraph's R interface instead of Python. The work involves investigating the most convenient format for importing the data from Netzschleuder, potentially developing a new importer if this is deemed necessary, and designing a data import framework, and finally implementing a practical importer for Netzschleuder.
  - Expected outcome: Functionality for directly loading network datasets into igraph from the [Netzschleuder](https://networks.skewed.de/) data repository.
  - Mentors: [@ntamas](https://github.com/ntamas/) and [@szhorvat](https://github.com/szhorvat/).
  - Recommended skills: Python and basic C.
