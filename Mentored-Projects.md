@@ -17,10 +17,10 @@ In 2025, igraph is participating in GSoC under the umberlle of NumFOCUS. Interes
 
 ## Community detection guide
 
- - **Description:** This project involves developing a detailed and practical network community detection guide using igraph. The two review articles [Community detection in graphs](https://arxiv.org/abs/0906.0612) and [Community detection in networks: A user guide](https://arxiv.org/abs/1608.00163) can be used as a starting point for developing the content. Tentative topic list: 1. explanation of community detection methods, their tradeoffs 2. the concept of modularity 3. controlling the number of communities; resolution parameters 4. partition similarity measures 5. hierarchical clustering 6. consensus clustering 7. significance of community structure 8. overlapping communities; clique percolation 9. visualization techniques
+ - **Description:** This project involves developing a detailed and practical network community detection guide using igraph. The two review articles [Community detection in graphs](https://arxiv.org/abs/0906.0612) and [Community detection in networks: A user guide](https://arxiv.org/abs/1608.00163) can be used as a starting point for developing the content. Tentative topic list: 1. explanation of community detection methods and their tradeoffs 2. the concept of modularity 3. controlling the number of communities; resolution parameters 4. partition similarity measures 5. hierarchical clustering 6. consensus clustering 7. significance of community structure 8. overlapping communities; clique percolation 9. visualization techniques
  - **Expected outcome:** An executable document (such as Jupyter notebook, R Markdown or Mathematica notebook) that demonstrates tasks related to community detection using igraph. This must be done in at least one of Python or R, and may optionally be translated to additional languages (including Mathematica). 
  - **Mentors:** [@szhorvat](https://github.com/szhorvat/) and [@RU-Lokamruth](https://github.com/RU-Lokamruth/)
- - **Recommended skills:** Knowledge of Python or R; Technical writing; Basic familiarity with network science and an willingness to diving deep into the theory of community detection.
+ - **Recommended skills:** Knowledge of Python or R; Technical writing; Basic familiarity with network science and an willingness to dive deep into the theory of community detection.
  - **Expected time commitment:** 90 hrs or 175 hrs, depending on the amount material covered, and whether the guide is developed for one or multiple programming languages.
  - **Difficulty:** Easy to medium.
 
@@ -30,6 +30,6 @@ In 2025, igraph is participating in GSoC under the umberlle of NumFOCUS. Interes
  - Description: The goal of this project is to create a framework within igraph's Python interface for directly importing data from online network repositories. The primary repository to use is [Netzschleuder](https://networks.skewed.de/). Time allowing, additional repositories can be considered. Candidates with a very strong knowledge of R can discuss implementing this for igraph's R interface instead of Python. The work involves investigating the most convenient format for importing the data from Netzschleuder, potentially developing a new importer if this is deemed necessary, and designing a data import framework, and finally implementing a practical importer for Netzschleuder.
  - Expected outcome: Functionality for directly loading network datasets into igraph from the [Netzschleuder](https://networks.skewed.de/) data repository.
  - Mentors: [@ntamas](https://github.com/ntamas/) and [@szhorvat](https://github.com/szhorvat/).
- - Recommended skills: Python and basic C.
+ - Recommended skills: Python and basic C programming; Interest in network science.
  - Expected time commitment: 175 hrs.
  - Difficulty: Medium.
