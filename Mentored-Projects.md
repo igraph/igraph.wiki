@@ -1,6 +1,6 @@
 # Mentored Projects
 
-This page maintains a list of mentored project ideas for students interested in contributing to [_igraph_](https://igraph.org/). These ideas are primarily meant to be used for [Google Summer of Code](https://summerofcode.withgoogle.com/) (GSoC) projects. If you are interested in one of these projects, post on [the igraph forum](https://igraph.discourse.group/) or open a new issue in igraph's GitHub issue tracker.
+This page maintains a list of mentored project ideas for students interested in contributing to [_igraph_](https://igraph.org/). These ideas are primarily meant to be used for [Google Summer of Code](https://summerofcode.withgoogle.com/) (GSoC) projects. If you are interested in one of these projects, **post on [the igraph forum](https://igraph.discourse.group/)** or open a new issue in igraph's GitHub issue tracker. Please do not email mentors directly with inquiries.
 
 In 2025, igraph is participating in GSoC under the umbrella of NumFOCUS. Interested students will find [NumFOCUS's GSoC contribution guide](https://github.com/numfocus/gsoc/blob/master/CONTRIBUTING-students.md) useful.
 
