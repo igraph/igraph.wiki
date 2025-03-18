@@ -1,5 +1,21 @@
 # igraph C library troubleshooting FAQ
 
+### The version number detection failed with: `-128-NOTFOUND`
+
+Possible reasons:
+
+ - Downloaded the GitHub-generated source archive instead of the release tarball.
+ - Using a git clone that is too shallow.
+ - For some reason the tags are missing from the clone.
+
+When igraph is built, the version number is determined from multiple sources. First the build system looks for a file named `VERSION`, and if there is one, it uses the version number in that file. All igraph release tarballs include this file so this covers the official release tarballs. If you know for sure what the version number is, you can create this file manually to get rid of the error.
+
+If the `VERSION` file is not found, it is assumed that the source tree is cloned from Github, so we attempt to use `git describe` to get the version number of the package based on the nearest tag in the history of the project. This can fail for multiple reasons:
+
+ - You do not have `git` on your machine. Solution: install `git`.
+ - You cloned the repository from Github with the `--depth` option and the clone was too shallow to contain the nearest tag. Solution: run `git checkout` without the `--depth` option.
+ - Running `git describe` failed for some other reason. Solution: run `git describe` and try to figure out why it fails.
+
 ### igraph fails to compile with a newly released compiler
 
 Though unlikely, this may happen due to the introduction of new warnings. The igraph build system treats warnings as errors by default. This can be turned off by setting the `IGRAPH_WARNINGS_AS_ERRORS` option to `OFF` in CMake.
