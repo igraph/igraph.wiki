@@ -37,4 +37,8 @@ This warning can be safely ignored by setting the `IGRAPH_WARNINGS_AS_ERRORS` op
 
 See also: https://github.com/igraph/igraph/issues/2698
 
+### The `example::safelocale` test is failing on macOS
+
+This is a bug in macOS versions 13.0-14.0. Use macOS 14.1 or later.
+
 
