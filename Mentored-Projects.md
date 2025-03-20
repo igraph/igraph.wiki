@@ -12,7 +12,7 @@ In 2025, igraph is participating in GSoC under the umbrella of NumFOCUS. Interes
  - **Mentors:** [@Tagl](https://github.com/Tagl/) and [@szhorvat](https://github.com/szhorvat/).
  - **Recommended skills:** Knowledge of C and basic C++; Interest in and some experience with graph theory and algorithms.
  - **Expected time commitment:** 175 hrs; a larger project of 350 hrs can be discussed.
- - **Difficulty:** Medium.
+ - **Difficulty:** Medium to high.
 
 
 ## Community detection guide
@@ -25,11 +25,21 @@ In 2025, igraph is participating in GSoC under the umbrella of NumFOCUS. Interes
  - **Difficulty:** Easy to medium.
 
 
+## Spatial network analysis capabilities for igraph
+
+ - **Description:** The analysis of spatial networks has unique requirements. This project consists of expanding igraph with basic spatial network analysis tools, starting with porting existing spatial network functions from IGraph/M (igraph's Mathematica interface) to igraph's C core, and potentially implementing additional functionality.
+ - **Expected outcome:** Find suitable libraries (performant, compatible license) that provide supporting functionality (Delaunay triangulation and k-D trees), or implement this from scratch. Port generators for the Delaunay graph and all β-skeleton variants from IGraph/M to C/igraph, both both 2D and 3D point sets. Implement nearest neighbour and cutoff distance graphs in k-D. Expose the ported functions in at least one of Python or R (ideally both).
+ - **Mentors:** [@szhorvat](https://github.com/szhorvat/)
+ - **Recommended skills:** C/C++ programming; Interest in computational geometry and advanced algorithm development; Basic ability to read Mathematica code. 
+ - **Expected time commitment:** 175 hrs; a larger project of 350 hrs can be discussed.
+ - **Difficulty:** Medium to high.
+
+
 ## Interface to network data repositories
 
- - Description: The goal of this project is to create a framework within igraph's Python interface for directly importing data from online network repositories. The primary repository to use is [Netzschleuder](https://networks.skewed.de/). Time allowing, additional repositories can be considered. Candidates with a very strong knowledge of R can discuss implementing this for igraph's R interface instead of Python. The work involves investigating the most convenient format for importing the data from Netzschleuder, potentially developing a new importer if this is deemed necessary, and designing a data import framework, and finally implementing a practical importer for Netzschleuder.
- - Expected outcome: Functionality for directly loading network datasets into igraph from the [Netzschleuder](https://networks.skewed.de/) data repository.
- - Mentors: [@ntamas](https://github.com/ntamas/) and [@szhorvat](https://github.com/szhorvat/).
- - Recommended skills: Python and basic C programming; Interest in network science.
- - Expected time commitment: 175 hrs.
- - Difficulty: Medium.
+ - **Description:** The goal of this project is to create a framework within igraph's Python interface for directly importing data from online network repositories. The primary repository to use is [Netzschleuder](https://networks.skewed.de/). Time allowing, additional repositories can be considered. Candidates with a very strong knowledge of R can discuss implementing this for igraph's R interface instead of Python. The work involves investigating the most convenient format for importing the data from Netzschleuder, potentially developing a new importer if this is deemed necessary, and designing a data import framework, and finally implementing a practical importer for Netzschleuder.
+ - **Expected outcome:** Functionality for directly loading network datasets into igraph from the [Netzschleuder](https://networks.skewed.de/) data repository.
+ - **Mentors:** [@ntamas](https://github.com/ntamas/) and [@szhorvat](https://github.com/szhorvat/).
+ - **Recommended skills:** Python and basic C programming; Interest in network science.
+ - **Expected time commitment:** 175 hrs.
+ - **Difficulty:** Medium.
