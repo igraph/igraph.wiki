@@ -29,7 +29,7 @@ In 2025, igraph is participating in GSoC under the umbrella of NumFOCUS. Interes
 
  - **Description:** The analysis of spatial networks has unique requirements. This project consists of expanding igraph with basic spatial network analysis tools, starting with porting existing spatial network functions from IGraph/M (igraph's Mathematica interface) to igraph's C core, and potentially implementing additional functionality.
  - **Expected outcome:** Find suitable libraries (performant, compatible license) that provide supporting functionality (Delaunay triangulation and k-D trees), or implement this from scratch. Port generators for the Delaunay graph and all β-skeleton variants from IGraph/M to C/igraph, both both 2D and 3D point sets. Implement nearest neighbour and cutoff distance graphs in k-D. Expose the ported functions in at least one of Python or R (ideally both).
- - **Mentors:** [@szhorvat](https://github.com/szhorvat/)
+ - **Mentors:** [@szhorvat](https://github.com/szhorvat/) and [@Tagl](https://github.com/Tagl/)
  - **Recommended skills:** C/C++ programming; Interest in computational geometry and advanced algorithm development; Basic ability to read Mathematica code. 
  - **Expected time commitment:** 175 hrs; a larger project of 350 hrs can be discussed.
  - **Difficulty:** Medium to high.
