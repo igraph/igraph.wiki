@@ -4,3 +4,6 @@ Looking to contribute to igraph? Here are the basics that you need to know.
  - You will find many useful resources [in the wiki](https://github.com/igraph/igraph/wiki), including a tutorial on contributing your first function, as well as guidance on writing unit tests and documentation.
  - Please submit a pull request as soon as you have a basic setup: for example, a skeleton of a new function and a unit test. Be sure to have the box "Allow edits by maintainers" checked. [Here is an example](https://github.com/igraph/igraph/pull/1859/commits/fe2d383144c72860a4c97bbd899ff8ccf804eebd) from the first commit in a previous, successful contribution. [Mark your pull request as "draft"](https://github.blog/2019-02-14-introducing-draft-pull-requests/), and continue to push your changes regularly. If you do the work this way, in public view, we can provide early feedback.
  - When you are ready, mark the pull request as "ready for review". This should be done only after: (1) there are no conflicts with the `develop` branch (2) all continuous integration tests pass. Then someone will review your work and provide feedback.
+
+
+**Note:** As of 2025 March, please discuss with us whether your PR should be targeted on the `master` branch or `develop` branch before beginning!
