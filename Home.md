@@ -17,6 +17,7 @@ Tutorials for getting started with igraph development:
 
 - [[Contributing your first function to igraph]]
 - An example project that makes use of igraph is at https://github.com/igraph/igraph-example
+- [[Tips for quicker development]]
 
 Notes for developers:
 
