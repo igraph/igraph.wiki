@@ -4,7 +4,7 @@ You are well on your way to completing your first PR, and understand the basic p
 
  * We strongly recommend using a Unix-like system (Linux or macOS) for development. If you are on Windows, consider using WSL.
  * Once you've configured igraph using CMake, use the `ccmake` utility to easily make changes to configuration options. Run `ccmake .` in your build directory to get started. Change options, hit `c` to reconfigure, `g` to regenerate build files, and you're ready to re-build!
- * Use a good IDE and learn how to use its refactoring features. You may get requests to rename variables, functions, or reorder function parameters before your PR can be merged. IDEs can automate these tasks. CLion (free for students), Qt Creator, and Visual Studio Code with the C/C++ Extension Pack are all capable choices.
+ * Use a good IDE and learn how to use its refactoring features. While reviewing your PR, we may ask you to rename variables, functions, or reorder function parameters before the PR can be merged. IDEs can automate these tasks. CLion (free for students), Qt Creator, and Visual Studio Code with the C/C++ Extension Pack are all capable choices.
  * Learn how to be efficient when using the terminal. Use a good Unix shell, or shell setup, that offers autocomplete for common tasks such as build targets, git branch names, etc. 
 
 ### Build performance
