@@ -12,7 +12,7 @@ You are well on your way to completing your first PR, and understand the basic p
  * Make sure you have `ccache` installed: it can reduce rebuild times to under 10 seconds. The igraph build system makes use of it automatically.
  * Use parallel build. If you use `make` (the default with CMake on Unix systems), use the `-j` option. 
  * You can use `ninja` as an alternative to `make`: it will noticeably speed up both CMake running times and build times, and performs parallel builds by default. Pass `-GNinja` to `cmake` to choose the Ninja generator. You can set the `CMAKE_GENERATOR` environment variable to set your default generator. Consider adding this variable to your profile.
- * Make sure that [all external dependencies](https://igraph.org/c/html/latest/igraph-Installation.html#igraph-Installation-prerequisites) are installed on your computer. While igraph bundles most of these, using external versions reduces build times.
+ * Make sure that [all dependencies](https://igraph.org/c/html/latest/igraph-Installation.html#igraph-Installation-prerequisites) are installed on your computer. While igraph bundles most of these, using external versions reduces build times.
 
 ### Testing and debugging
 
