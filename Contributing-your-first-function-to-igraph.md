@@ -14,7 +14,7 @@ Once your idea has been discussed a little and it is clear that the function is 
 
  1. Create a GitHub account if you don't have one.
  2. Fork the igraph/igraph repo and clone the fork onto your computer.
- 3. Pull in the igraph/develop branch from our upstream repository:
+ 3. Ask in advance if your work should be targeted on the `master` or `develop` branch. Assuming `develop`, pull in that branch from our upstream repository:
 
     ```bash
     git remote add upstream https://github.com/igraph/igraph.git
