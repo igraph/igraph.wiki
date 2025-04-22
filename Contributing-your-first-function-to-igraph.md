@@ -56,7 +56,7 @@ Notice:
 
  - `IGRAPH_EXPORT` comes before anything else.
  - Many functions return an `igraph_error_t` error code. In fact, if your function can fail in any way, it _must_ return an `igraph_error_t` with an igraph error code, and you need to use output arguments for the "real" result of the function.
- - Input arguments that do not change, and are passed by reference (i.e. a pointer), must be marked `const`. Atomic types such as `int` that are passed by value do not need to be marked `const`.
+ - Input arguments that do not change, and are passed by reference (i.e. a pointer), must be marked `const`.
  - The result of the function is passed as a pointer. The order of arguments is typically: the graph itself, then any mandatory arguments for which there are no reasonable defaults, then the output argument(s), then the remaining input arguments for which reasonable defaults may exist in higher-level interfaces.
 
 It is common to push a commit (or several) during this process to discuss the function signature. Feel free to ping us on the forum when you are done or if you are unsure what signature is best!
