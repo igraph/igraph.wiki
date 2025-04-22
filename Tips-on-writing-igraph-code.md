@@ -14,7 +14,7 @@ We make conservative use of C99 features with the restriction that they must be 
 
 ### Data types
 
-Please try to use igraph's data types for vectors, matrices, stacks, etc. If they lack some functionality you need, please tell us.
+Please try to use igraph's data types for vectors, matrices, stacks, etc. If they lack some functionality you need, please tell us. Use igraph's native atomic types `igraph_integer_t`, `igraph_real_t` and `igraph_bool_t` instead of `int`, `double` or `bool`.
 
 ### Memory Allocation, Error Handling
 
