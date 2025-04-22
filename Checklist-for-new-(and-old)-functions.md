@@ -40,6 +40,8 @@
 
  - When appropriate, mention reasonable default parameter values, as a guide to the maintainers of the high-level interfaces.
 
+ - When adding new functions, include `\experimental` as the first line of the documentation text.
+
  - Follow the [[Documentation guidelines]].
 
 ### Changelog
