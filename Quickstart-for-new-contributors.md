@@ -7,4 +7,4 @@ Looking to contribute to igraph? Here are the basics that you need to know.
  - When you are ready, mark the pull request as "ready for review". This should be done only after: (1) there are no conflicts with the `develop` branch (2) all continuous integration tests pass. Then someone will review your work and provide feedback.
 
 
-**Note:** As of 2025 March, please discuss with us whether your PR should be targeted on the `master` branch or `develop` branch before beginning!
+**Note:** As of April 2026, new PRs should be targeted on the `main` branch.
