@@ -29,7 +29,7 @@ There will be one executable for each fuzz target. You can run them in the follo
 #### MacPorts
 
 ```
-CC=clang-mp-18 CXX=clang++-mp-18 cmake .. -DBUILD_FUZZING=ON -DUSE_SANITIZER=Address -DCMAKE_BUILD_TYPE=Debug
+CC=clang-mp-23 CXX=clang++-mp-23 cmake .. -DBUILD_FUZZING=ON -DUSE_SANITIZER=Address -DCMAKE_BUILD_TYPE=Debug
 cmake --build . --target build_fuzzers
 ```
 
