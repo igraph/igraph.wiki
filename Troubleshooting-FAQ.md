@@ -39,7 +39,7 @@ Ubuntu 22.04 LTS and 24.04 LTS, which also include libxml2 2.9.x, received a sim
 
 This warning can be safely ignored by setting the `IGRAPH_WARNINGS_AS_ERRORS` option to `OFF` in CMake.
 
-See also: https://github.com/igraph/igraph/issues/2698
+See also: https://github.com/igraph/igraph/issues/2698 and https://github.com/igraph/igraph/issues/2931
 
 ### The `example::safelocale` test is failing on macOS
 
