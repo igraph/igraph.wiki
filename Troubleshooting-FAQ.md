@@ -22,7 +22,9 @@ Though unlikely, this may happen due to the introduction of new warnings. The ig
 
 Please report any such issues so that they can be fixed in igraph promptly.
 
-### Compilation fails on RHEL 8 or clones (Rocky Linux, CentOS)
+### Compilation fails on RHEL 8 and clones (Rocky Linux, CentOS), as well as Ubuntu 22.04-24.04
+
+_Note: This issue does not affect igraph 1.1 and later._
 
 RHEL 8 contains a patched version of libxml2 2.9.7 that adds unexpected fields to the `xmlEntity` struct. This causes compiler warnings that are treated as errors by the igraph build system. The symptom will be:
 
@@ -32,6 +34,8 @@ igraph/src/io/graphml.c:73:1: error: missing field 'guard' initializer [-Werror,
 ^
 1 error generated.
 ```
+
+Ubuntu 22.04 LTS and 24.04 LTS, which also include libxml2 2.9.x, received a similar patch in mid-2026, causing similar problems when compiling igraph.
 
 This warning can be safely ignored by setting the `IGRAPH_WARNINGS_AS_ERRORS` option to `OFF` in CMake.
 
