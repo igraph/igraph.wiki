@@ -1,4 +1,4 @@
-**Note:** Currently (in the period following the 0.10 release), all new additions should be contributed to the `master` branch.
+**Note:** Currently (igraph 1.x series), all new contributions should be based on the `main` branch.
 
 Prerequsites for this tutorial:
 
