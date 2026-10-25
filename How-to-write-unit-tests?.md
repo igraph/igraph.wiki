@@ -53,6 +53,7 @@ For examples only:
  - More complicated things, such an expected output vector, are better tested by printing them and using an `.out` file.
  - Try to write tests in such a way that if they fail, it is easy to tell what exactly failed. For example, when outputting many values, also output what they are, e.g. `printf("Foo centrality for g1:\n"); print_vector(&foo);`.
  - `test_utilities.h` contains many useful helper functions for printing vectors, matrices and graphs in a way that is suitable for tests, or checking for expected errors.
+ - After adding an `.out` file, it is necessary to re-run `cmake`, otherwise it will not be used.
  - **Test must be fast.** They should take time at most on the order of 0.01 s, unless testing a feature absolutely requires longer runtimes.
 
 ### Running tests
