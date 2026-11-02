@@ -2,15 +2,15 @@
 
 ### Basic usage
 
-[Sanitizers](https://github.com/google/sanitizers/) are useful for finding bugs in igraph. They are most conveniently enabled through the `USE_SANITIZERS` CMake option, typically set to `Address;Undefined`. Other useful values are `Address`, `Undefined`, `Leak`, `Memory` and `MemoryWithOrigins`. Note that the memory sanitizer [requires all dependencies (including the C++ standard library) to be instrumented as well](https://github.com/google/sanitizers/wiki/MemorySanitizerLibcxxHowTo), otherwise it produces false positives.
+[Sanitizers](https://github.com/google/sanitizers/) are useful for finding bugs in igraph. They are most conveniently enabled through the `USE_SANITIZER` CMake option, typically set to `Address;Undefined`. Other useful values are `Address`, `Undefined`, `Leak`, `Memory` and `MemoryWithOrigins`. Note that the memory sanitizer [requires all dependencies (including the C++ standard library) to be instrumented as well](https://github.com/google/sanitizers/wiki/MemorySanitizerLibcxxHowTo), otherwise it produces false positives.
 
 This setting typically causes the following compiler/linker options to be set:
 
  - `-fsanitize=address` (or another values), enabling the sanitizer
  - `-fno-omit-frame-pointer`, necessary for usable stack traces
- - When `BUILD_TYPE` is `Debug`, `-Og` is set for reasonable performance.
+ - When `CMAKE_BUILD_TYPE` is `Debug`, `-Og` is set for reasonable performance.
 
-The `-g` option is necessary to get line number references in stack traces. This is automatically set when `BUILD_TYPE` is `Debug`.
+The `-g` option is necessary to get line number references in stack traces. This is automatically set when `CMAKE_BUILD_TYPE` is `Debug`.
 
 Programs linking to a sanitizer-instrumented igraph must also be compiled with the same sanitizers enabled, using the above-mentioned options. When this is not possible (e.g. because you are using pre-compiled binaries) then the appropriate sanitizer libraries must be preloaded. This is accomplished with the `DYLD_INSERT_LIBRARIES` and `LD_PRELOAD` environment variables on macOS and Linux, respectively.  For example, start the program as `DYLD_INSERT_LIBRARIES=/path/to/libclang_rt.asan_osx_dynamic.dylib myprog`
 
@@ -53,7 +53,7 @@ Running the test suite of high-level interfaces with sanitizers is useful for ca
 
 It is not necessary to build Python itself with sanitizers.
 
-The following assumes that the C and C++ compilers are named `clang-mp-15` and `clang++-mp-15`, as is the case with the MacPorts compilers. Adjust these names to your system. Note that the compilers that ship with Xcode on macOS may not provide all sanitizer features.
+The following assumes that the C and C++ compilers are named `clang-mp-23` and `clang++-mp-23`, as is the case with the MacPorts compilers. Adjust these names to your system. Note that the compilers that ship with Xcode on macOS may not provide all sanitizer features.
 
 First set up a virtual environment into which the sanitizer-instrumented python-igraph can be installed.
 
@@ -66,14 +66,14 @@ export IGRAPH_CMAKE_EXTRA_ARGS='-DUSE_SANITIZER=Address;Undefined -DCMAKE_BUILD_
 We build the glue code with instrumentation as well:
 
 ```
-CC='clang-mp-15 -fsanitize=address -fsanitize=undefined' CXX='clang++-mp-15 -fsanitize=address -fsanitize=undefined' python setup.py install
+CC='clang-mp-23 -fsanitize=address -fsanitize=undefined' CXX='clang++-mp-23 -fsanitize=address -fsanitize=undefined' python setup.py install
 ```
 
 Since Python itself is not instrumented, the sanitizer libraries must be pre-loaded before running it. The most convenient way to find out how to do this is to attempt to run the test suite without this pre-loading, `python -m unittest`. This will conveniently print pre-loading instructions, for example:
 
 ```
 ==74717==ERROR: Interceptors are not working. This may be because AddressSanitizer is loaded too late (e.g. via dlopen). Please launch the executable with:
-DYLD_INSERT_LIBRARIES=/opt/local/libexec/llvm-14/lib/clang/14.0.1/lib/darwin/libclang_rt.asan_osx_dynamic.dylib
+DYLD_INSERT_LIBRARIES=/opt/local/libexec/llvm-23/lib/clang/23/lib/darwin/libclang_rt.asan_osx_dynamic.dylib
 "interceptors not installed" && 0
 ```
 
@@ -82,7 +82,7 @@ Note: If you do not see any error message then something is wrong.
 Finally we can run the test suite like so:
 
 ```
-ASAN_OPTIONS='detect_leaks=1' DYLD_INSERT_LIBRARIES=/opt/local/libexec/llvm-14/lib/clang/14.0.6/lib/darwin/libclang_rt.asan_osx_dynamic.dylib python -m unittest
+ASAN_OPTIONS='detect_leaks=1' DYLD_INSERT_LIBRARIES=/opt/local/libexec/llvm-23/lib/clang/23/lib/darwin/libclang_rt.asan_osx_dynamic.dylib python -m unittest
 ```
 
 `ASAN_OPTIONS='detect_leaks=1'` is necessary on macOS only (not Linux) to enable leak detection. This will also detect leaks in other Python packages that are being exercised. Specifically, it detects a large number of leaks in `matplotlib`, and a few in `numpy`. To avoid printing these leak warnings, disable running the affected tests, for example by not installing `matplotlib` into your virtualenv.
@@ -98,7 +98,7 @@ To enable AddressSanitizer, add the `-fsanitize=address` flags directly to the c
 On macOS with MacPorts, the setup could look as follows. Adapt these settings to your own system and compiler.
 
 ```
-export CC="clang-mp-15 -fsanitize=address" CXX="clang++-mp-15 -fsanitize=address" FC=gfortran-mp-11 OBJC="clang-mp-15 -fsanitize=address"
+export CC="clang-mp-23 -fsanitize=address" CXX="clang++-mp-23 -fsanitize=address" FC=gfortran-mp-11 OBJC="clang-mp-23 -fsanitize=address"
 export CPPFLAGS=-I/opt/local/include CFLAGS="-g -fno-omit-frame-pointer -Og" CXXFLAGS="-g -fno-omit-frame-pointer -Og" LDFLAGS="-L/opt/local/lib"
 ```
 
