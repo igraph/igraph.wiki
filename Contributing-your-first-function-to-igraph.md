@@ -92,7 +92,7 @@ If you are starting a new `.c` file, at the top of the file you must include igr
 */
 ```
 
-include the header where you placed your functions's declaration,
+Then include the header where you placed your function's declaration,
 
 ```C
 #include "igraph_structural.h"
@@ -192,7 +192,8 @@ Public functions are documented before the function definition in the `.c` file 
  *
  * \param graph The input graph.
  * \param res Pointer to an initialized vector where the results will be stored.
- *    It will be resized to length 2.
+ *    It will be resized to length 2. Element 0 contains the number of vertices;
+ *    element 1 contains the number of edges.
  * \return Error code.
  *
  * Time complexity: O(1), the information is stored in the graph
@@ -303,6 +304,8 @@ For more information, see [[How to write unit tests?]]
 The implementation above is generally finished. Now is the time to go through our [[Checklist for new (and old) functions]] and verify that your function is memory safe and in line with the general coding style of igraph.
 
 Among other things, we need to add the function name to `interfaces/functions.yaml` to ensure the function will be usable by igraph's interface generator, and visible in the R language interface.
+
+Almost all new functions stay experimental for a period. If you contributed an entirely new function, add `\experimental` to its documentation, separated from `\brief` by an empty line, and add `IGRAPH_EXPERIMENTAL` to the function declaration within public headers. See `VERSIONING.md` for information on experimentation functions.
 
 ## Step 8. Congratulations!
 
