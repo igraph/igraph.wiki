@@ -19,14 +19,12 @@ Once your idea has been discussed a little and it is clear that the function is 
     ```bash
     git remote add upstream https://github.com/igraph/igraph.git
     git fetch upstream
-    git checkout -b main
-    git merge upstream/main
     ```
 
  4. Create a new branch for your work. We typically use the `fix/` prefix for bugfixes and the `feat/` prefix for new features, so you could start with something like:
 
     ```bash
-    git checkout -b feat/simple_algo
+    git checkout -b feat/simple_algo upstream/main
     ```
 
  5. Push your branch to your online fork and open the draft pull request:
@@ -44,6 +42,7 @@ At that point, we know you've started working on it. Because it's a draft, we al
 ## Step 3: Start coding!
 
 ### Public function signature
+
 Each one of us codes in a different style, but typically you would start by deciding the **name** (which must start with `igraph_`) and *arguments* of your function, i.e. the function *signature*.
 
 The `include` folder contains header `.h` files with all public function declarations. Each file describes a specific topic within the vast realm of graphs. If you find a header file that is related to your function, open it and add the declaration in a place that looks reasonable, e.g.:
@@ -52,12 +51,14 @@ The `include` folder contains header `.h` files with all public function declara
 IGRAPH_EXPORT igraph_error_t igraph_simple_algo(const igraph_t *graph, igraph_vector_int_t *res);
 ```
 
+For the sake of example, let us assume that we added it in `igraph_structural.h`.
+
 Notice:
 
  - `IGRAPH_EXPORT` comes before anything else.
  - Many functions return an `igraph_error_t` error code. In fact, if your function can fail in any way, it _must_ return an `igraph_error_t` with an igraph error code, and you need to use output arguments for the "real" result of the function.
  - Input arguments that do not change, and are passed by reference (i.e. a pointer), must be marked `const`.
- - The result of the function is passed as a pointer. The order of arguments is typically: the graph itself, then any mandatory arguments for which there are no reasonable defaults, then the output argument(s), then the remaining input arguments for which reasonable defaults may exist in higher-level interfaces.
+ - The result of the function is passed as a pointer. The order of arguments is typically: the graph itself, then the output argument(s), then any mandatory arguments for which there are no reasonable defaults,  then the remaining input arguments for which reasonable defaults may exist in higher-level interfaces. See [[Guidelines for function argument ordering]] for detailed guidance.
 
 It is common to push a commit (or several) during this process to discuss the function signature. Feel free to ping us on the forum when you are done or if you are unsure what signature is best!
 
@@ -91,12 +92,18 @@ If you are starting a new `.c` file, at the top of the file you must include igr
 */
 ```
 
-as well as the includes you believe you need, e.g.:
+include the header where you placed your functions's declaration,
 
 ```C
-#include "igraph_adjlist.h"
-#include "igraph_error.h"
 #include "igraph_structural.h"
+```
+
+as well as the headers from which you expect to use functions, e.g.:
+
+```C
+#include "igraph_error.h"
+#include "igraph_interface.h"
+#include "igraph_vector.h"
 ```
 
 Note: **at this stage no exact list is expected**, just wing it.
@@ -142,10 +149,10 @@ The code need not be perfect at this stage, but please check out our [[Tips on w
 
 If your code is not very simple, you might want to separate chunks of code into auxiliary functions. In igraph, an auxiliary function that is too specific to become a public—or API—function will not appear in the header files, but only in the `.c` file of the function it supports.
 
-Auxiliary non-public functions have names starting with `igraph_i_` where the `_i_` stands for *internal*, i.e. not for public use. This function should also be declared `static` to ensure it is not visible to other compilation units (unless you need it from another file of course). For instance we could outsource the edge calculation to a—rather silly, admittedly—aux function:
+Auxiliary non-public functions that may be used in multiple compilation units have names starting with `igraph_i_` where the `_i_` stands for *internal*, i.e. not for public use. Auxiliary functions used only within a single source file may have arbitrary names, but must be declared `static` to ensure they are not visible to other compilation units. For instance we could outsource the edge calculation to a—rather silly, admittedly—aux function:
 
 ```c
-static igraph_error_t igraph_i_simple_algo_count_edges(const igraph_t *graph, igraph_int_t *n) {
+static igraph_error_t simple_algo_count_edges(const igraph_t *graph, igraph_int_t *n) {
     *n = igraph_ecount(graph);
     return IGRAPH_SUCCESS;
 }
@@ -156,7 +163,7 @@ igraph_error_t igraph_simple_algo(const igraph_t *graph, igraph_vector_int_t *re
     const igraph_int_t vcount = igraph_vcount(graph);
     igraph_int_t ecount;
 
-    IGRAPH_CHECK(igraph_i_simple_algo_count_edges(graph, &ecount));
+    IGRAPH_CHECK(simple_algo_count_edges(graph, &ecount));
 
     IGRAPH_CHECK(igraph_vector_int_resize(res, 2));
 
@@ -185,6 +192,7 @@ Public functions are documented before the function definition in the `.c` file 
  *
  * \param graph The input graph.
  * \param res Pointer to an initialized vector where the results will be stored.
+ *    It will be resized to length 2.
  * \return Error code.
  *
  * Time complexity: O(1), the information is stored in the graph
@@ -206,7 +214,7 @@ Good tests are essential! In igraph:
  - Tests sit in the `tests/unit` directory.
  - Tests are registered within `tests/CMakeLists.txt`.
 
-First, let's add a file called `igraph_simple_algo.c` into `examples/tests`:
+First, let's add a file called `igraph_simple_algo.c` into `tests/unit`:
 
 ```c
 /*
