@@ -14,9 +14,10 @@ The following targets are useful to build manually using `cmake --build . --targ
 
 #### Testing
 
- - `checks` builds and runs tests. This is the usual way to run the entire test suite.
+ - `check` builds and runs tests. This is the usual way to run the entire test suite.
  - `test` runs tests and examples (but does not build them).
  - `build_tests` builds all tests and examples.
+ - `build_fuzzers` builds fuzzers, if enabled, but it needs special configuration. See [[Fuzzing]].
  - `test_name` or `example_name` builds the test or example program `name.c`. This is useful for (re)building individual tests. These tests can then be run selectively using `ctest -R testname --output-on-failure`.
 
 #### Benchmarking
