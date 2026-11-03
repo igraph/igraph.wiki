@@ -38,7 +38,6 @@ For examples only:
 
  - The example's name should match the function whose usage it demonstrates.
  - All examples must be included in the documentation, within the doc comment of the relevant function. The syntax to use is `\example examples/simple/igraph_something.c`.
- - Do not include a copyright notice.
 
 ### What and how to test?
 
