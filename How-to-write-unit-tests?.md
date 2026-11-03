@@ -1,6 +1,6 @@
 **Note:** Currently (igraph 1.x series), all new contributions should be based on the `main` branch.
 
-Prerequsites for this tutorial:
+Prerequisites for this tutorial:
 
  - Know how to compile igraph
  - Know how to compile and run a program that uses igraph
