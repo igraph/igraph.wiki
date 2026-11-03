@@ -27,7 +27,7 @@ In order for a test to pass:
 
  - Write a program, e.g. `foo.c`, and place it into `tests/unit` (if it is a unit test) or in `examples/simple` (if it is an example).
  - Create an expected output file with the same name and the `.out` extension, e.g. `foo.out`. If the program does not output anything, this step can be skipped.
- - Register the test by adding it to `tests/CMakeLists.txt`.
+ - Register the test by adding its name, without the `.c` extension, to the matching `add_legacy_tests()` list (for unit tests) or `add_examples()` list (for examples) in `tests/CMakeLists.txt`.
 
 For unit tests only:
 
