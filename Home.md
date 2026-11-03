@@ -20,6 +20,3 @@ Tutorials for getting started with igraph development:
 - An example project that makes use of igraph is at https://github.com/igraph/igraph-example
 - Once you are comfortable with the basics, check out [[Tips for quicker development]]
 
-Notes for developers:
-
-- [[Planned API changes for 1.0]]
