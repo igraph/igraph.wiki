@@ -1,3 +1,5 @@
+**Note: igraph 1.0 was released. This page is currently outdated, and is pending triage and restructuring for igraph 2.0. Please ignore it.**
+
 This document keeps track of planned major changes for 1.0 that have a global impact on the library, affecting many different functions. Modifications to individual functions that do not have broad impact are not listed here. See also [[Planned API changes for 1.0]].
 
 ### Re-working progress handling
