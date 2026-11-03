@@ -22,7 +22,7 @@ Please use igraph's memory allocation functions. Please also use the `FINALLY` s
 
 ### Random Numbers
 
-Please look at how random numbers are generated in any function in `src/games.c`. Do the same, i.e. use igraph's own RNG calls. Do not use the `rand()` function from the C standard library or any other random number generators.
+Please look at how random numbers are generated in any function in `src/games/*.c`. Do the same, i.e. use igraph's own RNG calls. Do not use the `rand()` function from the C standard library or any other random number generators.
 
 ### Documentation
 
