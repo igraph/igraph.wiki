@@ -8,6 +8,6 @@ igraph is a scientific library for network analysis and graph theory. It is writ
 
 Deciding on fixes to certain issues involve compromises. In these cases we consider long-term maintainability, code complexity, and performance along with the seriousness of the issue.
 
-Crashes triggered by crafted input at taken more seriously when it comes to file format readers (`igraph_read_graph_...()` functions). These are extensively tested through [OSS-Fuzz](https://google.github.io/oss-fuzz/).
+Crashes triggered only by specially crafted input are taken more seriously when it comes to file format readers (`igraph_read_graph_...()` functions). These are extensively tested through [OSS-Fuzz](https://google.github.io/oss-fuzz/).
 
 A particular class of bugs to pay special attention to is setting the graph property cache (`igraph_i_property_cache_set_bool()` and related functions) to incorrect values. A property cache holding incorrect information can cause unpredictable failures in other functions that are called at a later time. Therefore wrong-cache bugs are always considered high severity.
