@@ -49,7 +49,7 @@ To run the analyser, within Xcode, choose Product -> Analyze.
 By default, this will use Xcode's default Clang version. To permanently patch Xcode to use a different (perhaps newer) Clang build, use the `set-xcode-analyzer` script which comes with LLVM Clang. For example,
 
 ```
-set-xcode-analyzer --use-checker-build=/opt/local/libexec/llvm-11/
+set-xcode-analyzer --use-checker-build=/opt/local/libexec/llvm-23/
 ```
 
 The `--use-checker-build` argument must point not to an executable, but to the root directory of the Clang installation.
@@ -99,7 +99,7 @@ You can request access to the scan results [here](https://scan.coverity.com/proj
 Example use:
 
 ```
-CT='clang-tidy;--use-color;--checks=misc-no-recursion' cmake .. -DCMAKE_C_CLANG_TIDY=$CT -DCMAKE_CXX_CLANG_TIDY=$CT
+cmake .. -DCMAKE_{C,CXX}_CLANG_TIDY='clang-tidy;--use-color;--checks=misc-no-recursion'
 ```
 
 Note that the clang-tidy command and its arguments must be separated by `;`, as we're building a CMake list.
@@ -133,7 +133,7 @@ Create a skipfile to avoid analysing irrelevant files. The following is an examp
 Run the analyser (example command):
 
 ```
-CC_ANALYZER_BIN='clangsa:clang-mp-18;gcc:gcc-mp-14;clang-tidy:clang-tidy-mp-18'  CodeChecker analyze --ctu -i skipfile.txt --disable core.StackAddressEscape compile_commands.json -o reports
+CC_ANALYZER_BIN='clangsa:clang-mp-23;gcc:gcc-mp-15;clang-tidy:clang-tidy-mp-23'  CodeChecker analyze --ctu -i skipfile.txt --disable core.StackAddressEscape compile_commands.json -o reports
 ```
 
 Using `CC_ANALYZER_BIN` is optional, but may be necessary on systems where compiler names are non-standard. `--ctu` is only available with some Clang versions (excluding Apple Clang). There are many false positives with `core.StackAddressEscape`, so it is worth disabling this.
