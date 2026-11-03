@@ -44,6 +44,13 @@
 
  - Follow the [[Documentation guidelines]].
 
+### New functions are usually marked experimental
+
+If you added a new function, it should be marked as "experimental", except in special cases. Do this by:
+
+ - Adding `\experimental` in the documentation, just after `\brief`, separated by empty lines from the preceding and following text.
+ - Adding `IGRAPH_EXPERIMENTAL` to the function declaration in public headers.
+
 ### Changelog
 
  - After merging a new feature or a breaking change, immediately add a note in [CHANGELOG.md](https://github.com/igraph/igraph/blob/master/CHANGELOG.md) under the [Unreleased] heading.
