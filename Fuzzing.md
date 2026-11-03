@@ -1,6 +1,6 @@
 ## OSS-fuzz
 
-igraph's graph format readers are currently being fuzzed continuously on OSS-fuzz, see https://oss-fuzz.com/
+igraph's graph format readers are currently being fuzzed continuously on [OSS-fuzz](https://oss-fuzz.com/docs). We are also experimenting with using fuzzers to check the correctness of some other functions.
 
 Part of the setup lives in the igraph repo, https://github.com/igraph/igraph/tree/master/fuzzing. Another part lives in the OSS-fuzz repo, https://github.com/google/oss-fuzz/tree/master/projects/igraph
 
@@ -18,11 +18,13 @@ It makes sense to also enable sanitizers.
 
 There will be one executable for each fuzz target. You can run them in the following ways:
 
- - Just run them to fuzz with random data
+ - Just run them to fuzz with random data.
  - Provide a directory as the command line argument to take the initial test cases from there. The fuzzer will further mutate them.
- - Provide a file as the command line argument to run with a _single_ test case
+ - Provide a file as the command line argument to run with a _single_ test case.
  - Use the `-minimize_crash=1` command line parameter, along with a test case, to produce a minimal test case.
  - Use `-help=1` to get help.
+
+The [libFuzzer documentation](https://llvm.org/docs/LibFuzzer.html) describes further command line options.
 
 ## Build recipes (for convenience)
 
@@ -33,7 +35,7 @@ CC=clang-mp-23 CXX=clang++-mp-23 cmake .. -DBUILD_FUZZING=ON -DUSE_SANITIZER=Add
 cmake --build . --target build_fuzzers
 ```
 
-The fuzzer executables will be placed in `fuzzing` within the build directory.
+The fuzzer executables will be placed in the `fuzzing` directory within the build directory.
 
 ## Running the test suite when igraph is configured with `-DBUILD_FUZZING=ON`
 
