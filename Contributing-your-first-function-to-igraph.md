@@ -14,13 +14,13 @@ Once your idea has been discussed a little and it is clear that the function is 
 
  1. Create a GitHub account if you don't have one.
  2. Fork the igraph/igraph repo and clone the fork onto your computer.
- 3. Ask in advance if your work should be targeted on the `master` or `develop` branch. Assuming `develop`, pull in that branch from our upstream repository:
+ 3. Pull in the `main` branch from our upstream repository:
 
     ```bash
     git remote add upstream https://github.com/igraph/igraph.git
     git fetch upstream
-    git checkout -b develop
-    git merge upstream/develop
+    git checkout -b main
+    git merge upstream/main
     ```
 
  4. Create a new branch for your work. We typically use the `fix/` prefix for bugfixes and the `feat/` prefix for new features, so you could start with something like:
@@ -37,7 +37,7 @@ Once your idea has been discussed a little and it is clear that the function is 
 
     and then refresh the webpage of your repo and at the top you'll find a green button: **Start pull request**. Click on it and make sure you open:
     - a *draft* PR
-    - against the `develop` branch
+    - against the `main` branch
 
 At that point, we know you've started working on it. Because it's a draft, we also know you're not done with it yet.
 
@@ -49,7 +49,7 @@ Each one of us codes in a different style, but typically you would start by deci
 The `include` folder contains header `.h` files with all public function declarations. Each file describes a specific topic within the vast realm of graphs. If you find a header file that is related to your function, open it and add the declaration in a place that looks reasonable, e.g.:
 
 ```C
-IGRAPH_EXPORT igraph_error_t igraph_simple_algo(const igraph_t *graph, igraph_integer_t initial_node, igraph_vector_int_t *res);
+IGRAPH_EXPORT igraph_error_t igraph_simple_algo(const igraph_t *graph, igraph_vector_int_t *res);
 ```
 
 Notice:
@@ -104,8 +104,8 @@ Note: **at this stage no exact list is expected**, just wing it.
 Your function signature is known at this stage, so you can start a skeleton implementation:
 
 ```C
-igraph_error_t igraph_simple_algo(const igraph_t *graph, igraph_integer_t initial_node, igraph_vector_int_t *res) {
-    /* This is a simple algorithm that computes the number of nodes and edges in the graph. */
+igraph_error_t igraph_simple_algo(const igraph_t *graph, igraph_vector_int_t *res) {
+    /* This is a simple algorithm that computes the number of vertices and edges in the graph. */
 
     /* If everything went well, return no error. */
     return IGRAPH_SUCCESS;
@@ -121,15 +121,15 @@ It is a good idea at this point to commit into the PR to signal you are ready fo
 If your function is simple enough, you can just code the algorithm down, e.g.:
 
 ```c
-igraph_error_t igraph_simple_algo(const igraph_t *graph, igraph_integer_t initial_node, igraph_vector_int_t *res) {
-    /* This is a simple algorithm that computes the number of nodes and edges in the graph. */
-    igraph_integer_t no_of_nodes = igraph_vcount(graph);
-    igraph_integer_t no_of_edges = igraph_ecount(graph);
+igraph_error_t igraph_simple_algo(const igraph_t *graph, igraph_vector_int_t *res) {
+    /* This is a simple algorithm that computes the number of vertices and edges in the graph. */
+    const igraph_int_t vcount = igraph_vcount(graph);
+    const igraph_int_t ecount = igraph_ecount(graph);
 
     IGRAPH_CHECK(igraph_vector_int_resize(res, 2));
 
-    VECTOR(res)[0] = no_of_nodes;
-    VECTOR(res)[1] = no_of_edges;
+    VECTOR(*res)[0] = vcount;
+    VECTOR(*res)[1] = ecount;
 
     /* If everything went well, return no error. */
     return IGRAPH_SUCCESS;
@@ -145,23 +145,23 @@ If your code is not very simple, you might want to separate chunks of code into 
 Auxiliary non-public functions have names starting with `igraph_i_` where the `_i_` stands for *internal*, i.e. not for public use. This function should also be declared `static` to ensure it is not visible to other compilation units (unless you need it from another file of course). For instance we could outsource the edge calculation to a—rather silly, admittedly—aux function:
 
 ```c
-static igraph_error_t igraph_i_simple_algo_count_edges(const igraph_t *graph, igraph_integer_t *n) {
+static igraph_error_t igraph_i_simple_algo_count_edges(const igraph_t *graph, igraph_int_t *n) {
     *n = igraph_ecount(graph);
     return IGRAPH_SUCCESS;
 }
 
-igraph_error_t igraph_simple_algo(const igraph_t *graph, igraph_integer_t initial_node, igraph_vector_int_t *res) {
-    /* This is a simple algorithm that computes the number of nodes and edges in the graph,
+igraph_error_t igraph_simple_algo(const igraph_t *graph, igraph_vector_int_t *res) {
+    /* This is a simple algorithm that computes the number of vertices and edges in the graph,
        and stores them in an already initialized vector. */
-    igraph_integer_t no_of_nodes = igraph_vcount(graph);
-    igraph_integer_t no_of_edges;
+    const igraph_int_t vcount = igraph_vcount(graph);
+    igraph_int_t ecount;
 
-    IGRAPH_CHECK(igraph_i_simple_algo_count_edges(graph, &no_of_edges));
+    IGRAPH_CHECK(igraph_i_simple_algo_count_edges(graph, &ecount));
 
     IGRAPH_CHECK(igraph_vector_int_resize(res, 2));
 
-    VECTOR(res)[0] = no_of_nodes;
-    VECTOR(res)[1] = no_of_edges;
+    VECTOR(*res)[0] = vcount;
+    VECTOR(*res)[1] = ecount;
 
     /* If everything went well, return no error. */
     return IGRAPH_SUCCESS;
@@ -179,9 +179,9 @@ Public functions are documented before the function definition in the `.c` file 
 ```c
 /**
  * \function igraph_simple_algo
- * \brief Number of nodes and edges.
+ * \brief Number of vertices and edges.
  *
- * This function finds the number of nodes and edges in the graph.
+ * This function finds the number of vertices and edges in the graph.
  *
  * \param graph The input graph.
  * \param res Pointer to an uninitialized vector where the results will be stored.
@@ -191,7 +191,7 @@ Public functions are documented before the function definition in the `.c` file 
  * object already.
  */
 
-igraph_error_t igraph_simple_algo(const igraph_t *graph, igraph_integer_t initial_node, igraph_vector_int_t *res) {
+igraph_error_t igraph_simple_algo(const igraph_t *graph, igraph_vector_int_t *res) {
 ```
 
 Auxiliary functions don't need this level of polished docs, however a block comment before their definition, outlining what the function does, is useful and recommended.
@@ -250,7 +250,7 @@ int main() {
     igraph_simple_algo(&graph, &result);
 
     /* Output the result. */
-    printf("No. of nodes: %" IGRAPH_PRId ", no. of edges: %" IGRAPH_PRId ".\n", VECTOR(result)[0], VECTOR(result)[1]);
+    printf("No. of vertices: %" IGRAPH_PRId ", no. of edges: %" IGRAPH_PRId ".\n", VECTOR(result)[0], VECTOR(result)[1]);
 
     /* Verify simple expectations directly using IGRAPH_ASSERT. */
     IGRAPH_ASSERT(! igraph_is_directed(&graph));
@@ -265,12 +265,12 @@ int main() {
 }
 ```
 
-In case you wonder what `IGRAPH_PRId` means in the middle of the `printf` statement: `igraph_integer_t` can be a 32-bit or a 64-bit integer depending on how igraph is compiled, and `IGRAPH_PRId` makes sure that you get the correct format string within `printf`. You _always_ need to use `IGRAPH_PRId` when printing variables of type `igraph_integer_t`.
+In case you wonder what `IGRAPH_PRId` means in the middle of the `printf` statement: `igraph_int_t` can be a 32-bit or a 64-bit integer depending on how igraph is compiled, and `IGRAPH_PRId` makes sure that you get the correct format string within `printf`. You _always_ need to use `IGRAPH_PRId` when printing variables of type `igraph_int_t`.
 
 Then, we create a file `igraph_simple_algo.out` in the same folder that contains the expected result:
 
 ```
-No. of nodes: 10, no. of edges: 2.
+No. of vertices: 10, no. of edges: 2.
 ```
 
 (Pay attention to the newline.)
