@@ -1,4 +1,4 @@
-**Note:** The remaining issues in this list are now retargeted for 1.0. 0.10 is now released with some of the changes described in this document.
+**Note: igraph 1.0 was released. This page is currently outdated, and is pending triage and restructuring for igraph 2.0. Please ignore it.**
 
 ----
 
