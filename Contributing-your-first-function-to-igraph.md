@@ -184,7 +184,7 @@ Public functions are documented before the function definition in the `.c` file 
  * This function finds the number of vertices and edges in the graph.
  *
  * \param graph The input graph.
- * \param res Pointer to an uninitialized vector where the results will be stored.
+ * \param res Pointer to an initialized vector where the results will be stored.
  * \return Error code.
  *
  * Time complexity: O(1), the information is stored in the graph
