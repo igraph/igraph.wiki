@@ -98,8 +98,8 @@ To enable AddressSanitizer, add the `-fsanitize=address` flags directly to the c
 On macOS with MacPorts, the setup could look as follows. Adapt these settings to your own system and compiler.
 
 ```
-export CC="clang-mp-23 -fsanitize=address" CXX="clang++-mp-23 -fsanitize=address" FC=gfortran-mp-11 OBJC="clang-mp-23 -fsanitize=address"
-export CPPFLAGS=-I/opt/local/include CFLAGS="-g -fno-omit-frame-pointer -Og" CXXFLAGS="-g -fno-omit-frame-pointer -Og" LDFLAGS="-L/opt/local/lib"
+export CC="clang-mp-23 -fsanitize=address" CXX="clang++-mp-23 -fsanitize=address" FC=gfortran-mp-15 OBJC="clang-mp-23 -fsanitize=address"
+export CPPFLAGS=-I/opt/local/include {C,CXX}FLAGS="-g -fno-omit-frame-pointer -Og" LDFLAGS="-L/opt/local/lib"
 ```
 
 After setting these environment variables, configure and build R, and install it to a custom prefix.
