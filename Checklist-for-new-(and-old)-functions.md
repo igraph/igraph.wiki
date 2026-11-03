@@ -53,4 +53,4 @@ If you added a new function, it should be marked as "experimental", except in sp
 
 ### Changelog
 
- - After merging a new feature or a breaking change, immediately add a note in [CHANGELOG.md](https://github.com/igraph/igraph/blob/master/CHANGELOG.md) under the [Unreleased] heading.
+ - After merging a new feature or a breaking change, immediately add a note in [CHANGELOG.md](https://github.com/igraph/igraph/blob/main/CHANGELOG.md) under the [main] heading.
