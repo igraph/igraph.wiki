@@ -70,7 +70,7 @@ If your function fits into an existing `.c` file, add it at the bottom. If your 
 
 #### New C file
 
-If you are starting a new `.c` file, at the top of the file you must include igraph's license message:
+If you are starting a new `.c` file, at the top of the file you must include igraph's copyright header:
 
 ```c
 /*
@@ -305,7 +305,7 @@ The implementation above is generally finished. Now is the time to go through ou
 
 Among other things, we need to add the function name to `interfaces/functions.yaml` to ensure the function will be usable by igraph's interface generator, and visible in the R language interface.
 
-Almost all new functions stay experimental for a period. If you contributed an entirely new function, add `\experimental` to its documentation, separated from `\brief` by an empty line, and add `IGRAPH_EXPERIMENTAL` to the function declaration within public headers. See `VERSIONING.md` for information on experimentation functions.
+Almost all new functions stay experimental for a period. If you contributed an entirely new function, add `\experimental` to its documentation, separated from `\brief` by an empty line, and add `IGRAPH_EXPERIMENTAL` to the function declaration within public headers. See `VERSIONING.md` for information on experimental functions.
 
 ## Step 8. Congratulations!
 
