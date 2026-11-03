@@ -19,3 +19,4 @@ You are well on your way to completing your first PR, and understand the basic p
  * You can set the `CTEST_PARALLEL_LEVEL` environment variable to run tests in parallel by default. Consider adding this to your profile.
  * You can build a single test using the appropriate target. `make test_igraph_is_tree` would build only this single test. You can then either run the test executable manually as `tests/test_igraph_is_tree` or also check its output using `ctest -R igraph_is_tree`.
  * Make use of sanitizers during development: [[Using sanitizers to find bugs]].
+ * It is sometimes useful to have more than one CMake build directory, containing different configurations. Within the igraph source tree, directory names of the form `build` and `build-*` are ignored in `.gitignore`. Use these names.
