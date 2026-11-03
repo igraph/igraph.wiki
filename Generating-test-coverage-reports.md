@@ -18,7 +18,7 @@ To generate test coverage reports, follow these steps:
    cd build
    ```
 
- - Configure igraph and enable coverage reports. It is necessary to use the "Unix Makefiles" generator. The "Ninja" generator does not work.
+ - Configure igraph and enable coverage reports. In older versions it was necessary to use the "Unix Makefiles" generator instead of "Ninja", but "Ninja" should work as well now.
 
    ```
    cmake .. -G"Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DIGRAPH_ENABLE_CODE_COVERAGE=ON
