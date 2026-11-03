@@ -1,4 +1,4 @@
-**Note: Temporal graphs are not currently on the roadmap as of April 2024!**
+**Note: Temporal graphs are not currently on the roadmap as of April 2024! This page is kept for archival only.**
 
 ### Introduction
 
