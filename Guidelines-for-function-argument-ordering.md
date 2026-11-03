@@ -4,7 +4,7 @@ Many igraph functions have a long list of arguments. Due to the lack of optional
 
 - If the graph is weighted, **weights** should be specified in an argument directly after the input graph as the two are usually not separable (the graph without the weights is not the same graph any more, and the weights do not make sense without the corresponding graph).
 
-- **Output arguments** should come directly after the input graph. For instance, `igraph_distances()` lists the output argument for the distance matrix itself as the second argument, directly after the input graph (and the weights, if any).
+- **Output arguments** should come directly after the input graph. For instance, `igraph_distances()` lists the output argument for the distance matrix itself as the third argument, directly after the input graph and the weights.
 
 - **Mandatory input arguments** (i.e. arguments for which no reasonable default exists and we assume that the user should provide them at all times) should come after the primary output arguments. For instance, `igraph_get_shortest_path()` lists the source and target vertex directly after the primary output arguments (the vertices and the edges in the shortest path).
 
