@@ -1,4 +1,4 @@
-- [Contributing to igraph](https://github.com/igraph/igraph/blob/master/CONTRIBUTING.md)
+- [Contributing to igraph](https://github.com/igraph/igraph/blob/main/CONTRIBUTING.md)
 - [[Contributing your first function to igraph]]
 - [[Tips on writing igraph code]]
 - [[Documentation guidelines]]

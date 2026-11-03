@@ -4,7 +4,7 @@ For users:
 
 This wiki mainly contains useful information for `igraph` development.
 
- - To get started, see [Contributing to igraph](https://github.com/igraph/igraph/blob/master/CONTRIBUTING.md)
+ - To get started, see [Contributing to igraph](https://github.com/igraph/igraph/blob/main/CONTRIBUTING.md)
  - [[Tips on writing igraph code]]
  - [[Error reporting guidelines]]
  - [[Documentation guidelines]]
