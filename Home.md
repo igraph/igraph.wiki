@@ -12,6 +12,7 @@ This wiki mainly contains useful information for `igraph` development.
  - [[Guidelines for function argument ordering]]
  - [[How to write unit tests?]]
  - [[Design principles for functions]]
+ - [[Guidelines for issue prioritization]]
 
 Tutorials for getting started with igraph development:
 
