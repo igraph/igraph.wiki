@@ -10,4 +10,4 @@ Deciding on fixes to certain issues involve compromises. In these cases we consi
 
 Crashes triggered by crafted input at taken more seriously when it comes to file format readers (`igraph_read_graph_...()` functions). These are extensively tested through [OSS-Fuzz](https://google.github.io/oss-fuzz/).
 
-A particular class of bugs to pay special attention to is setting the graph property cache (`igraph_i_property_cache_has()` and related functions) to incorrect values. A property cache holding incorrect information can cause unpredictable failures in other functions that are called at a later time. Therefore wrong-cache bugs are always considered high severity.
+A particular class of bugs to pay special attention to is setting the graph property cache (`igraph_i_property_cache_set_bool()` and related functions) to incorrect values. A property cache holding incorrect information can cause unpredictable failures in other functions that are called at a later time. Therefore wrong-cache bugs are always considered high severity.
