@@ -8,6 +8,7 @@ This wiki mainly contains useful information for `igraph` development.
  - [[Tips on writing igraph code]]
  - [[Error reporting guidelines]]
  - [[Documentation guidelines]]
+ - [[Changelog guidelines]]
  - [[Checklist for new (and old) functions]]
  - [[Guidelines for function argument ordering]]
  - [[How to write unit tests?]]

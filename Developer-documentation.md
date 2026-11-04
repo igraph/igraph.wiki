@@ -40,3 +40,16 @@ These will only work if all necessary tools were detected during configuration t
  - `parsersources` generates C sources for the file format parsers (from the Bison and Flex files). This is useful if you need all C source files to be present, for example so that an IDE can index them.
  - `dist` creates a ready to compile source archive that includes the parser sources and HTML documentation. This is how source archives published through GitHub releases are generated.
 
+## Continuous integration
+
+Pull request checks run on Azure Pipelines and on GitHub Actions.
+
+**Azure Pipelines** runs the main build-and-test matrix (Linux, macOS, Windows; static and shared; vendored and external dependencies; 32- and 64-bit `igraph_int_t`). The `linux_static_vendored` job is the most stringent: Debug build with Address and Undefined sanitizers, extra sanitizer options, and generated locales so that `igraph_enter_safelocale()` is exercised. Look at it first when a PR fails. `linux_static_vendored_32` is the same configuration with 32-bit integers.
+
+Azure results can be read without a login through the REST API, which is useful for AI coding agents:
+
+ - Builds for a pull request: `https://dev.azure.com/igraph-team/igraph/_apis/build/builds?api-version=7.0&branchName=refs/pull/<PR>/merge`
+ - Jobs and log URLs of one build: `https://dev.azure.com/igraph-team/igraph/_apis/build/builds/<id>/timeline?api-version=7.0`
+ - One log: `https://dev.azure.com/igraph-team/igraph/_apis/build/builds/<id>/logs/<n>?api-version=7.0`
+
+**GitHub Actions** runs MSYS2 (Windows/MinGW), Stimulus (checks that `interfaces/functions.yaml` matches the C prototypes), Codecov, CodeQL, CIFuzz and emulated architectures.
