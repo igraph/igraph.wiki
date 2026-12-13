@@ -44,6 +44,10 @@ For examples only:
  - Be sure to exercise functions as fully as possible.
  - The [[Checklist for new (and old) functions]] contains tips on what edge cases to pay attention to.
 
+### Writing to disk
+
+If a test needs to write temporary files to disk, use `TEST_TMP_FILE("name")` with an appropriate name. The macro `TEST_TMP_FILE` is defined in `test_utilities.h` and will add a prefix unique to the given name. See the `ncol` test for an example.
+
 ### Tips and things to pay attention to
 
  - Make sure that when everything is as expected, the test program returns with exit code 0 (**don't forget the `return 0`**).
